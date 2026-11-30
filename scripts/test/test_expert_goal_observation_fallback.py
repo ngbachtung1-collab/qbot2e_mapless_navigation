@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from expert_episode_lifecycle_node import GoalObservationFallback
+from core.expert_collection import GoalObservationFallback
 
 
 def test_released_key_goal_observation_becomes_due_without_creating_tick():

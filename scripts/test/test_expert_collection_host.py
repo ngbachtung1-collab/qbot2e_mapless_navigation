@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from expert_collection_host import ExpertCollectionHostError, SubprocessExpertSceneBackend
+from expert_collection import ExpertCollectionHostError, SubprocessExpertSceneBackend
 from test_collection_session_manager import manager
 
 
@@ -61,17 +61,17 @@ def test_host_rejects_review_for_another_session(tmp_path):
 
 
 def test_host_forwards_manager_generation_and_epoch_to_child_launch():
-    source = (Path(__file__).resolve().parents[1] / "expert_collection_host.py").read_text()
+    source = (Path(__file__).resolve().parents[1] / "expert_collection.py").read_text()
     assert 'f"reset_generation:={reset_generation}"' in source
     assert 'f"clock_epoch_id:={clock_epoch_id}"' in source
 
 
 def test_host_escalates_cleanup_to_the_entire_launch_process_group():
-    source = (Path(__file__).resolve().parents[1] / "expert_collection_host.py").read_text()
+    source = (Path(__file__).resolve().parents[1] / "expert_collection.py").read_text()
     assert "os.killpg(process.pid, signal.SIGKILL)" in source
 
 
 def test_autonomous_seed_uses_durable_request_ordinal_not_process_generation():
-    source = (Path(__file__).resolve().parents[1] / "expert_collection_host.py").read_text()
+    source = (Path(__file__).resolve().parents[1] / "expert_collection.py").read_text()
     assert "self.exploration_seed + request_ordinal - 1" in source
     assert "self.exploration_seed + reset_generation - 1" not in source

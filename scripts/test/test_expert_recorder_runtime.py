@@ -8,7 +8,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from expert_recorder_runtime import ExpertRecorderRuntime
+from core.expert_collection import ExpertRecorderRuntime
 from sim09_shadow_actor import Sim09ShadowActor
 from core.networks import TLD3Actor, TwinCritic
 from core.dataset import read_jsonl

@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sim09_expert_tick_authority import (
+from core.expert_collection import (
     Sim09ExpertAuthorityConfig, Sim09ExpertTickAuthority, SuccessorEvidence,
     SuccessorEvidenceBuffer,
 )

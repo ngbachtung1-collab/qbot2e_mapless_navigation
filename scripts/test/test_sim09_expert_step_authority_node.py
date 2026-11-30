@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sim09_expert_step_authority_node import boundary_collision_reason
+from core.expert_collection import boundary_collision_reason
 
 
 class Sim09ExpertStepAuthorityNodeTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class Sim09ExpertStepAuthorityNodeTests(unittest.TestCase):
         self.assertIsNone(boundary_collision_reason(2.30, 0.0, 0.175))
 
     def test_is_explicitly_inert_and_command_passive(self):
-        source = (Path(__file__).resolve().parents[1] / "sim09_expert_step_authority_node.py").read_text()
+        source = (Path(__file__).resolve().parents[2] / "core" / "expert_collection.py").read_text()
         self.assertIn('record_enabled", False', source)
         self.assertIn("static_scene_verified", source)
         self.assertIn('"/qbot2e/expert_step_results"', source)

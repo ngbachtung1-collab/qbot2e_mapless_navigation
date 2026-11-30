@@ -10,7 +10,7 @@ from pathlib import Path
 from collection_session_manager import CollectionSessionManager
 from collection_session_runtime import CollectionRuntimeError, CollectionSessionRuntime
 from core.episode_manager import EpisodeHandler
-from expert_collection_host import ExpertCollectionHostError, SubprocessExpertSceneBackend
+from expert_collection import ExpertCollectionHostError, SubprocessExpertSceneBackend
 from core.scenario_manager import CatalogAdapter, ScenarioHandler, ScenarioHandlerError
 
 

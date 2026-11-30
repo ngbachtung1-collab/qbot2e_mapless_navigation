@@ -21,16 +21,16 @@ class ExpertRecorderLaunchTests(unittest.TestCase):
         self.assertIn('"expected_request_id": LaunchConfiguration("expected_request_id")', source)
 
     def test_lifecycle_identity_is_retained_for_late_recorder_startup(self):
-        lifecycle = (ROOT / "scripts" / "expert_episode_lifecycle_node.py").read_text()
-        recorder = (ROOT / "scripts" / "expert_transition_recorder.py").read_text()
-        authority = (ROOT / "scripts" / "sim09_expert_step_authority_node.py").read_text()
+        lifecycle = (ROOT / "core" / "expert_collection.py").read_text()
+        recorder = (ROOT / "core" / "expert_collection.py").read_text()
+        authority = (ROOT / "core" / "expert_collection.py").read_text()
         for source in (lifecycle, recorder, authority):
             self.assertIn("DurabilityPolicy.TRANSIENT_LOCAL", source)
             self.assertIn("ReliabilityPolicy.RELIABLE", source)
 
     def test_first_accepted_tick_is_retained_across_startup_endpoint_discovery(self):
-        recorder = (ROOT / "scripts" / "expert_transition_recorder.py").read_text()
-        authority = (ROOT / "scripts" / "sim09_expert_step_authority_node.py").read_text()
+        recorder = (ROOT / "core" / "expert_collection.py").read_text()
+        authority = (ROOT / "core" / "expert_collection.py").read_text()
         self.assertIn("tick_qos", recorder)
         self.assertIn("self._accepted_tick_publisher", recorder)
         self.assertIn("accepted_tick_qos", authority)

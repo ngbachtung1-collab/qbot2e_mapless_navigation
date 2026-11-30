@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from observed_command_evidence import ObservedCommandTracker
+from core.expert_collection import ObservedCommandTracker
 from teleop_preflight_recorder import EventValidationError
 
 

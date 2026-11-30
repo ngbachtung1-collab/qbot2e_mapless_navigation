@@ -6,8 +6,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from core.episode_manager import EpisodeHandler, ObservationEvidence
-from expert_episode_session import ExpertEpisodeSession
-from expert_recorder_publishers import ExpertEpisodeRecorderBridge, ExpertRecorderPublisher
+from core.expert_collection import ExpertEpisodeSession
+from core.expert_collection import ExpertEpisodeRecorderBridge, ExpertRecorderPublisher
 from core.scenario_manager import ScenarioReady
 
 

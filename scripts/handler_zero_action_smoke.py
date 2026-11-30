@@ -17,7 +17,7 @@ from std_msgs.msg import String
 
 from core.episode_manager import EpisodeState, ObservationEvidence
 from handler_readiness_smoke import HandlerReadinessSmoke, _stamp_ns
-from observed_command_evidence import ObservedCommandTracker
+from core.expert_collection import ObservedCommandTracker
 from teleop_preflight_recorder import EventValidationError
 
 

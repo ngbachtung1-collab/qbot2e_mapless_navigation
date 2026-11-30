@@ -3,9 +3,9 @@ import time
 from types import SimpleNamespace
 
 from std_msgs.msg import String
-from sim09_expert_step_authority_node import Sim09ExpertStepAuthorityNode
+from core.expert_collection import Sim09ExpertStepAuthorityNode
 from autonomous_exploration_controller import AutonomousExplorationController
-from expert_episode_lifecycle_node import ExpertEpisodeLifecycleNode
+from core.expert_collection import ExpertEpisodeLifecycleNode
 
 
 def test_missing_successor_publishes_integrity_failure_and_stops_controller():

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from core.dataset import build_handoff
-from expert_transition_core import ExpertTransitionCore
+from core.expert_collection import ExpertTransitionCore
 from core.dataset import RawDepthStore
 from core.dataset import finalize
 from core.dataset import UnifiedCollectionStore, read_jsonl

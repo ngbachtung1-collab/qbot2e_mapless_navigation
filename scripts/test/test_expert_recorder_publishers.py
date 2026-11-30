@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from expert_recorder_publishers import (
+from core.expert_collection import (
     EPISODE_EVENT_TOPIC,
     STEP_RESULT_TOPIC,
     ExpertRecorderIdentity,

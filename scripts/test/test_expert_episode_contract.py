@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from expert_episode_contract import ExpertEpisodeContract
+from core.expert_collection import ExpertEpisodeContract
 
 def event(seq, kind, episode, epoch):
     return {"event_seq": seq, "event": kind, "run_id": "run", "episode_id": episode,

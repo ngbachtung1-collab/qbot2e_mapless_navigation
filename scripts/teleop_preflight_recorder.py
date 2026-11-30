@@ -26,59 +26,13 @@ except ModuleNotFoundError:  # pragma: no cover - exercised by node startup, not
     qos_profile_sensor_data = None
 
 from core.dataset import AppendOnlyLedger
+from core.expert_collection import EventValidationError, parse_event, parse_command
 
 
-class EventValidationError(ValueError):
-    pass
 
 
-def parse_event(payload: str, previous_sequence: int | None) -> dict[str, Any]:
-    try:
-        event = json.loads(payload)
-    except json.JSONDecodeError as exc:
-        raise EventValidationError("invalid teleop event JSON") from exc
-    required = ("event_seq", "event", "key", "clock_domain", "timestamp_ns")
-    if not isinstance(event, dict) or any(key not in event for key in required):
-        raise EventValidationError("teleop event misses required provenance")
-    if not isinstance(event["event_seq"], int) or event["event_seq"] < 1:
-        raise EventValidationError("event_seq must be positive integer")
-    if previous_sequence is not None and event["event_seq"] <= previous_sequence:
-        raise EventValidationError("event_seq is nonmonotonic")
-    if event["event"] not in {"KEYDOWN", "KEYUP", "FOCUS_LOST"}:
-        raise EventValidationError("unsupported teleop event")
-    if not isinstance(event["key"], str) or event["clock_domain"] != "STEADY_MONOTONIC_NS":
-        raise EventValidationError("event key/clock is invalid")
-    if not isinstance(event["timestamp_ns"], int) or event["timestamp_ns"] < 0:
-        raise EventValidationError("event timestamp is invalid")
-    return event
 
 
-def parse_command(payload: str, previous_sequence: int | None) -> dict[str, Any]:
-    try:
-        command = json.loads(payload)
-    except json.JSONDecodeError as exc:
-        raise EventValidationError("invalid observed command JSON") from exc
-    required = ("command_seq", "clock_domain", "timestamp_ns", "linear_x_mps", "angular_z_radps")
-    if not isinstance(command, dict) or any(key not in command for key in required):
-        raise EventValidationError("observed command misses required provenance")
-    if not isinstance(command["command_seq"], int) or command["command_seq"] < 1:
-        raise EventValidationError("command_seq must be positive integer")
-    if previous_sequence is not None and command["command_seq"] <= previous_sequence:
-        raise EventValidationError("command_seq is nonmonotonic")
-    if command["clock_domain"] != "STEADY_MONOTONIC_NS" or not isinstance(command["timestamp_ns"], int):
-        raise EventValidationError("observed command clock is invalid")
-    if not all(isinstance(command[key], (int, float)) for key in ("linear_x_mps", "angular_z_radps")):
-        raise EventValidationError("observed command velocity is invalid")
-    if "linear_z_mps" not in command:
-        command["linear_z_mps"] = 0.0
-    if not isinstance(command["linear_z_mps"], (int, float)):
-        raise EventValidationError("observed vertical command velocity is invalid")
-    key_sequence = command.get("source_key_event_seq")
-    if key_sequence is not None and (
-            isinstance(key_sequence, bool) or not isinstance(key_sequence, int)
-            or key_sequence < 1):
-        raise EventValidationError("source_key_event_seq must be a positive integer when present")
-    return command
 
 
 class TeleopPreflightRecorder(Node):

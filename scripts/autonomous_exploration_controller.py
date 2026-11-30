@@ -15,7 +15,7 @@ from std_msgs.msg import String
 from autonomous_action_contract import (AUTONOMOUS_ACTION_TOPIC,
                                         AUTONOMOUS_REQUEST_TOPIC, encode_action,
                                         parse_request)
-from expert_tick_contract import EXPERT_CLOSED_TICK_TOPIC, parse_closed_tick
+from core.expert_collection import EXPERT_CLOSED_TICK_TOPIC, parse_closed_tick
 from sim09_exploration_policy import HeldRandomExplorationPolicy
 
 

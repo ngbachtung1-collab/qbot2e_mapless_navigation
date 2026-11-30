@@ -3,7 +3,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from episode_expert_action_binder import EpisodeExpertActionBinder
+from core.expert_collection import EpisodeExpertActionBinder
 from core.episode_manager import EpisodeHandler, ObservationEvidence
 from core.scenario_manager import ScenarioReady
 

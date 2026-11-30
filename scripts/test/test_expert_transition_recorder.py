@@ -4,10 +4,10 @@ import unittest
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from expert_transition_recorder import (ExpertTransitionRecorder, command_sequence_is_unopened,
+from core.expert_collection import (ExpertTransitionRecorder, command_sequence_is_unopened,
                                         held_command_is_current,
                                         normalized_command, parse_step_result)
-from teleop_evidence import TeleopEvidenceGate
+from core.expert_collection import TeleopEvidenceGate
 
 
 class ExpertTransitionRecorderTests(unittest.TestCase):
@@ -62,18 +62,18 @@ class ExpertTransitionRecorderTests(unittest.TestCase):
             parse_step_result('{"observation_source_stamp_ns":12}')
 
     def test_recorder_requires_episode_epoch_stream(self):
-        source = (Path(__file__).resolve().parents[2] / "scripts" / "expert_transition_recorder.py").read_text()
+        source = (Path(__file__).resolve().parents[2] / "core" / "expert_collection.py").read_text()
         self.assertIn("ExpertEpisodeContract", source)
         self.assertIn("source_epoch_id=self._source_epoch_id", source)
 
     def test_recorder_uses_reliable_observation_aligned_depth(self):
-        source = (Path(__file__).resolve().parents[2] / "scripts" / "expert_transition_recorder.py").read_text()
+        source = (Path(__file__).resolve().parents[2] / "core" / "expert_collection.py").read_text()
         self.assertIn('("depth_topic", "/qbot2e/depth/observation_source")', source)
         self.assertIn("ReliabilityPolicy.RELIABLE", source)
         self.assertNotIn('Image, "/qbot2e/depth/image_raw"', source)
 
     def test_recorder_defers_observations_until_authoritative_result_closes_action(self):
-        source = (Path(__file__).resolve().parents[2] / "scripts" / "expert_transition_recorder.py").read_text()
+        source = (Path(__file__).resolve().parents[2] / "core" / "expert_collection.py").read_text()
         self.assertIn("self._deferred_observations", source)
         self.assertIn("def _drain_deferred_observations", source)
         self.assertIn('"event": "GOAL_REACHED"', source)

@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from autonomous_action_contract import encode_action, parse_action
-from expert_transition_core import ExpertTransitionCore
+from core.expert_collection import ExpertTransitionCore
 
 
 IDENTITY = {

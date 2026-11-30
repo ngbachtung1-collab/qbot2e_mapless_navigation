@@ -6,7 +6,7 @@ import sys
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from expert_collection_operator import (  # noqa: E402
+from expert_collection import (  # noqa: E402
     approved_scenarios,
     collision_transition_evidence,
     evidence,

@@ -116,18 +116,14 @@ install(
 
 install(
   FILES
+    scripts/expert_collection.py
     scripts/actor_mat_recorder.py
     scripts/tld3_training_core.py
     scripts/tld3_metrics.py
     scripts/planner_timing.py
     scripts/unified_capture_finalize.py
     scripts/teleop_evidence.py
-    scripts/expert_transition_core.py
-    scripts/expert_recorder_runtime.py
     scripts/dynamic_obstacle_evidence.py
-    scripts/expert_episode_contract.py
-    scripts/expert_recorder_publishers.py
-    scripts/expert_episode_session.py
     scripts/expert_tick_contract.py
     scripts/sim09_checkpoint_compatibility.py
     scripts/sim09_shadow_actor.py
@@ -136,7 +132,6 @@ install(
     scripts/autonomous_collection_host.py
     scripts/sim09_exploration_policy.py
     scripts/sim09_step_evaluator.py
-    scripts/sim09_expert_tick_authority.py
     scripts/collection_session_manager.py
     scripts/collection_session_runtime.py
     scripts/training_manager_exploration.py
@@ -147,9 +142,6 @@ install(
     scripts/training_manager_status.py
     scripts/training_observer_telemetry.py
     scripts/training_manager_facade.py
-    scripts/observed_command_evidence.py
-    scripts/episode_expert_gate.py
-    scripts/episode_expert_action_binder.py
     scripts/sim09_handler_binding.py
     scripts/sim09_handler_trace_regression.py
     scripts/sim09_compound_collision_regression.py
@@ -162,7 +154,7 @@ install(
 
 ament_python_install_package(core)
 ament_get_python_install_dir(QBOT_PYTHON_INSTALL_DIR)
-install(FILES scripts/planner_timing.py scripts/sim09_exploration_policy.py scripts/tld3_training_core.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
+install(FILES scripts/planner_timing.py scripts/sim09_exploration_policy.py scripts/tld3_training_core.py scripts/sim09_step_evaluator.py scripts/autonomous_action_contract.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
 
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

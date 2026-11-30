@@ -3,7 +3,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from episode_expert_gate import EpisodeExpertGate
+from core.expert_collection import EpisodeExpertGate
 
 
 def event(sequence: int, kind: str, key: str, stamp: int):
