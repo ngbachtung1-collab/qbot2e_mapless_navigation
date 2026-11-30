@@ -436,7 +436,65 @@ def split_four_obstacles():
    for name in ('scenario_manifest.jsonl','materialization_index.json'):shutil.copy2(BACKUP/name,POOL/name)
    x['active']=False;dump(record,x);print('Restored the exact pre-split training pool; validation artifacts retained')
 
+
+def stage_dynamic_variants():
+    import copy,hashlib,json,math,sys,xml.etree.ElementTree as ET
+    from pathlib import Path
+    ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'dataset/scenario_design'))
+    from scenario_materializer import materialize_candidate
+    from geometry_feasibility import static_preflight,geometric_path_check
+    BASE=ROOT/'dataset/scenario_design/dynamic_box_approach'; PRIOR=BASE/'collection_staged';PREVIEW=BASE/'farther_100cm_20261116';OUT=BASE/'reviewed_dynamic_additions_20261116';WORLD=ROOT/'worlds/lab_training.sdf'
+    def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+    def main():
+     if OUT.exists():raise FileExistsError(f'refusing to overwrite {OUT}')
+     rows=[json.loads(l) for l in (PRIOR/'candidate_catalog.jsonl').read_text().splitlines() if l.strip()]; source={r['dynamic_motion']['preview_side']:r for r in rows}
+     configs=[('far1m_left','generated/CAND_2679b662dce0ca60/world.sdf','left',.3,[-.2819077862357725,-.10260604299770061,0]),('far1m_right','generated/CAND_b504b905a1bcaf66/world.sdf','right',.3,[-.2819077862357725,.10260604299770061,0]),('lateral_030','preview_right_lateral_goal_upper_right/world.sdf','right',.3,[0,.3,0]),('lateral_020','preview_lateral_slow_020/world.sdf','right',.2,[0,.2,0]),('lateral_040_farther','preview_lateral_fast_040_gap_050/world.sdf','right',.4,[0,.4,0]),('diagonal_030','preview_upper_right_to_bottom_center/world.sdf','right',.3,[-.28299371725121725,.09957186347728013,0]),('diagonal_020','preview_upper_right_slow_020/world.sdf','right',.2,[-.1886624781674782,.06638124231818676,0]),('diagonal_040','preview_upper_right_fast_040/world.sdf','right',.4,[-.3773249563349564,.13276248463637352,0])]
+     for name,rel,side,speed,velocity in configs:
+      tree=ET.parse(PREVIEW/rel); w=tree.getroot().find('world');robot=next(x for x in w.findall('include') if x.findtext('name')=='qbot2e');goal=next(x for x in w.findall('model') if x.get('name')=='goal_marker');box=next(x for x in w.findall('model') if x.get('name')=='O01'); rp=list(map(float,robot.findtext('pose').split()));gp=list(map(float,goal.findtext('pose').split()));bp=list(map(float,box.findtext('pose').split()));r=copy.deepcopy(source[side]);r['start']={'x':rp[0],'y':rp[1],'yaw':rp[5]};r['goal']={'x':gp[0],'y':gp[1]};r['obstacles'][0]['pose'].update(x_m=bp[0],y_m=bp[1],yaw_rad=bp[5]);m=r['dynamic_motion'];m.update(speed_mps=speed,velocity_world_mps=velocity,preview_side=side,angle_from_approach_axis_degrees=round(math.degrees(math.atan2(abs(velocity[1]),abs(velocity[0]))),8));config={'schema_version':'dynamic-reviewed-variant-v1','source_preview':name,'parent_scenario_instance_id':source[side]['scenario_instance_id'],'start':r['start'],'goal':r['goal'],'obstacles':r['obstacles'],'dynamic_motion':m,'partition':'TRAIN_POOL','primary_family':r['primary_family']};h=hashlib.sha256(json.dumps(config,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest();r.update(scenario_instance_id='CAND_'+h[:16],configuration_hash=h,identity_contract=config,source_scenario_id='DYNAMIC_REVIEW_'+name.upper(),parent_scenario_instance_id=source[side]['scenario_instance_id'],reviewer_decision_id='USER_REVIEWED_DYNAMIC_PREVIEWS_20261116',approval_state='APPROVED',reviewer_status='APPROVED',live_feasibility_status='NOT_EVALUATED',live_feasibility_evidence_id=None,candidate_status='PENDING_CERTIFICATION');r.pop('dynamic_motion_evidence_path',None);r.pop('dynamic_motion_evidence_sha256',None)
+      pre=static_preflight(r,2.5,.175,.2); route=geometric_path_check(r,2.5,.175,.05,.2)
+      if pre['status']!='STATIC_PREFLIGHT_PASS' or not route['GEOMETRIC_PATH_EXISTS']:raise ValueError(f'{name} infeasible: {pre}, {route}')
+      stage=OUT/name;gen=stage/'generated';mfest=materialize_candidate(r,WORLD,gen);mp=gen/r['scenario_instance_id']/'materialization_manifest.json';dest=Path(mfest['generated_world_path']);d=ET.parse(dest);world=d.getroot().find('world');original=next(x for x in world.findall('model') if x.get('name')=='O01');moving=copy.deepcopy(box);plugin=next(x for x in moving.findall('plugin') if x.get('name')=='gz::sim::systems::VelocityControl');plugin.find('initial_linear').text='0 0 0';world.remove(original);world.append(moving);ET.indent(d,space='  ');d.write(dest,encoding='utf-8',xml_declaration=True);mfest['generated_world_sha256']=sha(dest);mfest['dynamic_motion']=m;mp.write_text(json.dumps(mfest,indent=2,sort_keys=True)+'\n');cat=stage/'candidate_catalog.jsonl';cat.write_text(json.dumps(r,sort_keys=True)+'\n');entry={'scenario_instance_id':r['scenario_instance_id'],'configuration_hash':h,'generated_world_sha256':sha(dest),'manifest_path':str(mp),'status':mfest['status']};index={'schema_version':'scenario-materialization-index-1.0','source_catalog_path':str(cat),'source_catalog_sha256':sha(cat),'base_world_path':str(WORLD),'base_world_sha256':sha(WORLD),'scenario_count':1,'entries':[entry],'status_counts':{'OFFLINE_MATERIALIZED_NOT_GAZEBO_VERIFIED':1},'gazebo_started':False};(gen/'materialization_index.json').write_text(json.dumps(index,indent=2,sort_keys=True)+'\n');print(name,r['scenario_instance_id'],flush=True)
+    if __name__=='__main__':main()
+    main()
+
+
+def promote_dynamic_variants():
+    import hashlib,json
+    from pathlib import Path
+    from core.gazebo_interface import validate_dynamic_scene
+    from core.scenario_manager import load_s8_runtime_scenario
+    ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'dataset/scenario_design/dynamic_box_approach/reviewed_dynamic_additions_20261116';OUT=BASE/'handoff'; names=('far1m_left','far1m_right','lateral_030','lateral_020','lateral_040_farther','diagonal_030','diagonal_020','diagonal_040')
+    def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+    def main():
+     if OUT.exists():raise FileExistsError(f'refusing to overwrite {OUT}')
+     records=[];entries=[]
+     for name in names:
+      stage=BASE/name;row=json.loads((stage/'candidate_catalog.jsonl').read_text().strip());idx=json.loads((stage/'generated/materialization_index.json').read_text());entry=idx['entries'][0];manifest=json.loads(Path(entry['manifest_path']).read_text());e=Path(entry['manifest_path']).parent/'dynamic_motion_evidence.json';gazebo=Path(manifest['gazebo_evidence_path']);row.update(live_feasibility_status='GAZEBO_CERTIFIED',live_feasibility_evidence_id='GZCERT_'+sha(gazebo)[:20],dynamic_motion_evidence_path=str(e),dynamic_motion_evidence_sha256=sha(e),candidate_status='REVIEWED_DYNAMIC_TRAINING_READY');validate_dynamic_scene(row,entry,Path(manifest['generated_world_path']));records.append(row);entries.append(entry)
+     OUT.mkdir();cat=OUT/'scenario_manifest.jsonl';cat.write_text(''.join(json.dumps(r,sort_keys=True,separators=(',',':'))+'\n' for r in records));index=OUT/'materialization_index.json';index.write_text(json.dumps({'schema_version':'scenario-materialization-index-1.0','source_catalog_path':str(cat),'source_catalog_sha256':sha(cat),'scenario_count':len(entries),'entries':entries,'status_counts':{'GAZEBO_CERTIFIED':len(entries)},'status':'REVIEWED_DYNAMIC_VERIFIED'},indent=2,sort_keys=True)+'\n')
+     for r in records:load_s8_runtime_scenario(manifest_path=cat,materialization_index_path=index,scenario_instance_id=r['scenario_instance_id'],require_contact_system=True)
+     print('Promoted',len(records),'verified dynamic scenes to',OUT)
+    if __name__=='__main__':main()
+    main()
+
+
+def certify_dynamic_variants():
+    from pathlib import Path
+    import json,subprocess,sys
+    ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'dataset/scenario_design/dynamic_box_approach/reviewed_dynamic_additions_20261116'
+    sys.path.insert(0,str(ROOT/'dataset/scenario_design'));sys.path.insert(0,str(ROOT/'scripts'))
+    from certify_staged_catalog import certify_staged_catalog
+    for name in ('far1m_left','far1m_right','lateral_030','lateral_020','lateral_040_farther','diagonal_030','diagonal_020','diagonal_040'):
+     stage=BASE/name;record=json.loads((stage/'candidate_catalog.jsonl').read_text().strip());print('CHECK',name,flush=True);result=certify_staged_catalog(stage/'generated',ROOT/'models',max_scenes=1,partition_prefix='qbot_dynamic_review_cert')
+     if result['failures'] or result['remaining']:raise RuntimeError(f'Gazebo scene verification failed: {name}: {result}')
+     evidence=stage/'generated'/record['scenario_instance_id']/'dynamic_motion_evidence.json'
+     if evidence.exists():
+      d=json.loads(evidence.read_text())
+      if d.get('status')=='PASS_REAL' and d.get('scenario_instance_id')==record['scenario_instance_id']:print('REUSE',name,flush=True);continue
+     code='from pathlib import Path; import sys,certify_collection_motion as c; c.STAGED=Path(sys.argv[1]); side=sys.argv[2];sys.argv=["certify_collection_motion","--side",side];c.main()'
+     subprocess.run([sys.executable,'-c',code,str(stage),record['dynamic_motion']['preview_side']],check=True)
+     print('VERIFIED',name,flush=True)
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in {"autonomous-pool", "reuse-layout", "prepare-gbl-handoff", "build-reviewed-pool", "split-four-obstacles"}:
-        raise SystemExit("Usage: scenario_design.py {autonomous-pool,reuse-layout,prepare-gbl-handoff,build-reviewed-pool,split-four-obstacles} [options]")
-    {"autonomous-pool": autonomous_pool, "reuse-layout": reuse_layout, "prepare-gbl-handoff": prepare_gbl_handoff, "build-reviewed-pool": build_reviewed_pool, "split-four-obstacles": split_four_obstacles}[sys.argv[1]]()
+    if len(sys.argv) < 2 or sys.argv[1] not in {"autonomous-pool", "reuse-layout", "prepare-gbl-handoff", "build-reviewed-pool", "split-four-obstacles", "stage-dynamic", "promote-dynamic", "certify-dynamic"}:
+        raise SystemExit("Usage: scenario_design.py {autonomous-pool,reuse-layout,prepare-gbl-handoff,build-reviewed-pool,split-four-obstacles,stage-dynamic,promote-dynamic,certify-dynamic} [options]")
+    {"autonomous-pool": autonomous_pool, "reuse-layout": reuse_layout, "prepare-gbl-handoff": prepare_gbl_handoff, "build-reviewed-pool": build_reviewed_pool, "split-four-obstacles": split_four_obstacles, "stage-dynamic": stage_dynamic_variants, "promote-dynamic": promote_dynamic_variants, "certify-dynamic": certify_dynamic_variants}[sys.argv[1]]()
