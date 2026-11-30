@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from raw_capture_core import RawDepthStore, read_depth_payload
+from core.dataset import RawDepthStore, read_depth_payload
 
 
 class RawCaptureCoreTests(unittest.TestCase):

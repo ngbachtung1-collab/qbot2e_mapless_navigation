@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from unified_collection_store import CollectionRowError, UnifiedCollectionStore
+from core.dataset import CollectionRowError, UnifiedCollectionStore
 
 
 def row(**overrides):

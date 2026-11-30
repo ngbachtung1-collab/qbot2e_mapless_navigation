@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from collection_replay_adapter import CollectionReplayAdapterError, adapt_level_b_for_training
+from core.dataset import CollectionReplayAdapterError, adapt_level_b_for_training
 from core.replay_buffer import SourceAwareReplay
 
 

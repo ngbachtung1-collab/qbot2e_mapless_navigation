@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from collection_handoff import build_handoff
+from core.dataset import build_handoff
 from expert_transition_core import ExpertTransitionCore
-from raw_capture_core import RawDepthStore
-from unified_capture_finalize import finalize
-from unified_collection_store import UnifiedCollectionStore, read_jsonl
+from core.dataset import RawDepthStore
+from core.dataset import finalize
+from core.dataset import UnifiedCollectionStore, read_jsonl
 
 
 SCENARIO = {

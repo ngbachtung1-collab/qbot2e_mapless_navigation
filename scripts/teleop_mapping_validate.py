@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from teleop_preflight_validate import read_rows
-from unified_ledger import canonical_sha256
+from core.dataset import canonical_sha256
 
 
 EXPECTED_KEYS = ("W", "A", "S", "D", "Q", "E")

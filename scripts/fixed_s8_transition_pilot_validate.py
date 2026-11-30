@@ -15,9 +15,9 @@ from pathlib import Path
 from typing import Any
 
 from s8_runtime_scenario import load_s8_runtime_scenario
-from raw_capture_core import read_depth_payload
-from unified_ledger import canonical_sha256
-from unified_traceability import build_transition_links
+from core.dataset import read_depth_payload
+from core.dataset import canonical_sha256
+from core.dataset import build_transition_links
 
 
 class PilotValidationError(ValueError):

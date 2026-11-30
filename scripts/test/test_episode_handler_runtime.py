@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from episode_handler_runtime import (EpisodeHandler, EpisodeHandlerError, EpisodeState, KeyGate,
                                      ObservationEvidence, ObservedCommandEvidence)
 from episode_terminal_contract import TerminalEvidence
-from episode_artifact_reader import EpisodeArtifactError, reconstruct_history, verify_episode_artifacts
+from core.dataset import EpisodeArtifactError, reconstruct_history, verify_episode_artifacts
 from scenario_handler_runtime import ScenarioReady
 
 

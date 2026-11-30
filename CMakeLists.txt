@@ -121,9 +121,6 @@ install(
     scripts/tld3_training_core.py
     scripts/tld3_metrics.py
     scripts/planner_timing.py
-    scripts/unified_ledger.py
-    scripts/raw_capture_core.py
-    scripts/unified_traceability.py
     scripts/unified_capture_finalize.py
     scripts/teleop_evidence.py
     scripts/expert_transition_core.py
@@ -152,8 +149,6 @@ install(
     scripts/terminal_inspection.py
     scripts/pose_source_contract.py
     scripts/sim09_expert_tick_authority.py
-    scripts/unified_collection_store.py
-    scripts/collection_replay_adapter.py
     scripts/collection_session_manager.py
     scripts/collection_session_runtime.py
     scripts/training_manager_exploration.py
@@ -174,7 +169,6 @@ install(
     scripts/gazebo_scene_pose_verifier.py
     scripts/scenario_ready_evidence.py
     scripts/handler_session_coordinator.py
-    scripts/episode_artifact_reader.py
     scripts/observed_command_evidence.py
     scripts/episode_expert_gate.py
     scripts/episode_expert_action_binder.py

@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse
 from pathlib import Path
-from unified_traceability import write_transition_links
+from core.dataset import write_transition_links
 
 def main() -> None:
     parser = argparse.ArgumentParser()

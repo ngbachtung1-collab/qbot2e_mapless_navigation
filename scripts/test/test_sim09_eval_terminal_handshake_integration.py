@@ -11,7 +11,7 @@ from terminal_authority_protocol import TerminalAuthorityProtocol
 from terminal_trainer_client import TerminalTrainerClient
 from tld3_eval_node_sim09 import TLD3Simulation09EvaluationNode as Evaluator
 from core.reward import RewardConfig
-from unified_ledger import AppendOnlyLedger
+from core.dataset import AppendOnlyLedger
 from test_terminal_authority_protocol import arm
 from test_terminal_gazebo_goal import vector
 from test_sim09_terminal_handshake_integration import message

@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from unified_traceability import build_transition_links
+from core.dataset import build_transition_links
 
 class UnifiedTraceabilityTests(unittest.TestCase):
     def test_links_t_tp1_and_history_only_by_exact_timestamp(self):

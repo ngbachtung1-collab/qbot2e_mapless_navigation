@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from expert_transition_core import ExpertTransitionCore, OpenResult, SourceObservation
-from unified_collection_store import UnifiedCollectionStore
+from core.dataset import UnifiedCollectionStore
 
 
 @dataclass(frozen=True)

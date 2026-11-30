@@ -47,7 +47,7 @@ from tld3_training_core import (
     contact_matches_collision_geometry,
 )
 from sim09_step_evaluator import evaluate_sim09_step
-from unified_ledger import AppendOnlyLedger
+from core.dataset import AppendOnlyLedger
 from scenario_manifest_binding import (
     ScenarioManifestBindingError,
     load_source_scenario_bindings,

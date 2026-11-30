@@ -25,7 +25,7 @@ except ModuleNotFoundError:  # pragma: no cover - exercised by node startup, not
     Node = object
     qos_profile_sensor_data = None
 
-from unified_ledger import AppendOnlyLedger
+from core.dataset import AppendOnlyLedger
 
 
 class EventValidationError(ValueError):

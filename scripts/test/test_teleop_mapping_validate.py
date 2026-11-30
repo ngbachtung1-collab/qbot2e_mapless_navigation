@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from teleop_mapping_validate import validate
-from unified_ledger import canonical_sha256
+from core.dataset import canonical_sha256
 
 
 def rows() -> list[dict[str, object]]:

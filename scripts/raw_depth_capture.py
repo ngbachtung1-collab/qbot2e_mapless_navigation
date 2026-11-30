@@ -11,7 +11,7 @@ from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPo
 from sensor_msgs.msg import Image
 
 from qbot2e_sim.msg import QbotObservation
-from raw_capture_core import RawDepthStore
+from core.dataset import RawDepthStore
 
 
 def stamp_ns(header) -> int:

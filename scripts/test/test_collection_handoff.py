@@ -8,9 +8,9 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from collection_handoff import HandoffError, build_handoff
-from unified_collection_store import UnifiedCollectionStore, read_jsonl
-from unified_traceability import write_transition_links
+from core.dataset import HandoffError, build_handoff
+from core.dataset import UnifiedCollectionStore, read_jsonl
+from core.dataset import write_transition_links
 
 
 def source_row(step: int, phase: str) -> dict:

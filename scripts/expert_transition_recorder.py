@@ -35,7 +35,7 @@ except ModuleNotFoundError:  # pure parser tests do not require ROS
 from expert_recorder_runtime import ExpertRecorderRuntime, MeasuredObservation
 from dynamic_obstacle_evidence import validate_transition_evidence
 from expert_episode_contract import ExpertEpisodeContract
-from raw_capture_core import RawDepthStore
+from core.dataset import RawDepthStore
 from sim09_shadow_actor import Sim09ShadowActor
 from expert_tick_contract import (EXPERT_CLOSED_TICK_TOPIC, EXPERT_TICK_TOPIC,
                                   encode_accepted_tick, encode_closed_tick)

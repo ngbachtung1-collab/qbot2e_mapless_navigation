@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from unified_capture_finalize import finalize
+from core.dataset import finalize
 
 
 class FinalizeTests(unittest.TestCase):

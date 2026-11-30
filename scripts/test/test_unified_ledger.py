@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from unified_ledger import AppendOnlyLedger, canonical_sha256
+from core.dataset import AppendOnlyLedger, canonical_sha256
 
 
 class UnifiedLedgerTests(unittest.TestCase):

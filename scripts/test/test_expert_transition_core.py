@@ -6,7 +6,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from expert_transition_core import ExpertTransitionCore, ExpertTransitionError
-from unified_collection_store import UnifiedCollectionStore, read_jsonl
+from core.dataset import UnifiedCollectionStore, read_jsonl
 
 
 IDENTITY = {
