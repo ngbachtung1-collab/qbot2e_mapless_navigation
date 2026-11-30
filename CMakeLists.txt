@@ -127,8 +127,6 @@ install(
     scripts/autonomous_collection_host.py
     scripts/sim09_step_evaluator.py
     scripts/sim09_handler_binding.py
-    scripts/sim09_handler_trace_regression.py
-    scripts/sim09_compound_collision_regression.py
     scripts/sim09_validation_protocol.py
     dataset/transition_collection/filter_contract.py
     dataset/transition_collection/ledger_contract.py
