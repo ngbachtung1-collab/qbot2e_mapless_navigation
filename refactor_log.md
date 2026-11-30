@@ -1800,3 +1800,146 @@ Literal search of JSON, JSONL, YAML, Markdown and XML files up to 5 MiB under `d
 - `dataset/dataset_pipeline_unified/scenario_bindings.json` references `qbot_observation.py`, `tld3_episode_manager.py`.
 - `real_test/interface_bindings.yaml` references `planner_timing.py`, `qbot_observation.py`, `tld3_episode_manager.py`, `tld3_eval_node_sim09.py`, `tld3_metrics.py`, `tld3_networks.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`.
 - `real_test/task.md` references `qbot_observation.py`, `tld3_episode_manager.py`, `tld3_networks.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`.
+
+## A02 consolidated proposed dispositions
+
+This reconciles the task sections with the manual corrections above. MERGE refers to implementation ownership; independent ROS processes and public executable entry points must still be retained where required. KEEP is conservative when an independent use exists. MOVE_TOOL and MOVE_TEST require corresponding caller and install updates. No RETIRE disposition is approved by this inventory. The known in-tree caller list is in the earlier table; dynamic/external callers and per-subsystem behavior still require verification before any removal.
+
+- `scripts/actor_mat_recorder.py` — **MERGE**; metrics and monitoring.
+- `scripts/apf_controller.py` — **MERGE**; baseline controllers.
+- `scripts/autonomous_action_contract.py` — **MERGE**; autonomous collection.
+- `scripts/autonomous_collection_host.py` — **MERGE**; autonomous collection.
+- `scripts/autonomous_collection_operator.py` — **MERGE**; autonomous collection.
+- `scripts/autonomous_exploration_controller.py` — **MERGE**; autonomous collection.
+- `scripts/build_reviewed_mixed_training_pool.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/build_threshold_laser_handoff.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/certify_reviewed_dynamic_variants.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/collection_handoff.py` — **MERGE**; dataset and provenance.
+- `scripts/collection_replay_adapter.py` — **MERGE**; dataset and provenance.
+- `scripts/collection_session_manager.py` — **MERGE**; autonomous collection.
+- `scripts/collection_session_runtime.py` — **MERGE**; autonomous collection.
+- `scripts/create_autonomous_v11_pool.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/create_reused_start_goal_pair.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/depth_diagnostic.py` — **MOVE_TOOL**; depth diagnostics.
+- `scripts/depth_pose_sync.py` — **MERGE**; observation and sensor evidence.
+- `scripts/derive_c6_simple_static_rewards.py` — **MOVE_TOOL**; dataset and validation tools.
+- `scripts/dwa_controller.py` — **MERGE**; baseline controllers.
+- `scripts/dynamic_obstacle_evidence.py` — **MERGE**; observation and sensor evidence.
+- `scripts/episode_artifact_reader.py` — **MERGE**; dataset and provenance.
+- `scripts/episode_expert_action_binder.py` — **MERGE**; expert collection.
+- `scripts/episode_expert_gate.py` — **MERGE**; expert collection.
+- `scripts/episode_handler_runtime.py` — **MERGE**; episode lifecycle.
+- `scripts/episode_readiness_gate.py` — **MERGE**; episode lifecycle.
+- `scripts/episode_terminal_contract.py` — **MERGE**; episode lifecycle.
+- `scripts/expert_collection_host.py` — **MERGE**; expert collection.
+- `scripts/expert_collection_operator.py` — **MERGE**; expert collection.
+- `scripts/expert_episode_contract.py` — **MERGE**; expert collection.
+- `scripts/expert_episode_lifecycle_node.py` — **MERGE**; expert collection.
+- `scripts/expert_episode_session.py` — **MERGE**; expert collection.
+- `scripts/expert_recorder_publishers.py` — **MERGE**; expert collection.
+- `scripts/expert_recorder_runtime.py` — **MERGE**; expert collection.
+- `scripts/expert_tick_contract.py` — **MERGE**; expert collection.
+- `scripts/expert_transition_core.py` — **MERGE**; expert collection.
+- `scripts/expert_transition_recorder.py` — **MERGE**; expert collection.
+- `scripts/export_actor_onnx.py` — **MOVE_TOOL**; ONNX export.
+- `scripts/filter_validation_replay.py` — **MERGE**; training replay validation filter.
+- `scripts/fixed_replay_mix.py` — **MERGE**; training replay source mixture.
+- `scripts/fixed_s8_transition_pilot_validate.py` — **MOVE_TOOL**; offline fixed-S8 capture certification.
+- `scripts/four_obstacle_validation_split.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/frozen_c6_h9_replay.py` — **MERGE**; frozen replay.
+- `scripts/gazebo_scene_pose_verifier.py` — **MERGE**; Gazebo communication.
+- `scripts/gbl_pool_switch_collision_probe.py` — **MOVE_TEST**; regression probes.
+- `scripts/h9_training_readiness.py` — **MOVE_TOOL**; dataset and validation tools.
+- `scripts/handler_readiness_smoke.py` — **KEEP**; ROS readiness probe.
+- `scripts/handler_session_coordinator.py` — **MERGE**; episode lifecycle.
+- `scripts/handler_zero_action_smoke.py` — **KEEP**; ROS zero-action probe.
+- `scripts/inspect_terminal_handshake.py` — **MOVE_TOOL**; terminal evidence inspection.
+- `scripts/laser_distance.py` — **MERGE**; observation and sensor evidence.
+- `scripts/live_depth_view.py` — **MOVE_TOOL**; depth diagnostics.
+- `scripts/manage_scenario_pools.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/metric_aggregator.py` — **MOVE_TOOL**; metrics aggregation.
+- `scripts/metric_collector.py` — **KEEP**; metrics ROS collector.
+- `scripts/migrate_reviewed_pool_checkpoint.py` — **MOVE_TOOL**; dataset and validation tools.
+- `scripts/observed_command_evidence.py` — **MERGE**; expert collection.
+- `scripts/planner_timing.py` — **MERGE**; metrics and monitoring.
+- `scripts/plot_existing_expert_trajectories.py` — **MOVE_TOOL**; trajectory plotting.
+- `scripts/pose_source_contract.py` — **MERGE**; Gazebo communication.
+- `scripts/prepare_gbl_mixed_handoff.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/promote_reviewed_dynamic_variants.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/qbot_observation.py` — **MERGE**; observation and sensor evidence.
+- `scripts/raw_capture_core.py` — **MERGE**; dataset and provenance.
+- `scripts/raw_depth_capture.py` — **MERGE**; dataset and provenance.
+- `scripts/review_active_training_pool.sh` — **KEEP**; scenario review command.
+- `scripts/review_training_layout.sh` — **KEEP**; scenario review command.
+- `scripts/run_autonomous_collection.sh` — **KEEP**; shell command workflows.
+- `scripts/run_dynamic_expert_collection.sh` — **KEEP**; shell command workflows.
+- `scripts/run_expert_collection.sh` — **KEEP**; shell command workflows.
+- `scripts/run_expert_five_layouts_collection.sh` — **KEEP**; shell command workflows.
+- `scripts/run_expert_reconciliation_collection.sh` — **KEEP**; shell command workflows.
+- `scripts/run_gbl_expert_collection.sh` — **KEEP**; shell command workflows.
+- `scripts/run_sim09_training.py` — **MERGE**; training orchestration.
+- `scripts/run_sim09_training.sh` — **KEEP**; shell command workflows.
+- `scripts/run_validation_metrics.sh` — **KEEP**; shell command workflows.
+- `scripts/s8_runtime_scenario.py` — **MERGE**; scenario management.
+- `scripts/scenario_handler_gazebo.py` — **MERGE**; Gazebo communication.
+- `scripts/scenario_handler_runtime.py` — **MERGE**; scenario management.
+- `scripts/scenario_manifest_binding.py` — **MERGE**; scenario management.
+- `scripts/scenario_ready_evidence.py` — **MERGE**; scenario management.
+- `scripts/select_validation_scenes.sh` — **KEEP**; scenario selection command.
+- `scripts/sim09_checkpoint_compatibility.py` — **MERGE**; checkpoint compatibility.
+- `scripts/sim09_compound_collision_regression.py` — **MOVE_TEST**; regression probes.
+- `scripts/sim09_contact_terminal_probe.py` — **MOVE_TEST**; regression probes.
+- `scripts/sim09_expert_step_authority_node.py` — **MERGE**; expert collection.
+- `scripts/sim09_expert_tick_authority.py` — **MERGE**; expert collection.
+- `scripts/sim09_exploration_policy.py` — **MERGE**; autonomous collection.
+- `scripts/sim09_handler_binding.py` — **MERGE**; scenario management.
+- `scripts/sim09_handler_reset_authority.py` — **MERGE**; episode lifecycle.
+- `scripts/sim09_handler_trace_regression.py` — **MOVE_TEST**; regression probes.
+- `scripts/sim09_shadow_actor.py` — **MERGE**; evaluation and deployment.
+- `scripts/sim09_step_evaluator.py` — **MERGE**; reward and transition evaluation.
+- `scripts/sim09_validation_preflight.py` — **MOVE_TOOL**; evaluation preflight.
+- `scripts/sim09_validation_protocol.py` — **MERGE**; evaluation validation protocol.
+- `scripts/stage_reviewed_dynamic_variants.py` — **MOVE_TOOL**; scenario maintenance.
+- `scripts/teleop_evidence.py` — **MERGE**; expert collection.
+- `scripts/teleop_mapping_validate.py` — **MOVE_TOOL**; dataset and validation tools.
+- `scripts/teleop_preflight_recorder.py` — **KEEP**; teleop preflight ROS node.
+- `scripts/teleop_preflight_validate.py` — **MOVE_TOOL**; dataset and validation tools.
+- `scripts/terminal_authority.py` — **MERGE**; episode terminal lifecycle.
+- `scripts/terminal_authority_node.py` — **KEEP**; terminal authority ROS node.
+- `scripts/terminal_authority_protocol.py` — **MERGE**; episode terminal lifecycle.
+- `scripts/terminal_confirmation.py` — **MERGE**; episode terminal lifecycle.
+- `scripts/terminal_episode_quarantine.py` — **MERGE**; episode terminal lifecycle.
+- `scripts/terminal_gazebo_goal.py` — **MERGE**; Gazebo communication.
+- `scripts/terminal_inspection.py` — **MERGE**; episode terminal lifecycle.
+- `scripts/terminal_ros_handshake.py` — **MERGE**; episode terminal lifecycle.
+- `scripts/terminal_trainer_client.py` — **MERGE**; episode terminal lifecycle.
+- `scripts/tld3_actor_node.py` — **MERGE**; evaluation and deployment.
+- `scripts/tld3_dashboard_sim09.py` — **MOVE_TOOL**; training dashboard.
+- `scripts/tld3_episode_manager.py` — **MERGE**; episode lifecycle.
+- `scripts/tld3_eval_node_sim09.py` — **MERGE**; evaluation and deployment.
+- `scripts/tld3_metrics.py` — **MERGE**; metrics and monitoring.
+- `scripts/tld3_networks.py` — **MERGE**; network definitions.
+- `scripts/tld3_plot_analysis_sim09.py` — **MOVE_TOOL**; training plot analysis.
+- `scripts/tld3_td3.py` — **MERGE**; TD3 optimization and replay.
+- `scripts/tld3_train_node.py` — **KEEP**; alternate Sim08 trainer.
+- `scripts/tld3_train_node_sim09.py` — **MERGE**; training orchestration.
+- `scripts/tld3_training_core.py` — **MERGE**; reward and transition evaluation.
+- `scripts/tld3_training_observer.py` — **MERGE**; metrics and monitoring.
+- `scripts/training_manager_curriculum.py` — **MERGE**; scenario management.
+- `scripts/training_manager_experiment.py` — **MERGE**; training orchestration.
+- `scripts/training_manager_exploration.py` — **MERGE**; autonomous collection.
+- `scripts/training_manager_facade.py` — **MERGE**; training orchestration.
+- `scripts/training_manager_preflight.py` — **MERGE**; training orchestration.
+- `scripts/training_manager_replay.py` — **MERGE**; TD3 optimization and replay.
+- `scripts/training_manager_scenario.py` — **MERGE**; scenario management.
+- `scripts/training_manager_status.py` — **MERGE**; training orchestration.
+- `scripts/training_manager_training.py` — **MERGE**; training orchestration.
+- `scripts/training_observer_telemetry.py` — **MERGE**; metrics and monitoring.
+- `scripts/unified_capture_finalize.py` — **MERGE**; dataset and provenance.
+- `scripts/unified_collection_dry_run.py` — **MOVE_TOOL**; dataset and validation tools.
+- `scripts/unified_collection_store.py` — **MERGE**; dataset and provenance.
+- `scripts/unified_ledger.py` — **MERGE**; dataset and provenance.
+- `scripts/unified_traceability.py` — **MERGE**; dataset and provenance.
+- `scripts/unified_traceability_links.py` — **MERGE**; dataset and provenance.
+- `scripts/validation_checklist_tracker.py` — **MOVE_TOOL**; dataset and validation tools.
+
