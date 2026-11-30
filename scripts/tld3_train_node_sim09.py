@@ -33,7 +33,7 @@ from rclpy.clock import Clock, ClockType
 from rclpy.executors import ExternalShutdownException
 from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
-from laser_distance import LaserBuffer
+from core.observation import LaserBuffer
 
 from qbot2e_sim.msg import QbotObservation
 from core.episode_manager import TLD3EpisodeManager
@@ -66,7 +66,7 @@ from core.episode_manager import save_unverified_episode
 from core.episode_manager import TerminalTrainerClient
 from core.episode_manager import TerminalRosHandshakeMixin
 from core.gazebo_interface import resolve_pose_source_lineage
-from dynamic_obstacle_evidence import DynamicPoseBuffer, publish_dynamic_velocity
+from core.gazebo_interface import DynamicPoseBuffer, publish_dynamic_velocity
 
 try:
     from gz.msgs.twist_pb2 import Twist as GazeboTwist

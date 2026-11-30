@@ -7,8 +7,8 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from qbot_observation import QbotObservationNode
-from depth_pose_sync import DepthPoseSync
+from core.observation import QbotObservationNode
+from core.observation import DepthPoseSync
 from core.episode_manager import TLD3EpisodeManager
 
 

@@ -135,9 +135,7 @@ install(
     scripts/autonomous_exploration_controller.py
     scripts/autonomous_collection_host.py
     scripts/sim09_exploration_policy.py
-    scripts/laser_distance.py
     scripts/sim09_step_evaluator.py
-    scripts/depth_pose_sync.py
     scripts/sim09_expert_tick_authority.py
     scripts/collection_session_manager.py
     scripts/collection_session_runtime.py

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from laser_distance import LaserBuffer, extract_laser_minimum
+from core.observation import LaserBuffer, extract_laser_minimum
 from sim09_step_evaluator import evaluate_sim09_step
 from core.reward import RewardConfig, compute_reward
 

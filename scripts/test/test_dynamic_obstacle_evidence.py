@@ -5,7 +5,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dynamic_obstacle_evidence import DynamicPoseBuffer, box_clearance, validate_transition_evidence
+from core.gazebo_interface import DynamicPoseBuffer, box_clearance, validate_transition_evidence
 
 
 def pose(name, x, y):
@@ -59,7 +59,7 @@ def test_transition_evidence_rejects_stale_or_wrong_observation_lineage():
 
 
 def test_shared_velocity_command_requires_connection_and_stops():
-    from dynamic_obstacle_evidence import publish_dynamic_velocity
+    from core.gazebo_interface import publish_dynamic_velocity
 
     class Publisher:
         connected = True

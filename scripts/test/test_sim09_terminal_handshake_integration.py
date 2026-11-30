@@ -173,7 +173,7 @@ def test_unmatched_goal_observation_waits_without_admitting_or_extending_deadlin
 def test_training_reuses_certified_dynamic_motion_and_pose_buffer(monkeypatch):
     from types import SimpleNamespace as NS
     from core.episode_manager import TLD3EpisodeManager
-    from dynamic_obstacle_evidence import DynamicPoseBuffer
+    from core.gazebo_interface import DynamicPoseBuffer
 
     class Publisher:
         def __init__(self):

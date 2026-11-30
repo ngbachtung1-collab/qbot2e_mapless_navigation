@@ -36,7 +36,7 @@ BASELINE_FILES = (
     "core/reward.py",
     "scripts/tld3_episode_manager.py",
     "core/episode_manager.py",
-    "scripts/qbot_observation.py",
+    "core/observation.py",
     "scripts/tld3_actor_node.py",
     "params/qbot2e_sim09_training.yaml",
     "params/qbot2e_sim09_actor.yaml",
@@ -137,7 +137,7 @@ def source_bindings() -> dict[str, Any]:
             "update": "core/td3.py:TLD3Agent.update",
             "checkpoint": "core/td3.py:TLD3Agent.save_checkpoint/load_checkpoint",
             "reward": "core/reward.py:compute_reward",
-            "normalization": "scripts/qbot_observation.py:QbotObservationNode",
+            "normalization": "core/observation.py:QbotObservationNode",
         },
         "ros_gazebo": {
             "observation": {"topic": "/qbot2e/observation", "message": "qbot2e_sim/msg/QbotObservation"},

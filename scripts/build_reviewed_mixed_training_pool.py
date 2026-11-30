@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from dynamic_obstacle_evidence import validate_dynamic_scene
+from core.gazebo_interface import validate_dynamic_scene
 from core.scenario_manager import load_s8_runtime_scenario, pool_environment_signature
 
 ROOT = Path(__file__).resolve().parents[1]

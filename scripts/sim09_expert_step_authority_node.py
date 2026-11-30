@@ -22,7 +22,7 @@ from rclpy.qos import (DurabilityPolicy, HistoryPolicy, QoSProfile,
 from ros_gz_interfaces.msg import Contacts
 from std_msgs.msg import String
 from sensor_msgs.msg import LaserScan
-from laser_distance import LaserBuffer
+from core.observation import LaserBuffer
 
 from qbot2e_sim.msg import QbotObservation
 from expert_tick_contract import EXPERT_TICK_TOPIC, parse_accepted_tick
@@ -34,7 +34,7 @@ from core.reward import RewardConfig
 from tld3_training_core import (circle_intersects_oriented_box,
                                 contact_collision_reason)
 from core.scenario_manager import load_s8_runtime_scenario
-from dynamic_obstacle_evidence import DynamicPoseBuffer, publish_dynamic_velocity, validate_dynamic_scene
+from core.gazebo_interface import DynamicPoseBuffer, publish_dynamic_velocity, validate_dynamic_scene
 
 
 def boundary_collision_reason(

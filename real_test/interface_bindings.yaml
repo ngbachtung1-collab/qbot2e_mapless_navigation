@@ -17,7 +17,7 @@ production:
   world_argument_authorization: User authorized the world argument and Task 08 fixed-scenario interface;
     all added production launch arguments retain the existing defaults.
 observation:
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
   message_definition_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/msg/QbotObservation.msg
   topic: /qbot2e/observation
   message_type: qbot2e_sim/msg/QbotObservation
@@ -56,7 +56,7 @@ history:
   initialization: Repeat first valid observation history_length times; append one vector per subsequent
     nonterminal observation. Clear on activation, initial observation, and episode finish.
 normalization:
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
   goal_distance_function: 'QbotObservationNode._publish_observation: goal_distance / self._max_goal_distance'
   goal_distance_max_raw: 7.0710678118654755
   goal_distance_parameter: maximum_goal_distance_m
@@ -155,44 +155,44 @@ source_evidence:
   line: 13
   exact_source: world_file = LaunchConfiguration("world")
 - binding: observation.callback_or_builder
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 746
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 951
   exact_source: 'def _publish_observation(self) -> None:'
 - binding: observation.topic
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 75
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 99
   exact_source: self.declare_parameter("observation_topic", "/qbot2e/observation")
 - binding: observation.message_type
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 33
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 37
   exact_source: from qbot2e_sim.msg import QbotObservation
 - binding: observation.observation_vector_field
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 834
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1077
   exact_source: message.vector = vector
 - binding: observation.depth_sector_variable
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 156
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 205
   exact_source: self._latest_sectors
 - binding: observation.depth_sector_count
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 36
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 58
   exact_source: SECTOR_COUNT = 18
 - binding: observation.goal_distance_variable
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 787
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1028
   exact_source: goal_distance = math.hypot(delta_x, delta_y)
 - binding: observation.goal_angle_variable
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 789
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1030
   exact_source: goal_angle = wrap_to_pi(goal_bearing - robot_yaw_local)
 - binding: observation.linear_velocity_variable
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 828
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1071
   exact_source: message.linear_velocity_mps = float(self._linear_velocity)
 - binding: observation.angular_velocity_variable
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 830
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1073
   exact_source: message.angular_velocity_radps = float(self._angular_velocity)
 - binding: history.builder_function
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
@@ -223,34 +223,34 @@ source_evidence:
   line: 145
   exact_source: tensor = torch.from_numpy(sequence).unsqueeze(0).to(self.device)
 - binding: normalization.goal_distance_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 792
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1033
   exact_source: goal_distance / self._max_goal_distance
 - binding: normalization.goal_distance_max_raw
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 95
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 124
   exact_source: self.declare_parameter("maximum_goal_distance_m", math.sqrt(50.0))
 - binding: normalization.goal_distance_clip
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 791
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1032
   exact_source: "goal_distance_normalized = clamp(\n            goal_distance / self._max_goal_distance,\n\
     \            0.0,\n            1.0,\n        )"
 - binding: normalization.goal_angle_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 796
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1037
   exact_source: goal_angle_normalized = clamp(goal_angle / math.pi, -1.0, 1.0)
 - binding: normalization.depth_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 443
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 535
   exact_source: clearance = (distance_m - self._near) / (self._far - self._near)
 - binding: normalization.velocity_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 797
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1038
   exact_source: "linear_velocity_normalized = clamp(\n            self._linear_velocity / self._max_linear_speed,\n\
     \            -1.0,\n            1.0,\n        )"
 - binding: normalization.velocity_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
-  line: 802
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
+  line: 1043
   exact_source: "angular_velocity_normalized = clamp(\n            self._angular_velocity / self._max_angular_speed,\n\
     \            -1.0,\n            1.0,\n        )"
 - binding: normalization.depth_near_range_m
@@ -332,7 +332,7 @@ verification:
   protected_sha256:
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py: eb02cb78cae9c810f7c47adf5d2247f611c9c433a1ddc394da127236065cbc78
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py: d5f49e950e3a3650aef266796fb7c8a5ea8171898e7fba24d61877afb7b2043a
-    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py: d7269fe9d36c650f1de08a126716c37d24f136254e030ac7d328401ea0c931b1
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py: 86aae96148a8e90e3b88982bdade0fdd00959f916e5b11b4440fe647517b95be
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py: fbee61b73b0726de01a2bc612ea1336300416297fb97ab670f8e171938a5ab5d
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py: 0bdd60045a665d2597fbd295d6d0ecb22816a7121e96f10d71d6c65bf00ebfa2
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/replay_buffer.py: 6ca5abb5da17a4659dd5982a42dd03252333955e536e55dbc39af084bc62c8b5

@@ -1,6 +1,6 @@
 import math
 import pytest
-from depth_pose_sync import DepthPoseSync
+from core.observation import DepthPoseSync
 
 
 def test_source_time_interpolation_uses_short_yaw_path():

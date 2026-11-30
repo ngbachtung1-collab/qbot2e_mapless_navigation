@@ -33,7 +33,7 @@ except ModuleNotFoundError:  # pure parser tests do not require ROS
     qos_profile_sensor_data = None
 
 from expert_recorder_runtime import ExpertRecorderRuntime, MeasuredObservation
-from dynamic_obstacle_evidence import validate_transition_evidence
+from core.gazebo_interface import validate_transition_evidence
 from expert_episode_contract import ExpertEpisodeContract
 from core.dataset import RawDepthStore
 from sim09_shadow_actor import Sim09ShadowActor

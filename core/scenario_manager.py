@@ -1009,7 +1009,7 @@ def load_s8_runtime_scenario(*, manifest_path: Path, materialization_index_path:
     if row.get("dynamic_motion") is not None:
         # Preserve the existing expert motion contract and its certified-world
         # provenance when the same scene is selected for training.
-        from dynamic_obstacle_evidence import validate_dynamic_scene
+        from core.gazebo_interface import validate_dynamic_scene
         dynamic_motion = validate_dynamic_scene(row, entry, world_path)
 
     obstacles: list[ObstaclePose] = []
