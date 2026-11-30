@@ -979,6 +979,8 @@ The following list combines the task document ownership candidates with local AS
 
 The scan left 14 top-level scripts without an explicit task-document owner. `training_manager_preflight.py` embeds source filenames and `module.py:Class.method` strings for network/TD3 ownership, so changing imports alone would not preserve its checks. `tld3_actor_node.py` uses `torch.load` without an explicit `weights_only` argument, and the ONNX exporter and checkpoint migration tool explicitly use `weights_only=False`; serialized object/class compatibility and trusted artifact handling require separate review before moving the affected modules. A literal search found no production references to `scripts/test`, but this is not proof that dynamically constructed or external consumers do not exist.
 
+Corrections to the mechanically proposed dispositions below: `fixed_replay_mix.py` and `frozen_c6_h9_replay.py` are active trainer dependencies and belong to replay/training ownership, not merely offline tools; `filter_validation_replay.py` is invoked by the active launcher and must preserve its runtime behavior. `sim09_validation_protocol.py` is imported by the evaluator and scenario-comparison workflows, so its protocol logic is production/evaluation code, not test-only. `depth_diagnostic.py` and `live_depth_view.py` are independent diagnostics and are tool candidates; `metric_collector.py` is an independently launched ROS executable. APF, DWA, expert authority/lifecycle, and observation implementations have executable process boundaries that need preserved entry points even if their implementation is merged. These corrections supersede simplistic task-section matching in the per-file list.
+
 Manual review of the 14 unmatched files establishes these provisional owners and dispositions (callers in the table remain relevant):
 
 * `export_actor_onnx.py`: **MOVE_TOOL**, ONNX export; CMake currently installs it as an executable and deployment users may call it independently.
@@ -1630,6 +1632,8 @@ AST inspection of 33 launch files under `launch/`, `real_test/launch/` and `data
 Nonliteral executable values for a literal qbot2e_sim package: none found.
 
 Launch interface inspection: all 21 top-level package launch files returned successfully from `ros2 launch qbot2e_sim <name> --show-args` in the isolated `/tmp/qbot_refactor_clean/install` environment. Output was written under `/tmp/qbot_refactor_clean/launch_checks/`. This enumerates declared launch arguments without executing nodes; it does not resolve conditional execution, test subprocess dependencies, or supersede the non-executable autonomous-controller finding.
+
+Build metadata: `package.xml` declares `ament_cmake`, `rosidl_default_generators`, `rosidl_default_runtime`, `std_msgs`, ROS runtime packages and Python NumPy/SciPy/Matplotlib/ONNX/PyTorch/YAML dependencies. `CMakeLists.txt` also directly calls `find_package(gz_gui_vendor REQUIRED)`, `find_package(gz-gui8 REQUIRED)` and `find_package(Qt5 REQUIRED COMPONENTS Core)`. The isolated build succeeded on this host with those packages already installed; dependency resolution on a clean host has not been checked. F01 must preserve the Qt/Gazebo plugin and message-generation build requirements as well as the Python modules.
 
 ## A02 source tracking and command-chain check
 
