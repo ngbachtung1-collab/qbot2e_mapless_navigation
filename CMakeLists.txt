@@ -119,7 +119,6 @@ install(
   FILES
     scripts/actor_mat_recorder.py
     scripts/tld3_training_core.py
-    scripts/tld3_td3.py
     scripts/tld3_metrics.py
     scripts/planner_timing.py
     scripts/unified_ledger.py
@@ -158,7 +157,6 @@ install(
     scripts/collection_session_manager.py
     scripts/collection_session_runtime.py
     scripts/training_manager_exploration.py
-    scripts/training_manager_replay.py
     scripts/frozen_c6_h9_replay.py
     scripts/fixed_replay_mix.py
     scripts/training_manager_experiment.py
