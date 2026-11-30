@@ -67,3 +67,16 @@ def test_selector_is_seed_repeatable(tmp_path):
     two = ScenarioHandler(catalog, backend).prepare(
         ScenarioRequest("two", catalog.catalog_hash, "EXPERT", ("TRAIN_POOL",), None, "uniform-v1", 7))
     assert one.scenario_instance_id == two.scenario_instance_id
+
+
+def test_recorded_comparison_family_extension_reaches_scenario_owner():
+    import scenario_handler_runtime as legacy
+    from core import scenario_manager
+
+    marker = "TEST_COMPATIBILITY_FAMILY"
+    assert legacy.PRIMARY_FAMILIES is scenario_manager.PRIMARY_FAMILIES
+    try:
+        legacy.PRIMARY_FAMILIES.add(marker)
+        assert marker in scenario_manager.PRIMARY_FAMILIES
+    finally:
+        legacy.PRIMARY_FAMILIES.discard(marker)
