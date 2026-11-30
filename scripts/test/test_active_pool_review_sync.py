@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'dataset/scenario_design'))
 sys.path.insert(0,str(ROOT/'scripts'))
 import active_pool_review_operator as editor
-import manage_scenario_pools as selector
+from tools import scenario_design as selector
 
 
 def put(path, value):
@@ -35,8 +35,8 @@ def test_approved_revision_updates_total_and_keeps_validation(tmp_path,monkeypat
     put(split,{'active':True,'scenario_instance_ids':['v']})
     for name,value in [('ACTIVE',active),('SPLIT',split),('POOLS',pools),('TOTAL',total),('SELECTION',selection),('GUIDED',guided)]:monkeypatch.setattr(editor,name,value)
     editor.mark_split_changed();editor.sync_total('a','a2')
-    for name,value in [('ACTIVE',active),('SPLIT',splitdir),('VAL',validation),('TOTAL',total),('STATE',selection)]:monkeypatch.setattr(selector,name,value)
-    allrows,train,val,_=selector.validate()
+    for name,value in [('ACTIVE',active),('SPLIT',splitdir),('VAL',validation),('TOTAL',total),('STATE',selection)]:monkeypatch.setattr(selector,'POOL_MANAGER_'+name,value)
+    allrows,train,val,_=selector.pool_validate()
     assert [r['scenario_instance_id'] for r in allrows]==['a2','b','v']
     assert {r['scenario_instance_id'] for r in train}=={'a2','b'}
     assert {r['scenario_instance_id'] for r in val}=={'v'}
