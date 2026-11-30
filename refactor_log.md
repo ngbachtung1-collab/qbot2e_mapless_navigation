@@ -2994,3 +2994,232 @@ User clarification: the expert data were already recorded. The existing expert r
 * Shared metrics trial CSV fields are `controller, scenario, trial_id, seed, outcome, success, collision, deadlock, timeout, path_length_m, time_to_goal_s, planner_cycles`; timing CSV fields are `controller, scenario, trial_id, cycle_id, compute_time_ms, deadline_miss`. Evaluation/collection outputs and traceability schemas must stay readable without migration.
 
 This is a source-derived contract draft backed by the baseline checks above, not a full audit of every node, service, CLI argument, telemetry field, or live terminal race. Complete those remaining details before accepting A04 or moving source.
+
+### A04 CLI option inventory (static, incomplete)
+
+Literal `argparse.add_argument` option/positional names and source line numbers in top-level Python scripts, in source order. This is an inventory, not a substitute for per-command `--help`, defaults, exit codes, effects, shell wrappers or dynamic argument construction; retain those behaviors and verify before each change.
+
+- `scripts/autonomous_collection_host.py`: `--scenario-manifest` (line 28), `--materialization-index` (line 29), `--artifact-root` (line 30), `--session-id` (line 31), `--scenario-instance-id` (line 33), `--selector-config-id` (line 34), `--shadow-actor-checkpoint` (line 35), `--target` (line 36), `--seed` (line 37), `--max-episodes` (line 38), `--startup-timeout-s` (line 39), `--completion-timeout-s` (line 40), `--cancel-path` (line 41), `--gui` (line 42).
+- `scripts/autonomous_collection_operator.py`: `--status` (line 101), `--artifact-root` (line 102), `--session-id` (line 103), `--target` (line 104), `--scenario-manifest` (line 105), `--materialization-index` (line 106), `--shadow-actor-checkpoint` (line 107), `--seed` (line 109), `--startup-timeout-s` (line 110), `--completion-timeout-s` (line 111), `--continuous` (line 112).
+- `scripts/build_threshold_laser_handoff.py`: `--output-dir` (line 218), `--reward-version` (line 219).
+- `scripts/collection_handoff.py`: `--collection-root` (line 181), `--depth-links` (line 182), `--output` (line 183).
+- `scripts/create_autonomous_v11_pool.py`: `--source-manifest` (line 21), `--output-manifest` (line 22), `--audit-path` (line 23), `--exclude` (line 24).
+- `scripts/create_reused_start_goal_pair.py`: `--obstacle-source` (line 28), `--out` (line 28), `--pose-source` (line 28), `--source-manifest` (line 28).
+- `scripts/derive_c6_simple_static_rewards.py`: `--project-root` (line 143), `--exact-inclusion` (line 144), `--output` (line 145), `--summary` (line 146).
+- `scripts/expert_collection_host.py`: `--scenario-manifest` (line 334), `--materialization-index` (line 335), `--artifact-root` (line 336), `--review-root` (line 337), `--session-id` (line 338), `--target` (line 339), `--selector-config-id` (line 341), `--scenario-instance-id` (line 342), `--seed` (line 344), `--max-episodes` (line 346), `--startup-timeout-s` (line 348), `--review-timeout-s` (line 349), `--cancel-path` (line 350), `--headless` (line 352).
+- `scripts/expert_collection_operator.py`: `--scenario-manifest` (line 249), `--materialization-index` (line 250), `--artifact-root` (line 251), `--progress` (line 252), `--source-scenario-prefix` (line 253), `--repeat-approved-scenarios` (line 255), `--repeat-skipped-scenarios` (line 257), `--approved-scenes-once` (line 259), `--start-scenario-instance-id` (line 261), `--target` (line 267), `--startup-timeout-s` (line 268).
+- `scripts/export_actor_onnx.py`: `--checkpoint` (line 40), `--training-config` (line 41), `--output` (line 42).
+- `scripts/fixed_s8_transition_pilot_validate.py`: `--ledger` (line 234), `--observations` (line 235), `--depth-frames` (line 236), `--manifest` (line 237), `--materialization-index` (line 238), `--scenario-instance-id` (line 239), `--world` (line 240), `--output` (line 241).
+- `scripts/four_obstacle_validation_split.py`: `action` (line 13).
+- `scripts/gbl_pool_switch_collision_probe.py`: `--gui` (line 58), `--output` (line 59), `--drive-timeout-s` (line 60).
+- `scripts/h9_training_readiness.py`: `--integration-state` (line 72), `--quota-summary` (line 73), `--handoff-manifest` (line 74), `--authorized` (line 75).
+- `scripts/inspect_terminal_handshake.py`: `run_or_metrics_directory` (line 101), `--episode-id` (line 102).
+- `scripts/manage_scenario_pools.py`: `command` (line 139), `items` (line 139).
+- `scripts/metric_aggregator.py`: `trial_csv` (line 288), `planner_timing_csv` (line 289), `--output-json` (line 290).
+- `scripts/plot_existing_expert_trajectories.py`: `--artifact-root` (line 254), `--out-dir` (line 255), `--scenario-manifest` (line 256), `--limit` (line 257).
+- `scripts/prepare_gbl_mixed_handoff.py`: `--active-manifest` (line 185), `--active-index` (line 186), `--candidates` (line 187), `--partitions` (line 188), `--staged-index` (line 189), `--output` (line 190), `--approve-requested-scenes` (line 191), `--geometry-evidence` (line 193), `--depth-evidence` (line 194), `--detour-summary` (line 195), `--contact-probe` (line 196).
+- `scripts/run_sim09_training.py`: `--resume` (line 470), `--gbl-pool-transfer` (line 471), `--acknowledge-unverified` (line 473), `--gbl-bank-transfer` (line 475), `--fresh-laser-replay` (line 477), `--dry-run` (line 479).
+- `scripts/sim09_checkpoint_compatibility.py`: `checkpoint` (line 188), `--history-length` (line 189), `--linear-speed-mps` (line 190), `--angular-speed-radps` (line 191), `--allow-untrained` (line 192), `--allow-actor-angular-saturation` (line 193).
+- `scripts/sim09_compound_collision_regression.py`: `--root` (line 234), `--output` (line 235).
+- `scripts/sim09_handler_trace_regression.py`: `--root` (line 292), `--scenario-instance-id` (line 293), `--output` (line 294).
+- `scripts/sim09_validation_preflight.py`: `--protocol` (line 55), `--panel` (line 56), `--scenario-instance-id` (line 57), `--materialization-index` (line 58), `--handoff-index` (line 59), `--checkpoint` (line 60), `--world` (line 61), `--allow-final-test` (line 62), `--skip-checkpoint` (line 63).
+- `scripts/teleop_mapping_validate.py`: `--ledger` (line 119), `--output` (line 120).
+- `scripts/teleop_preflight_validate.py`: `--ledger` (line 99), `--output` (line 100).
+- `scripts/tld3_dashboard_sim09.py`: `--data-dir` (line 49), `--host` (line 50), `--port` (line 51), `--refresh-ms` (line 52).
+- `scripts/tld3_plot_analysis_sim09.py`: `--data-dir` (line 54), `--rolling-window` (line 59), `--trajectory-episode` (line 60).
+- `scripts/tld3_training_observer.py`: `--data-dir` (line 349), `--refresh-seconds` (line 350), `--window` (line 351), `--max-rows` (line 352), `--family` (line 353), `--once` (line 354), `--headless` (line 355), `--save` (line 356), `--gui-backend` (line 357).
+- `scripts/training_manager_preflight.py`: `--output` (line 223).
+- `scripts/unified_capture_finalize.py`: `--ledger` (line 53), `--observations` (line 54), `--out` (line 55).
+- `scripts/unified_collection_dry_run.py`: `--output` (line 150).
+- `scripts/unified_traceability_links.py`: `--ledger` (line 10), `--observations` (line 11), `--output` (line 12).
+- `scripts/validation_checklist_tracker.py`: `--checklist` (line 146), `--state` (line 147), `--json` (line 155), `--item` (line 157), `--status` (line 158), `--note` (line 159), `--evidence` (line 160), `--operator` (line 161).
+
+### A04 reset, collection and provenance detail
+
+The Gazebo reset path uses `/world/<world>/control` and `/world/<world>/set_pose_vector` plus create/remove and pose evidence; the active training parameters set 5,000 ms world-control timeouts with three attempts, 4,000 ms pose-batch timeouts with three attempts, 0.5 s reset settle, 0.20 m odometry tolerance and 0.25 rad yaw tolerance. Model-only reset and a new reset-generation/clock-epoch identity precede readiness; scene geometry, robot pose, goal and fresh post-reset sensor evidence must agree before the episode can run. These are Gazebo Transport services rather than ROS service names.
+
+Expert collection uses accepted and closed tick topics `/qbot2e/expert_accepted_ticks` and `/qbot2e/expert_closed_ticks`, result `/qbot2e/expert_step_results`, safety events `/qbot2e/expert_safety_events`, episode events `/qbot2e/expert_episode_events`, plus teleop event and observed-command evidence. The authority uses reliable transient-local depth-1 handoffs for its tick/result/episode events and sensor-data QoS for observation, laser and contact. It requires a verified static scene or explicitly enabled dynamic scene. The action-to-successor pairing, source timestamps, pause/terminal flow and independent node boundaries are part of the recording contract.
+
+Raw capture identifies frames by source epoch, source timestamp and payload, and stores payload hashes; exact `(epoch,timestamp)` bindings, not nearest-frame matching, connect observations and transition histories. Unified append-only ledgers use canonical row hashes chained via `previous_ledger_row_sha256`; Level-B references Level-A row hash and filter-decision hash. Schemas include `unified-level-a-1.0`, `unified-level-b-1.0`, `unified-filter-decision-1.0`, `unified-transition-depth-links-1.0`, and `unified-capture-finalization-1.0`. Existing file content and schema identifiers must be preserved.
+
+### A04 ROS entity source inventory
+
+Static source expressions for ROS publishers, subscriptions, services, clients and timers in top-level scripts. Parameterized values and QoS variables must be resolved from the corresponding source and launch parameters; a listed entity may be conditional. Gazebo Transport services and nodes constructed outside these method calls are not included. This records interfaces for review, not their active runtime graph.
+
+**`scripts/apf_controller.py`**
+
+- line 278: `self.create_publisher(Twist, self._command_topic, 10)`
+- line 279: `self.create_subscription(QbotObservation, self._observation_topic, self._on_observation_guarded, qos_profile_sensor_data)`
+- line 287: `self.create_subscription(Contacts, self._contact_topic, self._on_contact, qos_profile_sensor_data)`
+- line 321: `self.create_timer(0.1, self._shutdown_after_collision)`
+
+**`scripts/autonomous_exploration_controller.py`**
+
+- line 70: `self.create_publisher(Twist, '/cmd_vel', 10)`
+- line 71: `self.create_publisher(String, str(self.get_parameter('action_topic').value), 50)`
+- line 77: `self.create_subscription(String, str(self.get_parameter('episode_event_topic').value), self._on_episode, episode_qos)`
+- line 80: `self.create_subscription(String, str(self.get_parameter('request_topic').value), self._on_request, episode_qos)`
+- line 83: `self.create_subscription(String, str(self.get_parameter('closed_tick_topic').value), self._on_closed, 50)`
+- line 86: `self.create_subscription(String, str(self.get_parameter('safety_event_topic').value), self._on_safety_event, episode_qos)`
+- line 91: `self.create_timer(0.05, self._try_publish_pending)`
+
+**`scripts/depth_diagnostic.py`**
+
+- line 37: `self.create_subscription(Image, self._topic, self._on_image, qos_profile_sensor_data)`
+
+**`scripts/dwa_controller.py`**
+
+- line 509: `self.create_publisher(Twist, self._command_topic, 10)`
+- line 510: `self.create_subscription(QbotObservation, self._observation_topic, self._on_observation_guarded, qos_profile_sensor_data)`
+- line 518: `self.create_subscription(Contacts, self._contact_topic, self._on_contact, qos_profile_sensor_data)`
+- line 553: `self.create_timer(0.1, self._shutdown_after_collision)`
+
+**`scripts/expert_episode_lifecycle_node.py`**
+
+- line 160: `self.create_publisher(String, str(self.get_parameter('episode_event_topic').value), episode_qos)`
+- line 162: `self.create_publisher(String, str(self.get_parameter('goal_status_topic').value), 10)`
+- line 164: `self.create_subscription(String, str(self.get_parameter('scenario_ready_topic').value), self._on_ready, episode_qos)`
+- line 166: `self.create_subscription(String, str(self.get_parameter('accepted_tick_topic').value), self._on_accepted_tick, 50)`
+- line 168: `self.create_subscription(String, str(self.get_parameter('closed_tick_topic').value), self._on_closed_tick, 50)`
+- line 170: `self.create_subscription(String, str(self.get_parameter('safety_event_topic').value), self._on_safety_event, episode_qos)`
+- line 172: `self.create_subscription(QbotObservation, str(self.get_parameter('observation_topic').value), self._on_observation, qos_profile_sensor_data)`
+- line 174: `self.create_timer(0.05, self._check_goal_fallback)`
+- line 269: `self.create_timer(1.25, self._finish_pending_collision)`
+
+**`scripts/expert_recorder_publishers.py`**
+
+- line 185: `self.create_publisher(String, episode_topic, 10)`
+- line 186: `self.create_publisher(String, result_topic, 50)`
+
+**`scripts/expert_transition_recorder.py`**
+
+- line 178: `self.create_subscription(String, '/qbot2e/teleop_events', lambda message: self._guard_callback('teleop_event', self._on_event, message), 50)`
+- line 180: `self.create_subscription(String, '/qbot2e/teleop_observed_commands', lambda message: self._guard_callback('teleop_command', self._on_command, message), 50)`
+- line 182: `self.create_subscription(String, str(self.get_parameter('autonomous_action_topic').value), lambda message: self._guard_callback('autonomous_action', self._on_autonomous_action, message), 50)`
+- line 191: `self.create_subscription(String, '/qbot2e/expert_step_results', lambda message: self._guard_callback('step_result', self._on_result, message), result_qos)`
+- line 203: `self.create_subscription(String, str(self.get_parameter('episode_event_topic').value), lambda message: self._guard_callback('episode_event', self._on_episode_event, message), episode_qos)`
+- line 216: `self.create_subscription(Image, str(self.get_parameter('depth_topic').value), lambda message: self._guard_callback('depth', self._on_depth, message), depth_qos)`
+- line 219: `self.create_subscription(QbotObservation, '/qbot2e/observation', lambda message: self._guard_callback('observation', self._on_observation, message), qos_profile_sensor_data)`
+- line 231: `self.create_publisher(String, str(self.get_parameter('accepted_tick_topic').value), tick_qos)`
+- line 233: `self.create_publisher(String, str(self.get_parameter('closed_tick_topic').value), 50)`
+- line 235: `self.create_publisher(String, '/qbot2e/expert_goal_status', 10)`
+- line 241: `self.create_publisher(String, str(self.get_parameter('autonomous_request_topic').value), request_qos)`
+- line 244: `self.create_timer(1.0 / rate, lambda: self._guard_callback('control_tick', self._on_tick))`
+
+**`scripts/gbl_pool_switch_collision_probe.py`**
+
+- line 40: `self.create_publisher(Twist, '/cmd_vel', 10)`
+- line 41: `self.create_subscription(Contacts, '/qbot2e/contacts', self.on_contacts, qos_profile_sensor_data)`
+- line 43: `self.create_subscription(Odometry, '/odom', self.on_odom, qos_profile_sensor_data)`
+
+**`scripts/handler_readiness_smoke.py`**
+
+- line 125: `self.create_publisher(Point, '/qbot2e/training_goal', latched)`
+- line 126: `self.create_publisher(Pose2D, '/qbot2e/episode_odom_origin', latched)`
+- line 127: `self.create_publisher(String, self._scenario_ready_topic, latched)`
+- line 129: `self.create_subscription(Odometry, '/odom', self._on_odom, qos_profile_sensor_data)`
+- line 130: `self.create_subscription(QbotObservation, '/qbot2e/observation', self._on_observation, 10)`
+- line 131: `self.create_timer(0.25, self._start_once)`
+- line 132: `self.create_timer(0.25, self._check_timeout)`
+
+**`scripts/handler_zero_action_smoke.py`**
+
+- line 30: `self.create_publisher(Twist, '/cmd_vel', 10)`
+- line 32: `self.create_subscription(String, '/qbot2e/teleop_observed_commands', self._on_observed_command, 20)`
+
+**`scripts/live_depth_view.py`**
+
+- line 18: `self.create_subscription(Image, '/qbot2e/depth/image_raw', self.receive, qos_profile_sensor_data)`
+
+**`scripts/metric_collector.py`**
+
+- line 270: `self.create_subscription(String, str(self.get_parameter('trial_event_topic').value), self._on_trial_event, lifecycle_qos)`
+- line 276: `self.create_subscription(Odometry, str(self.get_parameter('odom_topic').value), self._on_odometry, qos_profile_sensor_data)`
+- line 282: `self.create_subscription(String, str(self.get_parameter('planner_timing_topic').value), self._on_timing, 100)`
+
+**`scripts/planner_timing.py`**
+
+- line 156: `node.create_publisher(String, timing_topic, 100)`
+- line 163: `node.create_subscription(String, trial_event_topic, self._on_trial_event, lifecycle_qos)`
+
+**`scripts/qbot_observation.py`**
+
+- line 254: `self.create_subscription(Image, self._depth_topic, self._on_depth, qos_profile_sensor_data)`
+- line 260: `self.create_subscription(Odometry, self._odom_topic, self._on_odom, qos_profile_sensor_data)`
+- line 282: `self.create_subscription(Point, self._goal_topic, self._on_goal, goal_qos)`
+- line 288: `self.create_subscription(Pose2D, self._odom_origin_topic, self._on_odom_origin, goal_qos)`
+- line 294: `self.create_publisher(QbotObservation, self._observation_topic, 10)`
+- line 306: `self.create_publisher(Image, self._accepted_depth_topic, reliable_depth_qos)`
+- line 310: `self.create_timer(1.0 / self._publish_rate, self._publish_observation_guarded)`
+
+**`scripts/raw_depth_capture.py`**
+
+- line 45: `self.create_subscription(Image, str(self.get_parameter('depth_topic').value), self._on_depth, depth_qos)`
+- line 46: `self.create_subscription(QbotObservation, str(self.get_parameter('observation_topic').value), self._on_observation, qos_profile_sensor_data)`
+
+**`scripts/sim09_contact_terminal_probe.py`**
+
+- line 112: `self.create_subscription(String, str(self.get_parameter('episode_event_topic').value), self._on_event, event_qos)`
+- line 113: `self.create_subscription(String, str(self.get_parameter('result_topic').value), self._on_result, event_qos)`
+- line 117: `self.create_subscription(Contacts, str(self.get_parameter('contact_topic').value), self._on_contact, qos_profile_sensor_data)`
+- line 121: `self.create_publisher(Twist, str(self.get_parameter('command_topic').value), 10)`
+- line 124: `self.create_timer(0.2, self._check_timeout)`
+- line 125: `self.create_timer(1.0 / self._dynamic_rate, self._publish_dynamic_command)`
+
+**`scripts/sim09_expert_step_authority_node.py`**
+
+- line 216: `self.create_subscription(LaserScan, str(self.get_parameter('reward_scan_topic').value), self._on_reward_scan, qos_profile_sensor_data)`
+- line 226: `self.create_publisher(String, str(self.get_parameter('result_topic').value), result_qos)`
+- line 232: `self.create_publisher(String, str(self.get_parameter('safety_event_topic').value), result_qos)`
+- line 242: `self.create_subscription(String, str(self.get_parameter('accepted_tick_topic').value), self._on_tick, accepted_tick_qos)`
+- line 245: `self.create_subscription(QbotObservation, str(self.get_parameter('observation_topic').value), self._on_observation, qos_profile_sensor_data)`
+- line 247: `self.create_subscription(Contacts, str(self.get_parameter('contact_topic').value), self._on_contacts, qos_profile_sensor_data)`
+- line 264: `self.create_subscription(String, str(self.get_parameter('episode_event_topic').value), self._on_episode_event, episode_qos)`
+- line 497: `self.create_timer(delay, self._run_scheduled_evaluation)`
+
+**`scripts/teleop_preflight_recorder.py`**
+
+- line 102: `self.create_subscription(String, str(self.get_parameter('event_topic').value), self._on_event, 20)`
+- line 103: `self.create_subscription(String, str(self.get_parameter('command_topic').value), self._on_command, 20)`
+- line 104: `self.create_subscription(Odometry, str(self.get_parameter('odom_topic').value), self._on_odom, qos_profile_sensor_data)`
+
+**`scripts/terminal_authority_node.py`**
+
+- line 40: `self.create_publisher(String, str(self.get_parameter('event_topic').value), qos)`
+- line 42: `self.create_subscription(String, str(self.get_parameter('command_topic').value), self._on_command, qos)`
+- line 53: `self.create_timer(interval, self._retry)`
+
+**`scripts/tld3_actor_node.py`**
+
+- line 110: `self.create_publisher(Twist, self._command_topic, 10)`
+- line 115: `self.create_subscription(QbotObservation, self._observation_topic, self._on_observation_guarded, qos_profile_sensor_data)`
+- line 121: `self.create_timer(0.1, self._watchdog_guarded)`
+
+**`scripts/tld3_episode_manager.py`**
+
+- line 508: `self.create_publisher(Point, self._goal_topic, goal_qos)`
+- line 510: `self.create_publisher(Point, self._world_goal_topic, goal_qos)`
+- line 513: `self.create_publisher(Pose2D, self._odom_origin_topic, goal_qos)`
+- line 514: `self.create_publisher(String, self._episode_event_topic, goal_qos)`
+- line 517: `self.create_publisher(String, self._handler_readiness_evidence_topic, goal_qos)`
+- line 520: `self.create_publisher(String, self._trial_event_topic, goal_qos)`
+- line 523: `self.create_publisher(Twist, self._command_topic, 10)`
+- line 527: `self.create_subscription(QbotObservation, self._observation_topic, self._on_observation_guarded, 10)`
+- line 533: `self.create_subscription(Odometry, self._odom_topic, self._on_odom_guarded, qos_profile_sensor_data)`
+- line 539: `self.create_subscription(Contacts, self._contact_topic, self._on_contact_guarded, qos_profile_sensor_data)`
+- line 549: `self.create_timer(0.1, self._housekeeping_guarded)`
+- line 550: `self.create_timer(1.0 / self._dynamic_update_rate, self._dynamic_update_guarded)`
+
+**`scripts/tld3_eval_node_sim09.py`**
+
+- line 236: `self.create_publisher(String, '/qbot2e/terminal_authority/commands', terminal_qos)`
+- line 238: `self.create_subscription(String, '/qbot2e/terminal_authority/events', self._on_terminal_authority_event, terminal_qos)`
+- line 240: `self.create_timer(0.1, self._terminal_handshake_tick, clock=Clock(clock_type=ClockType.STEADY_TIME))`
+
+**`scripts/tld3_train_node_sim09.py`**
+
+- line 218: `self.create_subscription(LaserScan, str(self.get_parameter('reward_scan_topic').value), self._on_reward_scan, qos_profile_sensor_data)`
+- line 477: `self.create_publisher(String, '/qbot2e/terminal_authority/commands', terminal_qos)`
+- line 479: `self.create_subscription(String, '/qbot2e/terminal_authority/events', self._on_terminal_authority_event, terminal_qos)`
+- line 481: `self.create_timer(0.1, self._terminal_handshake_tick, clock=Clock(clock_type=ClockType.STEADY_TIME))`
+
