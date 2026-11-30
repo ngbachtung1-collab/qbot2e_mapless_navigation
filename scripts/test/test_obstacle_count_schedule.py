@@ -1,4 +1,5 @@
 """Contract checks for the user-selected environment-transition schedule."""
+import hashlib
 import json
 import io
 from pathlib import Path
@@ -92,3 +93,25 @@ def test_scheduled_pool_does_not_boost_frontal_labels(catalog):
             sampler.sample_training(environment_steps=3000)
             selected.append(sampler.current.scenario_instance_id)
     assert len(set(selected)) == 4
+
+
+def test_validation_split_is_resolved_from_selected_manifest_and_hash_checked(catalog, tmp_path):
+    old_manifest, old_index, _ = catalog
+    pool = tmp_path / "scenario_design" / "reviewed_mixed_training_pool_staged"
+    pool.mkdir(parents=True)
+    manifest, index = pool / "scenario_manifest.jsonl", pool / "materialization_index.json"
+    rows = [json.loads(line) for line in old_manifest.read_text().splitlines()]
+    manifest.write_text("".join(json.dumps(row) + "\n" for row in rows if len(row["obstacles"]) != 4))
+    index.write_bytes(old_index.read_bytes())
+    split = tmp_path / "scenario_design" / "four_obstacle_validation_test" / "split.json"
+    split.parent.mkdir()
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    record = {"active": True, "split_manifest_sha256": digest(manifest),
+              "split_index_sha256": digest(index)}
+    split.write_text(json.dumps(record))
+    sampler = ApprovedPoolSampler(manifest, index, 17, obstacle_schedule_enabled=True)
+    assert set(sampler._obstacle_counts.values()) == {1, 2, 3}
+    record["split_manifest_sha256"] = "changed"
+    split.write_text(json.dumps(record))
+    with pytest.raises(S8RuntimeScenarioError, match="OBSTACLE_SCHEDULE_REQUIRES"):
+        ApprovedPoolSampler(manifest, index, 17, obstacle_schedule_enabled=True)

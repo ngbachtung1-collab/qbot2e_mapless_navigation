@@ -152,7 +152,7 @@ metrics:
 source_evidence:
 - binding: production.world_argument_name
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/launch/lab_qbot2e_sim09_eval.launch.py
-  line: 13
+  line: 74
   exact_source: world_file = LaunchConfiguration("world")
 - binding: observation.callback_or_builder
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
@@ -204,7 +204,7 @@ source_evidence:
   exact_source: 'self._history: deque[np.ndarray] = deque(maxlen=self._history_length)'
 - binding: history.history_length
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_eval.yaml
-  line: 39
+  line: 50
   exact_source: 'history_length: 9'
 - binding: history.observation_dim
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py
@@ -255,7 +255,7 @@ source_evidence:
     \            -1.0,\n            1.0,\n        )"
 - binding: normalization.depth_near_range_m
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/launch/lab_qbot2e_sim09_eval.launch.py
-  line: 45
+  line: 121
   exact_source: '"near_range_m": 0.15'
 - binding: inference.actor_object
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
@@ -281,7 +281,7 @@ source_evidence:
     \ * self._w_max)\n        self._command_publisher.publish(command)"
 - binding: inference.cmd_vel_topic
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_eval.yaml
-  line: 7
+  line: 10
   exact_source: 'command_topic: /cmd_vel'
 - binding: inference.publisher_owner
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
@@ -322,7 +322,7 @@ source_evidence:
   exact_source: self._eval_sink.write(payload)
 - binding: metrics.result_output
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
-  line: 166
+  line: 256
   exact_source: self._eval_sink = CsvSink(metrics_dir / "evaluation_metrics.csv", EVAL_FIELDS)
 verification:
   task: '00'

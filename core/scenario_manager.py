@@ -686,7 +686,7 @@ class ApprovedPoolSampler:
         self._obstacle_counts = {row["scenario_instance_id"]: len(row.get("obstacles", []))
                                  for row in rows if row["partition"] == "TRAIN_POOL"}
         if self.obstacle_schedule_enabled and not {1, 2, 3, 4}.issubset(self._obstacle_counts.values()):
-            split_path = Path(__file__).resolve().parents[1] / 'dataset/scenario_design/four_obstacle_validation_test/split.json'
+            split_path = self.manager.manifest_path.parent.parent / 'four_obstacle_validation_test/split.json'
             try:
                 split = json.loads(split_path.read_text())
                 valid_split = (split.get('active') is True
