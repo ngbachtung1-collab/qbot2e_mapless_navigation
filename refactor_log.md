@@ -979,6 +979,19 @@ The following list combines the task document ownership candidates with local AS
 
 The scan left 14 top-level scripts without an explicit task-document owner. `training_manager_preflight.py` embeds source filenames and `module.py:Class.method` strings for network/TD3 ownership, so changing imports alone would not preserve its checks. `tld3_actor_node.py` uses `torch.load` without an explicit `weights_only` argument, and the ONNX exporter and checkpoint migration tool explicitly use `weights_only=False`; serialized object/class compatibility and trusted artifact handling require separate review before moving the affected modules. A literal search found no production references to `scripts/test`, but this is not proof that dynamically constructed or external consumers do not exist.
 
+Manual review of the 14 unmatched files establishes these provisional owners and dispositions (callers in the table remain relevant):
+
+* `export_actor_onnx.py`: **MOVE_TOOL**, ONNX export; CMake currently installs it as an executable and deployment users may call it independently.
+* `review_active_training_pool.sh`, `review_training_layout.sh`, `select_validation_scenes.sh`: **KEEP** as scenario review/selection wrappers pending the E02/E05 command-interface review. Their referenced operators and user-facing commands are distinct; no safe retirement has been established.
+* `sim09_checkpoint_compatibility.py`: **MERGE** into the appropriate checkpoint/training owner, subject to the trainer, shadow actor, preflight and tests retaining the same compatibility audit.
+* `teleop_preflight_recorder.py`: **KEEP**, expert-collection diagnostic ROS executable; it is directly named by the teleop launch and supplies evidence to collection and safety-gate code.
+* `terminal_authority.py`, `terminal_authority_protocol.py`, `terminal_confirmation.py`, `terminal_episode_quarantine.py`, `terminal_inspection.py`, `terminal_ros_handshake.py`, `terminal_trainer_client.py`: **MERGE**, episode/terminal lifecycle owner, preserving protocol state, quarantine, ROS transport, and distinct trainer/evaluation callers.
+* `terminal_authority_node.py`: **KEEP**, independent terminal-authority ROS executable/process; its implementation can delegate to the episode owner but the process and launch references must remain usable.
+
+Dynamic and shell review found `dataset/dataset_inspection/c6_frozen_figures.py` loading `c6_autonomous_inspection.py` with `importlib.util.spec_from_file_location`, and scenario review scripts invoking Python tools via subprocess. In particular, both `scripts/manage_scenario_pools.py` and `dataset/scenario_design/active_pool_review_operator.py` invoke `scripts/build_reviewed_mixed_training_pool.py` by path. Paths and command behavior must be updated and tested when moving those files; static imports alone are insufficient.
+
+**Pre-existing clean-install issue:** `launch/lab_qbot2e_autonomous_session.launch.py` names `autonomous_exploration_controller.py` as a ROS executable, but `CMakeLists.txt` installs it with `install(FILES ...)`. In the non-symlink isolated build at `/tmp/qbot_refactor_clean/install/qbot2e_sim/lib/qbot2e_sim`, the resulting file is mode `-rw-r--r--` and `ros2 pkg executables qbot2e_sim` does not list it. The current symlink install points to the executable source file and therefore masks this difference. This is a baseline installation failure for that executable in a normal clean install; no live collection test was run and no fix was applied. Preserve as a known blocker for the clean-install and autonomous gates; resolve under F01 as part of the authorized installation changes, without changing controller semantics.
+
 
 - `scripts/actor_mat_recorder.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/tld3_eval_node_sim09.py`.
 
