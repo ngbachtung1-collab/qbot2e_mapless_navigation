@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from sim09_validation_protocol import (
+from core.scenario_manager import (
     ValidationProtocolError,
     load_validation_protocol,
     select_validation_case,

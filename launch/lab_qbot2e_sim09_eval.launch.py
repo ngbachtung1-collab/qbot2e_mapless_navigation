@@ -18,7 +18,7 @@ if str(_MODULE_DIR) not in sys.path:
     sys.path.insert(0, str(_MODULE_DIR))
 
 from sim09_handler_binding import load_binding
-from sim09_validation_protocol import load_validation_protocol, select_validation_case
+from core.scenario_manager import load_validation_protocol, select_validation_case
 
 
 def _enabled(value: str) -> bool:

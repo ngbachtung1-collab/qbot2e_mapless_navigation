@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from core.scenario_manager import load_binding
-from sim09_validation_protocol import load_validation_protocol, select_validation_case
+from core.scenario_manager import load_validation_protocol, select_validation_case
 
 
 def preflight(args: argparse.Namespace) -> dict[str, object]:
