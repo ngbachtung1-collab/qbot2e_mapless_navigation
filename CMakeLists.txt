@@ -140,14 +140,12 @@ install(
     scripts/sim09_step_evaluator.py
     scripts/terminal_confirmation.py
     scripts/terminal_episode_quarantine.py
-    scripts/terminal_gazebo_goal.py
     scripts/depth_pose_sync.py
     scripts/terminal_authority.py
     scripts/terminal_authority_protocol.py
     scripts/terminal_trainer_client.py
     scripts/terminal_ros_handshake.py
     scripts/terminal_inspection.py
-    scripts/pose_source_contract.py
     scripts/sim09_expert_tick_authority.py
     scripts/collection_session_manager.py
     scripts/collection_session_runtime.py
@@ -163,10 +161,8 @@ install(
     scripts/s8_runtime_scenario.py
     scripts/scenario_manifest_binding.py
     scripts/scenario_handler_runtime.py
-    scripts/scenario_handler_gazebo.py
     scripts/episode_handler_runtime.py
     scripts/episode_readiness_gate.py
-    scripts/gazebo_scene_pose_verifier.py
     scripts/scenario_ready_evidence.py
     scripts/handler_session_coordinator.py
     scripts/observed_command_evidence.py

@@ -65,7 +65,7 @@ from terminal_episode_quarantine import EpisodeQuarantine
 from terminal_inspection import save_unverified_episode
 from terminal_trainer_client import TerminalTrainerClient
 from terminal_ros_handshake import TerminalRosHandshakeMixin
-from pose_source_contract import resolve_pose_source_lineage
+from core.gazebo_interface import resolve_pose_source_lineage
 from dynamic_obstacle_evidence import DynamicPoseBuffer, publish_dynamic_velocity
 
 try:

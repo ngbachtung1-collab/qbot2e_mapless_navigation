@@ -73,7 +73,7 @@ from episode_readiness_gate import (
     OdomSample as ReadinessOdomSample,
     ReadinessGateError,
 )
-from gazebo_scene_pose_verifier import ScenePoseVerificationError, verify_materialized_pose_info
+from core.gazebo_interface import ScenePoseVerificationError, verify_materialized_pose_info
 from planner_timing import TrialEvent, encode_trial_event
 from s8_runtime_scenario import ApprovedPoolSampler, FixedScenarioSampler, load_s8_runtime_scenario, pool_environment_signature
 from training_manager_scenario import ScenarioManager, ScenarioContractError

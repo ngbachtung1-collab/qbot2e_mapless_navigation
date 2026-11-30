@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gazebo_scene_pose_verifier import (ScenePoseVerificationError, parse_pose_info,
+from core.gazebo_interface import (ScenePoseVerificationError, parse_pose_info,
                                         verify_materialized_pose_info)
 
 
@@ -77,5 +77,5 @@ def test_protobuf_omitted_zero_w_preserves_pi_yaw():
 
 
 def _yaw_for_test(pose):
-    from gazebo_scene_pose_verifier import _yaw
+    from core.gazebo_interface import _yaw
     return _yaw(pose)

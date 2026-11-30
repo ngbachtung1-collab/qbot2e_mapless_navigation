@@ -7,7 +7,7 @@ import math
 from terminal_confirmation import (
     ReceiptConfirmation, TerminalNotice, TerminalNoticeProducer, TerminalReceipt,
 )
-from terminal_gazebo_goal import GazeboGoalEvidence, GazeboGoalObserver
+from core.gazebo_interface import GazeboGoalEvidence, GazeboGoalObserver
 
 
 @dataclass(frozen=True)

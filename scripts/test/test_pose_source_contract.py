@@ -1,6 +1,6 @@
 import pytest
 
-from pose_source_contract import resolve_pose_source_lineage
+from core.gazebo_interface import resolve_pose_source_lineage
 
 
 def resolve(**overrides):

@@ -12,7 +12,7 @@ from typing import Any
 
 from terminal_authority import TerminalAuthoritySession, TerminalCandidate
 from terminal_confirmation import TerminalNotice, TerminalReceipt
-from terminal_gazebo_goal import GazeboGoalObserver
+from core.gazebo_interface import GazeboGoalObserver
 
 
 class TerminalAuthorityProtocol:

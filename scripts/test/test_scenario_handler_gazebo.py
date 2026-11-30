@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scenario_handler_gazebo import GazeboMaterializedSceneBackend
+from core.gazebo_interface import GazeboMaterializedSceneBackend
 from scenario_handler_runtime import ScenarioHandlerError, ScenarioRequest
 
 

@@ -2,7 +2,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from terminal_gazebo_goal import GazeboGoalObserver
+from core.gazebo_interface import GazeboGoalObserver
 
 
 def vector(robot=(0.0, 0.0), goal=(1.0, 0.0), sec=1, duplicate=False):

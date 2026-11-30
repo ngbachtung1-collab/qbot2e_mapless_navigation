@@ -27,7 +27,7 @@ from std_msgs.msg import String
 from qbot2e_sim.msg import QbotObservation
 from episode_handler_runtime import EpisodeHandler, EpisodeState, ObservationEvidence
 from episode_readiness_gate import EpisodeReadinessGate, ObservationSample, OdomSample, ReadinessGateError
-from gazebo_scene_pose_verifier import verify_materialized_pose_info
+from core.gazebo_interface import verify_materialized_pose_info
 from s8_runtime_scenario import load_s8_runtime_scenario
 from scenario_ready_evidence import combine_readiness_evidence
 from scenario_handler_runtime import ScenarioReady
