@@ -1598,3 +1598,29 @@ This inventory lists executable and test source outside `scripts/`; assets and d
 - `real_test/tools/validate_scenarios.py` — KEEP; real-world test workflow.
 - `src/QbotTeleopEventObserver.qml` — KEEP; Gazebo GUI plugin.
 - `src/qbot_teleop_event_observer.cc` — KEEP; Gazebo GUI plugin.
+
+## A02 launch executable cross-check
+
+AST inspection of 33 launch files under `launch/`, `real_test/launch/` and `dataset/` found 19 distinct literal `Node(package="qbot2e_sim", executable=...)` names. Each was checked for file presence and execute permission in the non-symlink isolated installation. This is a static check: it does not prove a launch runs, establish whether a condition enables a node, or discover dynamically constructed nodes.
+
+- `apf_controller.py`: **EXECUTABLE**; `launch/qbot2e_APF.launch.py:59`.
+- `autonomous_exploration_controller.py`: **NOT EXECUTABLE**; `launch/lab_qbot2e_autonomous_session.launch.py:50`.
+- `depth_diagnostic.py`: **EXECUTABLE**; `launch/lab_qbot2e_depth.launch.py:43`.
+- `dwa_controller.py`: **EXECUTABLE**; `launch/qbot2e_DWA.launch.py:59`.
+- `expert_episode_lifecycle_node.py`: **EXECUTABLE**; `launch/lab_qbot2e_expert_recorder.launch.py:45`.
+- `expert_transition_recorder.py`: **EXECUTABLE**; `launch/lab_qbot2e_expert_recorder.launch.py:12`.
+- `handler_readiness_smoke.py`: **EXECUTABLE**; `launch/lab_qbot2e_handler_readiness_smoke.launch.py:76`.
+- `handler_zero_action_smoke.py`: **EXECUTABLE**; `launch/lab_qbot2e_handler_zero_action_smoke.launch.py:51`.
+- `metric_collector.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim09_eval.launch.py:178`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py:93`.
+- `qbot_observation.py`: **EXECUTABLE**; `launch/lab_qbot2e_handler_readiness_smoke.launch.py:48`, `launch/lab_qbot2e_handler_zero_action_smoke.launch.py:47`, `launch/lab_qbot2e_mat_recording.launch.py:36`, `launch/lab_qbot2e_observation.launch.py:24`, `launch/lab_qbot2e_sim07_data.launch.py:55`, `launch/lab_qbot2e_sim08_train.launch.py:57`, `launch/lab_qbot2e_sim09_eval.launch.py:107`, `launch/lab_qbot2e_sim09_train.launch.py:128`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py:69`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py:69`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py:110`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py:88`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py:88`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py:69`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py:69`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py:69`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py:69`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py:69`, `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py:69`.
+- `raw_depth_capture.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim09_train.launch.py:156`.
+- `sim09_expert_step_authority_node.py`: **EXECUTABLE**; `launch/lab_qbot2e_expert_recorder.launch.py:29`.
+- `teleop_preflight_recorder.py`: **EXECUTABLE**; `launch/lab_qbot2e_teleop.launch.py:27`.
+- `terminal_authority_node.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim09_eval.launch.py:170`, `launch/lab_qbot2e_sim09_train.launch.py:264`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py:88`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py:88`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py:170`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py:107`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py:107`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py:88`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py:88`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py:88`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py:88`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py:88`, `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py:88`.
+- `tld3_actor_node.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim09_actor.launch.py:13`, `launch/lab_qbot2e_tld3_actor.launch.py:39`.
+- `tld3_episode_manager.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim07_data.launch.py:71`.
+- `tld3_eval_node_sim09.py`: **EXECUTABLE**; `launch/lab_qbot2e_mat_recording.launch.py:54`, `launch/lab_qbot2e_sim09_eval.launch.py:130`.
+- `tld3_train_node.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim08_train.launch.py:73`.
+- `tld3_train_node_sim09.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim09_train.launch.py:170`.
+
+Nonliteral executable values for a literal qbot2e_sim package: none found.
