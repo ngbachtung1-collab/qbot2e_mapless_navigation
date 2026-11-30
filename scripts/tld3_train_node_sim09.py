@@ -40,11 +40,11 @@ from tld3_episode_manager import TLD3EpisodeManager
 from tld3_metrics import CsvSink, safe_mean
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
+from core.reward import static_proximity_reward
 from tld3_training_core import (
     ScenarioSpec,
     Transition,
     contact_matches_collision_geometry,
-    static_proximity_reward,
 )
 from sim09_step_evaluator import evaluate_sim09_step
 from unified_ledger import AppendOnlyLedger

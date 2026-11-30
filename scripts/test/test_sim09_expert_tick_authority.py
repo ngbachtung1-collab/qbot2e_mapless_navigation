@@ -8,7 +8,7 @@ from sim09_expert_tick_authority import (
     Sim09ExpertAuthorityConfig, Sim09ExpertTickAuthority, SuccessorEvidence,
     SuccessorEvidenceBuffer,
 )
-from tld3_training_core import RewardConfig
+from core.reward import RewardConfig
 
 
 def authority(maximum_episode_steps=3):

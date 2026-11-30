@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 
-from tld3_training_core import RewardConfig, compute_reward, static_proximity_reward
+from core.reward import RewardConfig, compute_reward, static_proximity_reward
 
 
 def depth_collision_guard(

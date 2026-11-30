@@ -20,6 +20,7 @@ from typing import Any, Iterable
 import numpy as np
 
 from core.replay_buffer import SOURCE_ORDER, SourceAwareReplay
+from core.reward import recorded_threshold_reward
 
 
 OBSERVATION_DIM = 22
@@ -306,8 +307,11 @@ class FrozenC6H9Replay:
                         or label.get("laser_minimum_range_m") != distance):
                     raise FrozenC6ReplayError(f"{ledger_id}: invalid threshold-laser source or label")
                 try:
-                    expected_reward = ((50.0 if reward_version in {"sim09_threshold_laser_v8", "sim09_threshold_laser_v11"} and row.get("terminal_reason") == "GOAL" else float(components["goal"])) + float(components["collision"])
-                                       + float(components["progress"]) - (penalty if distance < threshold else 0.0))
+                    _, expected_reward = recorded_threshold_reward(
+                        goal=float(components["goal"]), collision=float(components["collision"]),
+                        progress=float(components["progress"]), distance=distance,
+                        threshold=threshold, penalty=penalty, reward_version=reward_version,
+                        terminal_reason=row.get("terminal_reason"))
                 except (KeyError, TypeError, ValueError) as exc:
                     raise FrozenC6ReplayError(f"{ledger_id}: missing reward component") from exc
                 if (not np.isfinite(expected_reward)

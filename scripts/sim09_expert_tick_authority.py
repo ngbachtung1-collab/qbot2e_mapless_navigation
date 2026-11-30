@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from sim09_step_evaluator import depth_collision_guard, evaluate_sim09_step
-from tld3_training_core import RewardConfig
+from core.reward import RewardConfig
 
 
 @dataclass(frozen=True)

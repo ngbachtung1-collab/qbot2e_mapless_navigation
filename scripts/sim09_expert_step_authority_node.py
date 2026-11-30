@@ -30,7 +30,8 @@ from sim09_expert_tick_authority import (
     Sim09ExpertAuthorityConfig, Sim09ExpertTickAuthority, SuccessorEvidence,
     SuccessorEvidenceBuffer,
 )
-from tld3_training_core import (RewardConfig, circle_intersects_oriented_box,
+from core.reward import RewardConfig
+from tld3_training_core import (circle_intersects_oriented_box,
                                 contact_collision_reason)
 from s8_runtime_scenario import load_s8_runtime_scenario
 from dynamic_obstacle_evidence import DynamicPoseBuffer, publish_dynamic_velocity, validate_dynamic_scene

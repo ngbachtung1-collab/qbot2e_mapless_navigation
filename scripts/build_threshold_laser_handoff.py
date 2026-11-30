@@ -16,6 +16,8 @@ import shutil
 import tempfile
 from typing import Any
 
+from core.reward import recorded_threshold_reward
+
 ROOT = Path(__file__).resolve().parents[1]
 EXPERT = ROOT / "dataset/collection_runs/expert_extension_v2"
 AUTO = ROOT / "dataset/collection_runs/autonomous_restart_clean_20261103"
@@ -132,7 +134,9 @@ def build(output: Path, *, reward_version: str = "sim09_threshold_laser_v2") -> 
         eligible = min(lengths) >= 9
         counts[f"{origin}_total"] += 1
         counts[f"{origin}_h9_eligible" if eligible else f"{origin}_h9_short_history"] += 1
-        new_proximity = -penalty if distance < threshold else 0.0
+        new_proximity, new_total = recorded_threshold_reward(
+            goal=goal, collision=collision, progress=progress, distance=distance,
+            threshold=threshold, penalty=penalty, reward_version=reward_version, terminal_reason=reason)
         if not math.isclose(old_proximity, new_proximity, abs_tol=1e-9):
             counts[f"{origin}_proximity_corrected"] += 1
         reference = {"source_level_a_path": key[0], "source_ledger_row_id": key[1],
@@ -144,7 +148,7 @@ def build(output: Path, *, reward_version: str = "sim09_threshold_laser_v2") -> 
                  "laser_threshold_m": threshold, "laser_maximum_penalty": penalty,
                  "laser_minimum_range_m": distance,
                  "recorded_proximity": old_proximity, "derived_proximity": new_proximity,
-                 "new_training_reward": (50.0 if reward_version in {"sim09_threshold_laser_v8", "sim09_threshold_laser_v11"} and reason == "GOAL" else goal) + collision + progress + new_proximity,
+                 "new_training_reward": new_total,
                  "td3_bootstrap_terminal": reason in ("GOAL", "COLLISION")}
         references.append(reference)
         labels.append(label)

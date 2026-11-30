@@ -33,6 +33,7 @@ BASELINE_FILES = (
     "core/replay_buffer.py",
     "core/networks.py",
     "scripts/tld3_training_core.py",
+    "core/reward.py",
     "scripts/tld3_episode_manager.py",
     "scripts/qbot_observation.py",
     "scripts/tld3_actor_node.py",
@@ -134,7 +135,7 @@ def source_bindings() -> dict[str, Any]:
             "replay_sample": "scripts/tld3_train_node_sim09.py:_on_observation -> _online_replay.sample",
             "update": "core/td3.py:TLD3Agent.update",
             "checkpoint": "core/td3.py:TLD3Agent.save_checkpoint/load_checkpoint",
-            "reward": "scripts/tld3_training_core.py:compute_reward",
+            "reward": "core/reward.py:compute_reward",
             "normalization": "scripts/qbot_observation.py:QbotObservationNode",
         },
         "ros_gazebo": {

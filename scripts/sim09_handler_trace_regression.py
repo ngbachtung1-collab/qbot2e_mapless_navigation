@@ -22,7 +22,7 @@ import numpy as np
 import yaml
 
 from sim09_handler_binding import load_binding
-from tld3_training_core import RewardConfig, compute_reward, static_proximity_reward
+from core.reward import RewardConfig, compute_reward, static_proximity_reward
 
 
 class TraceRegressionError(ValueError):

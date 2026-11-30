@@ -20,7 +20,8 @@ from typing import Any
 import yaml
 
 from sim09_handler_binding import load_binding
-from tld3_training_core import BoxFootprint, RewardConfig, circle_intersects_oriented_box, compute_reward
+from core.reward import RewardConfig, compute_reward
+from tld3_training_core import BoxFootprint, circle_intersects_oriented_box
 
 
 class CompoundCollisionRegressionError(ValueError):

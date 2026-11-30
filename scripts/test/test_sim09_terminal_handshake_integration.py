@@ -12,7 +12,7 @@ from terminal_episode_quarantine import EpisodeQuarantine
 from terminal_trainer_client import TerminalTrainerClient
 from s8_runtime_scenario import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
-from tld3_training_core import RewardConfig
+from core.reward import RewardConfig
 from tld3_training_core import Transition
 from tld3_train_node_sim09 import TLD3Simulation09TrainingNode as Trainer
 from unified_ledger import AppendOnlyLedger

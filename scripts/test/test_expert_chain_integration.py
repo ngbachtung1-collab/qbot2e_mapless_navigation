@@ -10,7 +10,7 @@ from expert_recorder_runtime import ExpertRecorderRuntime
 from expert_tick_contract import (encode_accepted_tick, encode_closed_tick,
                                   parse_accepted_tick, parse_closed_tick)
 from sim09_expert_tick_authority import Sim09ExpertAuthorityConfig, Sim09ExpertTickAuthority
-from tld3_training_core import RewardConfig
+from core.reward import RewardConfig
 
 
 class ExpertChainIntegrationTests(unittest.TestCase):

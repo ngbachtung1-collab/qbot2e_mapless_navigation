@@ -35,11 +35,10 @@ from unified_ledger import AppendOnlyLedger
 from pose_source_contract import resolve_pose_source_lineage
 from core.td3 import TD3Config, TLD3Agent
 from sim09_validation_protocol import load_validation_protocol, select_validation_case
+from core.reward import compute_reward, static_proximity_reward
 from tld3_training_core import (
     ScenarioSpec,
     Transition,
-    compute_reward,
-    static_proximity_reward,
 )
 
 

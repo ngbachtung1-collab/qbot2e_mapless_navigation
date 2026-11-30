@@ -80,19 +80,18 @@ from training_manager_scenario import ScenarioManager, ScenarioContractError
 from sim09_handler_binding import load_binding
 from sim09_handler_reset_authority import Sim09HandlerResetAuthority
 from sim09_exploration_policy import HeldRandomExplorationPolicy
+from core.reward import RewardConfig, compute_reward
 from tld3_training_core import (
     EpisodeRecord,
     EpisodeReplayBuffer,
     DynamicPath,
     ObstaclePose,
-    RewardConfig,
     ScenarioSampler,
     ScenarioSpec,
     Transition,
     circle_intersects_oriented_box,
     contact_collision_reason,
     contact_matches_collision_geometry,
-    compute_reward,
     nearest_dynamic_distance,
     sample_randomized_spawn,
 )

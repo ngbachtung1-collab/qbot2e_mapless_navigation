@@ -5,7 +5,7 @@ import pytest
 
 from laser_distance import LaserBuffer, extract_laser_minimum
 from sim09_step_evaluator import evaluate_sim09_step
-from tld3_training_core import RewardConfig, compute_reward
+from core.reward import RewardConfig, compute_reward
 
 
 def scan(stamp_ns, ranges, *, angle_min=-math.pi / 2, angle_max=math.pi / 2):

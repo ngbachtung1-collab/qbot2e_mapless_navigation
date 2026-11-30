@@ -31,7 +31,8 @@ from qbot2e_sim.msg import QbotObservation
 from tld3_episode_manager import TLD3EpisodeManager, clamp
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
-from tld3_training_core import EpisodeRecord, RewardConfig, ScenarioSpec, Transition, compute_reward
+from core.reward import RewardConfig, compute_reward
+from tld3_training_core import EpisodeRecord, ScenarioSpec, Transition
 
 
 class TLD3TrainingNode(TLD3EpisodeManager):

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from sim09_step_evaluator import evaluate_sim09_step
-from tld3_training_core import RewardConfig
+from core.reward import RewardConfig
 
 
 MAX_GOAL_DISTANCE_M = math.sqrt(50.0)
