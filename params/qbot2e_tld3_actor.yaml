@@ -1,0 +1,18 @@
+qbot_tld3_actor:
+  ros__parameters:
+    observation_topic: /qbot2e/observation
+    command_topic: /qbot2e/policy_cmd_vel
+
+    # Six observations at 10 Hz represent 0.6 s including the current sample.
+    history_length: 6
+    maximum_sequence_gap_s: 0.25
+    observation_timeout_s: 0.50
+
+    # Safe default: run the network and log actions, but do not command Gazebo.
+    enable_motion: false
+    checkpoint_path: ""
+    device: auto
+
+    maximum_linear_speed_mps: 0.50
+    maximum_angular_speed_radps: 1.57
+    log_every_n_inferences: 10

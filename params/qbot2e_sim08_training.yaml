@@ -1,0 +1,81 @@
+qbot_tld3_trainer:
+  ros__parameters:
+    world_name: lab
+    observation_topic: /qbot2e/observation
+    odom_topic: /odom
+    goal_topic: /qbot2e/training_goal
+    command_topic: /cmd_vel
+
+    # Environment / episode contract inherited from simulation_07.
+    control_rate_hz: 10.0
+    action_hold_steps: 3
+    minimum_linear_speed_mps: 0.05
+    maximum_linear_speed_mps: 0.50
+    maximum_angular_speed_radps: 1.57
+
+    goal_threshold_m: 0.50
+    reward_goal: 30.0
+    reward_collision: -20.0
+    reward_progress_gain: 15.0
+    reward_timeout: 0.0
+    dynamic_clearance_gain: 2.0
+    dynamic_influence_distance_m: 1.20
+    maximum_episode_steps: 300
+
+    robot_radius_m: 0.175
+    world_half_extent_m: 2.50
+    obstacle_size_x_m: 1.00
+    obstacle_size_y_m: 0.40
+
+    scenario_seed: 20260809
+    exploration_seed: 20260809
+    replay_capacity: 100000
+    history_length: 6
+    maximum_episodes: 0
+    reset_settle_s: 1.0
+    reset_odom_tolerance_m: 0.20
+    reset_yaw_tolerance_rad: 0.25
+    dynamic_update_rate_hz: 2.0
+
+    # ---------- simulation_08 optimizer ----------
+    # Replay is deliberately filled before any gradient descent starts.
+    warmup_transitions: 5000
+    batch_size: 128
+
+    discount_factor: 0.99
+    soft_update_tau: 0.005
+    policy_delay: 2
+    updates_per_environment_step: 1
+
+    # Project stability preset for Adam. Wen et al. report a training learning
+    # rate of 0.01, but this implementation does not silently assume that the
+    # same optimizer / exact network scaling makes 0.01 safe here.
+    actor_learning_rate: 0.0003
+    critic_learning_rate: 0.0003
+
+    # Normalized action-space noise.
+    exploration_noise_std: 0.15
+    target_policy_noise_std: 0.20
+    target_noise_clip: 0.50
+    gradient_clip_norm: 10.0
+
+    training_seed: 20260809
+    device: auto
+
+    # Curriculum: easy cases during replay prefill, then all static cases, then
+    # static + dynamic cases. Old categories remain available in later stages.
+    curriculum_enabled: true
+    curriculum_stage1_end_step: 5000
+    curriculum_stage2_end_step: 20000
+
+    # Persistence. Full dashboards / plots are simulation_09.
+    checkpoint_every_episodes: 10
+    checkpoint_path: ~/.ros/qbot2e_tld3/simulation_08_latest.pt
+    training_replay_path: ~/.ros/qbot2e_tld3/simulation_08_replay.npz
+    training_log_every_updates: 100
+    action_log_every_steps: 100
+
+    # Unused simulation_07 snapshot fields remain declared by the base episode
+    # manager, but simulation_08 writes its own checkpoint and online replay.
+    snapshot_every_episodes: 0
+    snapshot_path: ~/.ros/qbot2e_tld3/simulation_07_unused.npz

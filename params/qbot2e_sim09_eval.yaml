@@ -1,0 +1,82 @@
+qbot_tld3_evaluator:
+  ros__parameters:
+    world_name: lab
+    observation_topic: /qbot2e/observation
+    odom_topic: /odom
+    goal_topic: /qbot2e/training_goal
+    use_gazebo_world_pose: true
+    world_goal_topic: /qbot2e/training_goal_world
+    maximum_gazebo_pose_age_s: 0.5
+    command_topic: /cmd_vel
+    goal_marker_entity: goal_marker
+    episode_event_topic: /qbot2e/episode_event
+    success_marker_entity: success_event_marker
+    collision_marker_entity: collision_event_marker
+    timeout_marker_entity: timeout_event_marker
+    terminal_bell_enabled: true
+
+    # Evaluation binds exactly one immutable held-out S8 case per run. The
+    # training-only approved-pool sampler must stay off in this fixed-scene
+    # mode; otherwise the shared episode manager rejects the configuration.
+    approved_pool_enabled: false
+
+    control_rate_hz: 15.0
+    maximum_linear_speed_mps: 0.50
+    maximum_angular_speed_radps: 1.57
+    # Match the training objective and the inner success marker: the episode
+    # succeeds when the robot center is within 0.15 m of the goal center.
+    goal_threshold_m: 0.15
+    terminal_handshake_timeout_s: 5.0
+    terminal_goal_max_skew_s: 0.2
+    terminal_goal_pose_tolerance_m: 0.00000001
+    reward_goal: 30.0
+    reward_collision: -20.0
+    reward_progress_gain: 15.0
+    reward_timeout: 0.0
+    dynamic_clearance_gain: 0.0
+    dynamic_influence_distance_m: 1.20
+    step_penalty: 0.0
+    depth_near_range_m: 0.15
+    depth_far_range_m: 6.00
+    static_collision_distance_m: 0.15
+    static_safe_distance_m: 0.85
+    static_proximity_max_penalty: 0.0
+    maximum_episode_steps: 600
+
+    robot_radius_m: 0.175
+    world_half_extent_m: 2.50
+    obstacle_size_x_m: 1.00
+    obstacle_size_y_m: 0.40
+    history_length: 9
+    replay_capacity: 100000
+
+    reset_settle_s: 0.5
+    reset_odom_tolerance_m: 0.20
+    reset_yaw_tolerance_rad: 0.25
+    world_reset_timeout_ms: 5000
+    world_reset_attempts: 3
+    world_reset_retry_delay_s: 0.50
+    pose_batch_timeout_ms: 4000
+    pose_batch_attempts: 3
+    pose_batch_retry_delay_s: 0.25
+    dynamic_update_rate_hz: 10.0
+    inter_episode_delay_s: 0.50
+    # Held-out evaluation remains fixed and deterministic.
+    spawn_position_jitter_m: 0.0
+    spawn_minimum_offset_m: 0.0
+    spawn_sample_attempts: 1
+
+    checkpoint_path: ~/.ros/qbot2e_tld3/simulation_09/simulation_09_latest.pt
+    evaluation_repetitions: 5
+    clear_previous_evaluation: true
+    metrics_directory: ~/.ros/qbot2e_tld3/simulation_09
+    device: auto
+
+    # The launch file supplies these immutable Stage-2 bindings. Direct node
+    # startup fails closed while they are empty.
+    validation_protocol_path: ""
+    evaluation_panel: ""
+    allow_final_test: false
+
+    snapshot_every_episodes: 0
+    snapshot_path: ~/.ros/qbot2e_tld3/simulation_09/unused_eval_snapshot.npz

@@ -1,0 +1,18 @@
+# Local recordings, checkpoints, generated outputs and workspace builds.
+/Artifact.zip
+/backups/
+/build/
+/install/
+/log/
+/dataset/
+/handler_artifacts/
+/training_manager_artifacts/
+/training_runs/
+/validation_artifacts/
+/real_test/
+/symlink_install_manifest.txt
+
+# Python and editor caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/

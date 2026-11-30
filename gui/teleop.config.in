@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!-- Stock Gazebo Harmonic Teleop plus passive evidence observer. -->
+<window><width>1280</width><height>820</height></window>
+<!-- Keep a visible rendered world alongside the floating Teleop panel.  The
+     previous Teleop-only layout loaded the world correctly but provided no
+     Scene3D viewport in which to see the robot or obstacles. -->
+<plugin filename="MinimalScene" name="3D View">
+  <gz-gui><title>3D View</title><property type="bool" key="showTitleBar">false</property><property type="string" key="state">docked</property></gz-gui>
+  <engine>ogre2</engine>
+  <scene>scene</scene>
+  <ambient_light>0.4 0.4 0.4</ambient_light>
+  <background_color>0.8 0.8 0.8</background_color>
+  <camera_pose>-6 0 6 0 0.5 0</camera_pose>
+</plugin>
+<!-- MinimalScene is the viewport, while these stock Gazebo plugins provide
+     its scene synchronization and camera interaction.  Keep all of them:
+     the installed Harmonic default configuration loads this set together. -->
+<plugin filename="EntityContextMenuPlugin" name="Entity context menu">
+  <gz-gui><property type="bool" key="resizable">false</property><property type="double" key="width">5</property><property type="double" key="height">5</property><property type="string" key="state">floating</property><property type="bool" key="showTitleBar">false</property></gz-gui>
+</plugin>
+<plugin filename="GzSceneManager" name="Scene Manager">
+  <gz-gui><property type="bool" key="resizable">false</property><property type="double" key="width">5</property><property type="double" key="height">5</property><property type="string" key="state">floating</property><property type="bool" key="showTitleBar">false</property></gz-gui>
+</plugin>
+<plugin filename="InteractiveViewControl" name="Interactive view control">
+  <gz-gui><property type="bool" key="resizable">false</property><property type="double" key="width">5</property><property type="double" key="height">5</property><property type="string" key="state">floating</property><property type="bool" key="showTitleBar">false</property></gz-gui>
+</plugin>
+<plugin filename="CameraTracking" name="Camera Tracking">
+  <gz-gui><property type="bool" key="resizable">false</property><property type="double" key="width">5</property><property type="double" key="height">5</property><property type="string" key="state">floating</property><property type="bool" key="showTitleBar">false</property></gz-gui>
+</plugin>
+<plugin filename="MarkerManager" name="Marker manager">
+  <gz-gui><property type="bool" key="resizable">false</property><property type="double" key="width">5</property><property type="double" key="height">5</property><property type="string" key="state">floating</property><property type="bool" key="showTitleBar">false</property></gz-gui>
+</plugin>
+<plugin filename="SelectEntities" name="Select Entities">
+  <gz-gui><property type="bool" key="resizable">false</property><property type="double" key="width">5</property><property type="double" key="height">5</property><property type="string" key="state">floating</property><property type="bool" key="showTitleBar">false</property></gz-gui>
+</plugin>
+<plugin filename="Teleop" name="Gazebo Harmonic Teleop">
+  <!-- Keep Teleop inside the single Gazebo window; floating creates a second
+       top-level window and is unnecessary for the expert-session workflow. -->
+  <gz-gui><title>QBot2e expert teleoperation</title><property type="bool" key="showTitleBar">true</property><property type="string" key="state">docked</property></gz-gui>
+  <topic>/cmd_vel</topic>
+</plugin>
+<plugin filename="QbotTeleopEventObserver" name="QBot2e Teleop Event Observer">
+  <gz-gui><title>Expert safety status</title><property type="bool" key="showTitleBar">true</property><property type="string" key="state">docked</property><property type="double" key="width">340</property><property type="double" key="height">88</property></gz-gui>
+  <recording_enabled>@QBOT_TELEOP_RECORDING_ENABLED@</recording_enabled>
+  <!-- Compose simultaneous movement keys into one Twist while retaining the
+       authoritative Sim09 action range and the stock panel/buttons. -->
+  <chord_keyboard_control>true</chord_keyboard_control>
+  <maximum_linear_speed_mps>0.50</maximum_linear_speed_mps>
+  <maximum_angular_speed_radps>1.57</maximum_angular_speed_radps>
+</plugin>

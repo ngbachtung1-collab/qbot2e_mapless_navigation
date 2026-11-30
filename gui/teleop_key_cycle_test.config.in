@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- TEST ONLY: one opt-in Qt W press/release through the stock Teleop plugin. -->
+<window><width>460</width><height>720</height></window>
+<plugin filename="Teleop" name="Gazebo Harmonic Teleop">
+  <gz-gui><title>QBot2e expert teleoperation certification</title><property type="bool" key="showTitleBar">true</property><property type="string" key="state">floating</property></gz-gui>
+  <topic>/cmd_vel</topic>
+</plugin>
+<plugin filename="QbotTeleopEventObserver" name="QBot2e Teleop Event Observer">
+  <maximum_linear_speed_mps>0.50</maximum_linear_speed_mps>
+  <maximum_angular_speed_radps>1.57</maximum_angular_speed_radps>
+  <certification_inject_key_cycle>true</certification_inject_key_cycle>
+  <certification_delay_ms>1500</certification_delay_ms>
+  <certification_hold_ms>250</certification_hold_ms>
+  <certification_inject_focus_loss>true</certification_inject_focus_loss>
+  <certification_inject_mapping_cycle>true</certification_inject_mapping_cycle>
+</plugin>

@@ -1,0 +1,79 @@
+{
+  "schema_version": "SIM09_VALIDATION_PROTOCOL_V1",
+  "authority": "NATIVE_PYTORCH_TLD3_SIMULATION_09",
+  "catalog_path": "../dataset/scenario_design/results/handoff_approved/approved_coverage_scenario_catalog.jsonl",
+  "catalog_sha256": "131be1cdbd515b1b8fab71445b82b8b5e855348a15438574e26c558a4e5718e2",
+  "materialization_index_path": "../dataset/scenario_design/generated_contact_v2/materialization_index.json",
+  "materialization_index_sha256": "b49a9801fa5be1c567e2e0dfc300e8d0ddcfb2c6358bd8af0ed2508fb28e33ee",
+  "handoff_index_path": "../dataset/scenario_design/results/handoff_approved/scenario_handoff_index.json",
+  "handoff_index_sha256": "90ab148c0609a5e9a96e31835cb017d5e941eb1a31a965fe2983c081adce6e2b",
+  "schedule": {
+    "counter": "ENVIRONMENT_TRANSITIONS",
+    "milestone_percentages": [20, 40, 60, 80, 100]
+  },
+  "selection_priority": [
+    "FEWER_COLLISIONS",
+    "MORE_SUCCESSES",
+    "SHORTER_ELAPSED_TIME"
+  ],
+  "operational_failure_outcome": "ABORTED",
+  "panels": {
+    "quick": {
+      "partition": "WITHIN_FAMILY_HOLDOUT",
+      "allow_model_selection": true,
+      "scenario_instance_ids": [
+        "CAND_b9bb1551731bb941",
+        "CAND_18de35ca5746e72b",
+        "CAND_907971376a284d47",
+        "CAND_c4e46133d170f05a",
+        "CAND_626b2c85b0944ad5"
+      ]
+    },
+    "full_validation": {
+      "partition": "WITHIN_FAMILY_HOLDOUT",
+      "allow_model_selection": true,
+      "scenario_instance_ids": [
+        "CAND_b9bb1551731bb941",
+        "CAND_fef8698dd26a9cd5",
+        "CAND_0e1b76402005ce34",
+        "CAND_18de35ca5746e72b",
+        "CAND_61f757c3c27eba18",
+        "CAND_4181db7cb2180112",
+        "CAND_090d9750c6982a9b",
+        "CAND_907971376a284d47",
+        "CAND_626b2c85b0944ad5",
+        "CAND_c4e46133d170f05a",
+        "CAND_d81131983a502d97",
+        "CAND_8298e975d93b2b97",
+        "CAND_e678c0d21bf05008",
+        "CAND_292f8861b9dae34a",
+        "CAND_152f5409a8fa5839",
+        "CAND_80d0c6636df27628"
+      ]
+    },
+    "final_test": {
+      "partition": "STRUCTURAL_HOLDOUT",
+      "allow_model_selection": false,
+      "scenario_instance_ids": [
+        "CAND_19b9ec3aeca39a12",
+        "CAND_cc29396b64b14524",
+        "CAND_2f38f71b4d6121fa",
+        "CAND_5431cf1e5bbfcfe8",
+        "CAND_56c9ec43f4edd082",
+        "CAND_72ae773746d9f207",
+        "CAND_b86ffd904923b2c6",
+        "CAND_7931a9943fefd341",
+        "CAND_31dd5daced61c9f5",
+        "CAND_e0bc5b8d7a3b95ef",
+        "CAND_1517997fdc3f2c06",
+        "CAND_7dcacfba70374555",
+        "CAND_5939f8faf1cd37fe",
+        "CAND_5439ad63fdb7f6af",
+        "CAND_aa4589f81b24b36c",
+        "CAND_ea928dd76799ff7f",
+        "CAND_ac7d67dcf5b9e653",
+        "CAND_36b1b5f050982e1d"
+      ]
+    }
+  }
+}

@@ -1,0 +1,394 @@
+# Shared scenario array.
+# Coordinates are world-frame nominal poses. Simulation 09 keeps the robot at
+# world (0, 0), samples its initial yaw, and expresses the sampled goal and
+# obstacle geometry in the resulting episode-local frame.
+# obstacle poses are [x_m, y_m, yaw_rad].
+
+training_groups:
+  - category: open_space
+    category_weight: 1.0
+    variant: solved_open
+    curriculum_level: 0
+    goal_region:
+      x: [1.20, 2.15]
+      y: [-1.00, 1.00]
+    initial_yaw_region_rad: [-1.0471975512, 1.0471975512]
+    obstacles:
+      obstacle_1: [-1.75,  1.75, 0.0]
+      obstacle_2: [-1.75, -1.75, 0.0]
+      obstacle_3: [ 1.75,  1.75, 0.0]
+    obstacle_jitter_m: 0.08
+
+  - category: frontal_block
+    category_weight: 1.0
+    variant: occupancy_30_centered
+    curriculum_level: 0
+    goal_region:
+      x: [1.85, 2.20]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.35, 0.35]
+    obstacles:
+      obstacle_1: [1.65, 0.00, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.10
+
+  - category: frontal_block
+    category_weight: 1.0
+    variant: occupancy_50_clearance_left
+    curriculum_level: 1
+    goal_region:
+      x: [1.75, 2.20]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.35, 0.35]
+    obstacles:
+      obstacle_1: [1.35, -0.18, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.10
+
+  - category: frontal_block
+    category_weight: 1.0
+    variant: occupancy_50_clearance_right
+    curriculum_level: 1
+    goal_region:
+      x: [1.75, 2.20]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.35, 0.35]
+    obstacles:
+      obstacle_1: [1.35, 0.18, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.10
+
+  - category: frontal_block
+    category_weight: 1.0
+    variant: occupancy_70_clearance_left
+    curriculum_level: 2
+    goal_region:
+      x: [1.95, 2.25]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.35, 0.35]
+    obstacles:
+      obstacle_1: [1.55, -0.16, 0.45]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.09
+
+  - category: frontal_block
+    category_weight: 1.0
+    variant: occupancy_70_clearance_right
+    curriculum_level: 2
+    goal_region:
+      x: [1.95, 2.25]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.35, 0.35]
+    obstacles:
+      obstacle_1: [1.55, 0.16, -0.45]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.09
+
+  - category: frontal_block
+    category_weight: 1.0
+    variant: occupancy_90_clearance_left
+    curriculum_level: 3
+    goal_region:
+      x: [2.05, 2.30]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.30, 0.30]
+    obstacles:
+      obstacle_1: [1.65, -0.10, 0.80]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.07
+
+  - category: frontal_block
+    category_weight: 1.0
+    variant: occupancy_90_clearance_right
+    curriculum_level: 3
+    goal_region:
+      x: [2.05, 2.30]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.30, 0.30]
+    obstacles:
+      obstacle_1: [1.65, 0.10, -0.80]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.07
+
+  # Preserve the original fully centered frontal block as the final case.
+  - category: frontal_block
+    category_weight: 1.0
+    variant: fully_blocked_centered
+    curriculum_level: 4
+    goal_region:
+      x: [1.55, 2.15]
+      y: [-0.75, 0.75]
+    initial_yaw_region_rad: [-0.35, 0.35]
+    obstacles:
+      obstacle_1: [1.15, 0.00, 1.5707963268]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.00
+
+  - category: left_block
+    category_weight: 1.0
+    variant: solved_left_block
+    curriculum_level: 0
+    goal_region:
+      x: [1.45, 2.15]
+      y: [-0.85, 0.65]
+    initial_yaw_region_rad: [-0.50, 0.50]
+    obstacles:
+      obstacle_1: [1.05, 0.50, 1.5707963268]
+      obstacle_2: [-1.70, -1.70, 0.0]
+      obstacle_3: [ 1.70,  1.70, 0.0]
+    obstacle_jitter_m: 0.08
+
+  - category: right_block
+    category_weight: 1.0
+    variant: solved_right_block
+    curriculum_level: 0
+    goal_region:
+      x: [1.45, 2.15]
+      y: [-0.65, 0.85]
+    initial_yaw_region_rad: [-0.50, 0.50]
+    obstacles:
+      obstacle_1: [1.05, -0.50, 1.5707963268]
+      obstacle_2: [-1.70,  1.70, 0.0]
+      obstacle_3: [ 1.70, -1.70, 0.0]
+    obstacle_jitter_m: 0.08
+
+  - category: narrow_gate
+    category_weight: 1.0
+    variant: solved_narrow_gate
+    curriculum_level: 1
+    goal_region:
+      x: [1.75, 2.20]
+      y: [-0.45, 0.45]
+    initial_yaw_region_rad: [-0.35, 0.35]
+    obstacles:
+      obstacle_1: [1.15,  0.60, 0.0]
+      obstacle_2: [1.15, -0.60, 0.0]
+      obstacle_3: [-1.80, 1.75, 0.0]
+    obstacle_jitter_m: 0.05
+
+  - category: slalom
+    category_weight: 1.0
+    variant: one_turn
+    curriculum_level: 0
+    goal_region:
+      x: [1.65, 2.20]
+      y: [-0.75, 0.30]
+    initial_yaw_region_rad: [-0.30, 0.30]
+    obstacles:
+      obstacle_1: [0.85, 0.55, 1.5707963268]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [-1.75,  1.70, 0.0]
+    obstacle_jitter_m: 0.07
+
+  - category: slalom
+    category_weight: 1.0
+    variant: two_turn_wide
+    curriculum_level: 1
+    goal_region:
+      x: [1.85, 2.20]
+      y: [-0.70, 0.30]
+    initial_yaw_region_rad: [-0.30, 0.30]
+    obstacles:
+      obstacle_1: [0.95, 0.75, 1.5707963268]
+      obstacle_2: [1.55, -0.75, 1.5707963268]
+      obstacle_3: [-1.75, 1.70, 0.0]
+    obstacle_jitter_m: 0.07
+
+  - category: slalom
+    category_weight: 1.0
+    variant: two_turn_medium
+    curriculum_level: 2
+    goal_region:
+      x: [1.85, 2.20]
+      y: [-0.70, 0.25]
+    initial_yaw_region_rad: [-0.30, 0.30]
+    obstacles:
+      obstacle_1: [0.95, 0.65, 1.5707963268]
+      obstacle_2: [1.50, -0.65, 1.5707963268]
+      obstacle_3: [-1.75, 1.70, 0.0]
+    obstacle_jitter_m: 0.06
+
+  - category: slalom
+    category_weight: 1.0
+    variant: three_turn_reduced_spacing
+    curriculum_level: 3
+    goal_region:
+      x: [1.90, 2.20]
+      y: [-0.75, 0.20]
+    initial_yaw_region_rad: [-0.30, 0.30]
+    obstacles:
+      obstacle_1: [0.95, 0.58, 1.5707963268]
+      obstacle_2: [1.42, -0.58, 1.5707963268]
+      obstacle_3: [1.78, 0.92, 1.5707963268]
+    obstacle_jitter_m: 0.05
+
+  # Preserve the previous three-obstacle slalom as the final case.
+  - category: slalom
+    category_weight: 1.0
+    variant: current_final
+    curriculum_level: 4
+    goal_region:
+      x: [1.85, 2.20]
+      y: [-0.75, 0.20]
+    initial_yaw_region_rad: [-0.30, 0.30]
+    obstacles:
+      obstacle_1: [0.95,  0.55, 1.5707963268]
+      obstacle_2: [1.40, -0.55, 1.5707963268]
+      obstacle_3: [1.75,  0.85, 1.5707963268]
+    obstacle_jitter_m: 0.05
+
+  - category: crossing_dynamic
+    category_weight: 1.0
+    variant: slow_far_one_direction
+    curriculum_level: 3
+    goal_region:
+      x: [1.90, 2.20]
+      y: [-0.85, 0.85]
+    initial_yaw_region_rad: [-0.40, 0.40]
+    obstacles:
+      obstacle_1: [-1.75,  1.70, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [1.55, -1.35, 0.0]
+    obstacle_jitter_m: 0.00
+    dynamic:
+      obstacle: obstacle_3
+      start: [1.55, -1.35]
+      end: [1.55, 1.35]
+      speed_mps: 0.15
+
+  - category: crossing_dynamic
+    category_weight: 1.0
+    variant: medium_speed_medium_proximity
+    curriculum_level: 3
+    goal_region:
+      x: [1.85, 2.20]
+      y: [-0.85, 0.85]
+    initial_yaw_region_rad: [-0.45, 0.45]
+    obstacles:
+      obstacle_1: [-1.75,  1.70, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [1.30, -1.25, 0.0]
+    obstacle_jitter_m: 0.00
+    dynamic:
+      obstacle: obstacle_3
+      start: [1.30, -1.25]
+      end: [1.30, 1.25]
+      speed_mps: 0.25
+
+  - category: crossing_dynamic
+    category_weight: 1.0
+    variant: current_speed_close
+    curriculum_level: 4
+    goal_region:
+      x: [1.75, 2.20]
+      y: [-0.85, 0.85]
+    initial_yaw_region_rad: [-0.50, 0.50]
+    obstacles:
+      obstacle_1: [-1.75,  1.70, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [1.00, -1.20, 0.0]
+    obstacle_jitter_m: 0.00
+    dynamic:
+      obstacle: obstacle_3
+      start: [1.00, -1.20]
+      end: [1.00, 1.20]
+      speed_mps: 0.40
+
+  - category: approaching_dynamic
+    category_weight: 1.0
+    variant: slow_far
+    curriculum_level: 3
+    goal_region:
+      x: [1.60, 2.20]
+      y: [0.95, 1.45]
+    initial_yaw_region_rad: [-0.40, 0.40]
+    obstacles:
+      obstacle_1: [-1.75,  1.70, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [2.05, 0.00, 1.5707963268]
+    obstacle_jitter_m: 0.00
+    dynamic:
+      obstacle: obstacle_3
+      start: [2.05, 0.00]
+      end: [0.90, 0.00]
+      speed_mps: 0.15
+
+  - category: approaching_dynamic
+    category_weight: 1.0
+    variant: medium_speed_medium_proximity
+    curriculum_level: 3
+    goal_region:
+      x: [1.60, 2.20]
+      y: [0.85, 1.40]
+    initial_yaw_region_rad: [-0.45, 0.45]
+    obstacles:
+      obstacle_1: [-1.75,  1.70, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [1.95, 0.00, 1.5707963268]
+    obstacle_jitter_m: 0.00
+    dynamic:
+      obstacle: obstacle_3
+      start: [1.95, 0.00]
+      end: [0.70, 0.00]
+      speed_mps: 0.25
+
+  - category: approaching_dynamic
+    category_weight: 1.0
+    variant: current_speed_close
+    curriculum_level: 4
+    # Sample above the obstacle's swept path; geometric rejection preserves
+    # clearance from the complete swept box.
+    goal_region:
+      x: [1.55, 2.20]
+      y: [0.75, 1.35]
+    initial_yaw_region_rad: [-0.50, 0.50]
+    obstacles:
+      obstacle_1: [-1.75,  1.70, 0.0]
+      obstacle_2: [-1.75, -1.70, 0.0]
+      obstacle_3: [1.80, 0.00, 1.5707963268]
+    obstacle_jitter_m: 0.00
+    dynamic:
+      obstacle: obstacle_3
+      start: [1.80, 0.00]
+      end: [0.55, 0.00]
+      speed_mps: 0.40
+
+# Fixed cases never used for training randomization. These become the first
+# held-out evaluation set in simulation_08.
+evaluation_cases:
+  - id: eval_frontal_offset
+    category: frontal_block
+    goal: [1.90, -0.30]
+    obstacles:
+      obstacle_1: [1.20, 0.10, 1.5707963268]
+      obstacle_2: [-1.75, -1.65, 0.0]
+      obstacle_3: [-1.75, 1.65, 0.0]
+
+  - id: eval_gate_tight
+    category: narrow_gate
+    goal: [1.95, 0.10]
+    obstacles:
+      obstacle_1: [1.20,  0.50, 0.0]
+      obstacle_2: [1.20, -0.50, 0.0]
+      obstacle_3: [-1.80, 1.75, 0.0]
+
+  - id: eval_crossing_shifted
+    category: crossing_dynamic
+    goal: [1.90, -0.20]
+    obstacles:
+      obstacle_1: [-1.75,  1.65, 0.0]
+      obstacle_2: [-1.75, -1.65, 0.0]
+      obstacle_3: [1.15, -1.20, 0.0]
+    dynamic:
+      obstacle: obstacle_3
+      start: [1.15, -1.20]
+      end: [1.15, 1.20]
+      speed_mps: 0.40

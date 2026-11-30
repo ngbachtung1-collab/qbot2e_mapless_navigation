@@ -1,0 +1,53 @@
+qbot_tld3_episode_manager:
+  ros__parameters:
+    world_name: lab
+    observation_topic: /qbot2e/observation
+    odom_topic: /odom
+    goal_topic: /qbot2e/training_goal
+    command_topic: /cmd_vel
+
+    # 10 Hz control and transition collection.
+    control_rate_hz: 10.0
+    action_hold_steps: 5
+
+    # Project training action bounds.
+    minimum_linear_speed_mps: 0.05
+    maximum_linear_speed_mps: 0.50
+    maximum_angular_speed_radps: 1.57
+
+    # Wen et al. use 0.5 m goal/collision thresholds, +30/-20 terminal
+    # rewards, amplification factor 15, and 0.1 s steps. The project uses
+    # exact geometry for collision and keeps goal threshold=0.5 m.
+    goal_threshold_m: 0.50
+    reward_goal: 30.0
+    reward_collision: -20.0
+    reward_progress_gain: 15.0
+    reward_timeout: 0.0
+    dynamic_clearance_gain: 2.0
+    dynamic_influence_distance_m: 1.20
+
+    # 300 steps = 30 s for the first 5x5 m baseline. The paper uses 1000.
+    maximum_episode_steps: 300
+
+    # Geometry for collision checks.
+    robot_radius_m: 0.175
+    world_half_extent_m: 2.50
+    obstacle_size_x_m: 1.00
+    obstacle_size_y_m: 0.40
+
+    # Scenario distribution and replay.
+    scenario_seed: 20260807
+    replay_capacity: 100000
+    history_length: 6
+    snapshot_every_episodes: 5
+    maximum_episodes: 0
+
+    # Startup/reset behavior.
+    reset_settle_s: 1.0
+    reset_odom_tolerance_m: 0.20
+    reset_yaw_tolerance_rad: 0.25
+    dynamic_update_rate_hz: 2.0
+
+    # This node is a warm-up behavior policy, not TLD3 training yet.
+    exploration_seed: 20260807
+    snapshot_path: ~/.ros/qbot2e_tld3/simulation_07_replay.npz

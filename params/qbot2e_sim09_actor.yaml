@@ -1,0 +1,15 @@
+qbot2e_sim09_actor:
+  ros__parameters:
+    # Native PyTorch Sim09 actor path.  This deliberately does not reuse the
+    # separate legacy H6 qbot_tld3_actor configuration.
+    observation_topic: /qbot2e/observation
+    command_topic: /qbot2e/policy_cmd_vel
+    history_length: 9
+    maximum_sequence_gap_s: 0.25
+    observation_timeout_s: 0.50
+    enable_motion: false
+    checkpoint_path: ""
+    device: auto
+    maximum_linear_speed_mps: 0.50
+    maximum_angular_speed_radps: 1.57
+    log_every_n_inferences: 10

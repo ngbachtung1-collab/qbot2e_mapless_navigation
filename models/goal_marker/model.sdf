@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="goal_marker">
+    <static>true</static>
+    <link name="goal_link">
+      <!-- This resource is visual-only and cannot trigger a collision. -->
+      <visual name="goal_region_visual">
+        <pose>0 0 -0.035 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.50</radius><length>0.02</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.10 0.55 0.15 0.28</ambient>
+          <diffuse>0.10 0.65 0.20 0.28</diffuse>
+        </material>
+        <transparency>0.55</transparency>
+      </visual>
+      <visual name="goal_success_visual">
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.85 0.10 1</ambient>
+          <diffuse>0.05 1.00 0.15 1</diffuse>
+          <emissive>0.02 0.35 0.04 1</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

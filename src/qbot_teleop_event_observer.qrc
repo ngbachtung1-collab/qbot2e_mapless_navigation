@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/QbotTeleopEventObserver">
+    <file>QbotTeleopEventObserver.qml</file>
+  </qresource>
+</RCC>

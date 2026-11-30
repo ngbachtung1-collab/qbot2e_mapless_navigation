@@ -1,0 +1,149 @@
+qbot_tld3_trainer:
+  ros__parameters:
+    world_name: lab
+    observation_topic: /qbot2e/observation
+    odom_topic: /odom
+    goal_topic: /qbot2e/training_goal
+    # Keep the existing local-goal topic and publish a separate world goal for
+    # the Gazebo pose-based observation source.
+    use_gazebo_world_pose: true
+    world_goal_topic: /qbot2e/training_goal_world
+    maximum_gazebo_pose_age_s: 0.5
+    odom_origin_topic: /qbot2e/episode_odom_origin
+    command_topic: /cmd_vel
+    goal_marker_entity: goal_marker
+    episode_event_topic: /qbot2e/episode_event
+    success_marker_entity: success_event_marker
+    collision_marker_entity: collision_event_marker
+    timeout_marker_entity: timeout_event_marker
+    terminal_bell_enabled: true
+
+    # simulation_09 control timing.
+    # Commands always contain
+    # linear and angular velocity together, so the robot can turn while moving.
+    control_rate_hz: 30.0
+    # 5/15 ~= 0.333 s per held action.
+    action_hold_steps: 5
+    minimum_linear_speed_mps: 0.05
+    maximum_linear_speed_mps: 0.50
+    maximum_angular_speed_radps: 1.57
+
+    goal_threshold_m: 0.15
+    # Communication retry and sensor synchronization windows; the goal radius
+    # remains the same 0.15 m center-to-center rule used by the evaluator.
+    terminal_handshake_timeout_s: 5.0
+    terminal_goal_max_skew_s: 0.2
+    terminal_goal_pose_tolerance_m: 0.00000001
+    reward_mode: sim09_threshold_laser_v11
+    reward_goal: 50.0
+    reward_collision: -20.0
+    reward_progress_gain: 15.0
+    reward_timeout: 0.0
+    dynamic_clearance_gain: 0.0
+    dynamic_influence_distance_m: 1.20
+    laser_critical_distance_m: 0.40
+    laser_safe_distance_m: 0.80
+    laser_maximum_penalty: 0.2
+    reward_scan_tolerance_s: 0.15
+    # No timeout, time, or dynamic shaping.
+    step_penalty: 0.0
+    reward_scale: 1.0
+    # Legacy depth parameters are retained for other reward versions.
+    depth_near_range_m: 0.15
+    depth_far_range_m: 6.00
+    static_collision_distance_m: 0.15
+    static_safe_distance_m: 0.85
+    static_proximity_max_penalty: 0.0
+
+    # 600 / 15 Hz = 40 s maximum physical episode duration.
+    maximum_episode_steps: 600
+
+    robot_radius_m: 0.175
+    world_half_extent_m: 2.50
+    obstacle_size_x_m: 1.00
+    obstacle_size_y_m: 0.40
+
+    scenario_seed: 20260809
+    exploration_seed: 20260809
+    # Retain a broad mixture of rare slalom and dynamic-obstacle sequences.
+    replay_capacity: 250000
+    # 9 / 15 Hz = 0.60 s recurrent history.
+    history_length: 9
+    maximum_episodes: 10000
+    maximum_environment_steps: 500000
+
+    # Keep the strict reset gate. The next episode is NOT activated until fresh
+    # post-reset odom/observation arrive and odom is near the reset pose.
+    reset_settle_s: 0.5
+    reset_odom_tolerance_m: 0.20
+    reset_yaw_tolerance_rad: 0.25
+    # Reset models without rewinding /clock. Allow Gazebo extra time during
+    # startup or brief physics stalls, then retry a bounded number of times.
+    world_reset_timeout_ms: 5000
+    world_reset_attempts: 3
+    world_reset_retry_delay_s: 0.50
+    # One timeout and at most two retries for the complete Pose_V transaction.
+    pose_batch_timeout_ms: 4000
+    pose_batch_attempts: 3
+    pose_batch_retry_delay_s: 0.25
+    # 10 Hz limits a 0.40 m/s obstacle to 4 cm visual increments.
+    dynamic_update_rate_hz: 10.0
+    inter_episode_delay_s: 0.50
+    # Randomize the physical robot position every training episode. Candidates
+    # must preserve the selected near/moderate/open class and all safety gates.
+    spawn_position_jitter_m: 0.30
+    spawn_minimum_offset_m: 0.05
+    spawn_sample_attempts: 200
+
+    # ---------- TD3 optimizer ----------
+    warmup_transitions: 5000
+    batch_size: 128
+    online_replay_fraction: 0.60
+    discount_factor: 0.9
+    soft_update_tau: 0.005
+    policy_delay: 2
+    updates_per_environment_step: 1
+    actor_learning_rate: 0.0003
+    critic_learning_rate: 0.0003
+    exploration_noise_std: 0.15
+    target_policy_noise_std: 0.20
+    target_noise_clip: 0.50
+    gradient_clip_norm: 10.0
+    actor_saturation_penalty: 0.02
+    actor_saturation_margin: 0.05
+    training_seed: 20260809
+    device: auto
+
+    # Inclusive geometry curriculum. Earlier solved variants remain eligible
+    # when each harder level is unlocked. Dynamic cases begin at level 3.
+    curriculum_enabled: true
+    curriculum_level0_end_step: 5000
+    curriculum_level1_end_step: 20000
+    curriculum_level2_end_step: 50000
+    curriculum_level3_end_step: 100000
+
+    # Persistence and graphical-analysis data.
+    checkpoint_every_episodes: 10
+    checkpoint_path: ~/.ros/qbot2e_tld3/sim09_threshold_laser_v11/simulation_09_latest.pt
+    training_replay_path: ~/.ros/qbot2e_tld3/sim09_threshold_laser_v11/simulation_09_replay.npz
+    metrics_directory: ~/.ros/qbot2e_tld3/sim09_threshold_laser_v2
+    training_log_every_updates: 100
+    action_log_every_steps: 100
+    metrics_csv_every_updates: 10
+    # Additive immutable Level-A source ledger. Enable only for an explicitly
+    # scoped controlled run; it does not alter optimizer replay behavior.
+    unified_ledger_enabled: false
+    unified_ledger_path: ""
+
+    # Continue learned actor/critic/optimizer state, but intentionally discard
+    # old replay because the reward semantics changed.
+    resume_training: false
+    # Fresh runs require an empty metrics directory; prior results are retained.
+    clear_metrics_on_fresh_run: false
+    resume_checkpoint_path: ~/.ros/qbot2e_tld3/sim09_threshold_laser_v11/simulation_09_latest.pt
+    resume_replay_path: ~/.ros/qbot2e_tld3/sim09_threshold_laser_v11/simulation_09_replay.npz
+    resume_replay_mode: fresh
+
+    # Parent snapshot fields are unused by this trainer.
+    snapshot_every_episodes: 0
+    snapshot_path: ~/.ros/qbot2e_tld3/sim09_threshold_laser_v11/unused_parent_snapshot.npz
