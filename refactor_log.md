@@ -972,3 +972,401 @@ This mechanical inventory scans Python imports and literal filenames across scri
 | `scripts/validation_checklist_tracker.py` | 1 | 1 | yes |
 
 Python parse failures during this scan: none.
+
+## A02 script ownership and caller candidates (manual verification pending)
+
+The following list combines the task document ownership candidates with local AST imports, literal dynamic imports, and filename references. A count of zero is not evidence that a file has no callers. Proposed dispositions are conservative until all shell, launch, config, documentation, serialization, external and runtime consumers are verified. Task sections are candidates, not final owners; duplicate sections indicate shared ownership that needs review. Test files are listed separately at the end.
+
+The scan left 14 top-level scripts without an explicit task-document owner. `training_manager_preflight.py` embeds source filenames and `module.py:Class.method` strings for network/TD3 ownership, so changing imports alone would not preserve its checks. `tld3_actor_node.py` uses `torch.load` without an explicit `weights_only` argument, and the ONNX exporter and checkpoint migration tool explicitly use `weights_only=False`; serialized object/class compatibility and trusted artifact handling require separate review before moving the affected modules. A literal search found no production references to `scripts/test`, but this is not proof that dynamically constructed or external consumers do not exist.
+
+
+- `scripts/actor_mat_recorder.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/tld3_eval_node_sim09.py`.
+
+- `scripts/apf_controller.py` — proposed MERGE / owner review; task owner D03; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison_eval_node.py`, `dataset/scenario_design/apf_selected_validation_20261116/comparison_eval_node.py`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_eval_node.py`, `dataset/scenario_design/experimental_l_corner_20261028/run_l_corner_comparison.sh`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_eval_node.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/run_l_corner_comparison.sh`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison_eval_node.py`, `dataset/scenario_design/train_pool_comparison_20261112/comparison_eval_node.py`, `launch/qbot2e_APF.launch.py`, `scripts/test/test_apf_controller.py`, `scripts/test/test_planner_timing.py`.
+
+- `scripts/autonomous_action_contract.py` — proposed MERGE / owner review; task owner D02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/autonomous_exploration_controller.py`, `scripts/expert_transition_recorder.py`, `scripts/test/test_autonomous_action_contract.py`, `scripts/test/test_autonomous_collection_core.py`.
+
+- `scripts/autonomous_collection_host.py` — proposed MERGE / owner review; task owner D02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/autonomous_collection_operator.py`, `scripts/test/test_autonomous_collection_surface.py`.
+
+- `scripts/autonomous_collection_operator.py` — proposed MERGE / owner review; task owner D02; CMake-listed: no. References: `scripts/run_autonomous_collection.sh`.
+
+- `scripts/autonomous_exploration_controller.py` — proposed MERGE / owner review; task owner D02; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_autonomous_session.launch.py`, `scripts/test/test_autonomous_collection_surface.py`, `scripts/test/test_reward_sync_failure.py`.
+
+- `scripts/build_reviewed_mixed_training_pool.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: `dataset/scenario_design/active_pool_review_operator.py`, `scripts/four_obstacle_validation_split.py`, `scripts/manage_scenario_pools.py`.
+
+- `scripts/build_threshold_laser_handoff.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/certify_reviewed_dynamic_variants.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/collection_handoff.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_collection_handoff.py`, `scripts/unified_collection_dry_run.py`.
+
+- `scripts/collection_replay_adapter.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_collection_replay_adapter.py`.
+
+- `scripts/collection_session_manager.py` — proposed MERGE / owner review; task owner D02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/autonomous_collection_host.py`, `scripts/collection_session_runtime.py`, `scripts/expert_collection_host.py`, `scripts/test/test_collection_session_manager.py`, `scripts/test/test_collection_session_runtime.py`.
+
+- `scripts/collection_session_runtime.py` — proposed MERGE / owner review; task owner D02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/autonomous_collection_host.py`, `scripts/expert_collection_host.py`, `scripts/test/test_collection_session_runtime.py`.
+
+- `scripts/create_autonomous_v11_pool.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/create_reused_start_goal_pair.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/depth_diagnostic.py` — proposed MERGE / owner review; task owner C04; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_depth.launch.py`.
+
+- `scripts/depth_pose_sync.py` — proposed MERGE / owner review; task owner C04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/qbot_observation.py`, `scripts/test/test_depth_pose_sync.py`, `scripts/test/test_sim09_gazebo_pose_source.py`.
+
+- `scripts/derive_c6_simple_static_rewards.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: no. References: none found by this scan.
+
+- `scripts/dwa_controller.py` — proposed MERGE / owner review; task owner D03; CMake-listed: yes. References: `CMakeLists.txt`, `launch/qbot2e_DWA.launch.py`, `scripts/test/test_dwa_controller.py`, `scripts/test/test_planner_timing.py`.
+
+- `scripts/dynamic_obstacle_evidence.py` — proposed MERGE / owner review; task owner C04; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/dynamic_box_approach/publish_expert_pool.py`, `scripts/build_reviewed_mixed_training_pool.py`, `scripts/expert_transition_recorder.py`, `scripts/promote_reviewed_dynamic_variants.py`, `scripts/s8_runtime_scenario.py`, `scripts/sim09_expert_step_authority_node.py`, `scripts/test/test_dynamic_obstacle_evidence.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/episode_artifact_reader.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_episode_handler_runtime.py`.
+
+- `scripts/episode_expert_action_binder.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_episode_session.py`, `scripts/test/test_episode_expert_action_binder.py`.
+
+- `scripts/episode_expert_gate.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/episode_expert_action_binder.py`, `scripts/test/test_episode_expert_gate.py`.
+
+- `scripts/episode_handler_runtime.py` — proposed MERGE / owner review; task owner C03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/autonomous_collection_host.py`, `scripts/collection_session_manager.py`, `scripts/episode_expert_action_binder.py`, `scripts/episode_expert_gate.py`, `scripts/expert_collection_host.py`, `scripts/expert_episode_session.py`, `scripts/handler_readiness_smoke.py`, `scripts/handler_session_coordinator.py`, `scripts/handler_zero_action_smoke.py`, `scripts/observed_command_evidence.py`, `scripts/test/test_collection_session_manager.py`, `scripts/test/test_episode_expert_action_binder.py`, `scripts/test/test_episode_handler_runtime.py`, `scripts/test/test_expert_episode_session.py`, `scripts/test/test_expert_recorder_publishers.py`, `scripts/test/test_handler_session_coordinator.py`.
+
+- `scripts/episode_readiness_gate.py` — proposed MERGE / owner review; task owner C03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/handler_readiness_smoke.py`, `scripts/test/test_episode_readiness_gate.py`, `scripts/test/test_sim09_eval_readiness_callback.py`, `scripts/tld3_episode_manager.py`.
+
+- `scripts/episode_terminal_contract.py` — proposed MERGE / owner review; task owner C03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/episode_handler_runtime.py`, `scripts/test/test_episode_handler_runtime.py`, `scripts/test/test_episode_terminal_contract.py`.
+
+- `scripts/expert_collection_host.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/autonomous_collection_host.py`, `scripts/expert_collection_operator.py`, `scripts/test/test_expert_collection_host.py`.
+
+- `scripts/expert_collection_operator.py` — proposed MERGE / owner review; task owner D01; CMake-listed: no. References: `scripts/run_expert_collection.sh`, `scripts/test/test_expert_collection_operator.py`.
+
+- `scripts/expert_episode_contract.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_transition_recorder.py`, `scripts/test/test_expert_chain_integration.py`, `scripts/test/test_expert_episode_contract.py`.
+
+- `scripts/expert_episode_lifecycle_node.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_expert_recorder.launch.py`, `scripts/test/test_expert_episode_lifecycle_node.py`, `scripts/test/test_expert_goal_observation_fallback.py`, `scripts/test/test_expert_recorder_launch.py`, `scripts/test/test_reward_sync_failure.py`.
+
+- `scripts/expert_episode_session.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_expert_episode_session.py`.
+
+- `scripts/expert_recorder_publishers.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_episode_session.py`, `scripts/test/test_expert_episode_session.py`, `scripts/test/test_expert_recorder_publishers.py`.
+
+- `scripts/expert_recorder_runtime.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_transition_recorder.py`, `scripts/test/test_expert_chain_integration.py`, `scripts/test/test_expert_recorder_runtime.py`.
+
+- `scripts/expert_tick_contract.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/dataset_pipeline_unified/reward_laser_verification_20261102/expert_authority_ros_check.py`, `scripts/autonomous_exploration_controller.py`, `scripts/expert_episode_lifecycle_node.py`, `scripts/expert_transition_recorder.py`, `scripts/sim09_expert_step_authority_node.py`, `scripts/test/test_expert_chain_integration.py`, `scripts/test/test_expert_tick_contract.py`.
+
+- `scripts/expert_transition_core.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_recorder_runtime.py`, `scripts/test/test_autonomous_collection_core.py`, `scripts/test/test_expert_transition_core.py`, `scripts/unified_collection_dry_run.py`.
+
+- `scripts/expert_transition_recorder.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/dataset_pipeline_unified/reward_laser_verification_20261102/expert_authority_ros_check.py`, `launch/lab_qbot2e_expert_recorder.launch.py`, `scripts/test/test_expert_recorder_launch.py`, `scripts/test/test_expert_recorder_publishers.py`, `scripts/test/test_expert_transition_recorder.py`.
+
+- `scripts/export_actor_onnx.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`.
+
+- `scripts/filter_validation_replay.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: no. References: `scripts/run_sim09_training.py`.
+
+- `scripts/fixed_replay_mix.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_fixed_replay_mix.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/fixed_s8_transition_pilot_validate.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_fixed_s8_transition_pilot_validate.py`.
+
+- `scripts/four_obstacle_validation_split.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/frozen_c6_h9_replay.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/fixed_replay_mix.py`, `scripts/run_sim09_training.py`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_fixed_replay_mix.py`, `scripts/test/test_scheduled_resume.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/gazebo_scene_pose_verifier.py` — proposed MERGE / owner review; task owner C01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/handler_readiness_smoke.py`, `scripts/test/test_gazebo_scene_pose_verifier.py`, `scripts/tld3_episode_manager.py`.
+
+- `scripts/gbl_pool_switch_collision_probe.py` — proposed MOVE_TEST; task owner E04; CMake-listed: no. References: none found by this scan.
+
+- `scripts/h9_training_readiness.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: no. References: `scripts/test/test_h9_training_readiness.py`.
+
+- `scripts/handler_readiness_smoke.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_handler_readiness_smoke.launch.py`, `scripts/handler_zero_action_smoke.py`, `scripts/test/test_handler_readiness_smoke_launch.py`.
+
+- `scripts/handler_session_coordinator.py` — proposed MERGE / owner review; task owner C03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/collection_session_manager.py`, `scripts/test/test_handler_session_coordinator.py`.
+
+- `scripts/handler_zero_action_smoke.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_handler_zero_action_smoke.launch.py`, `scripts/test/test_handler_zero_action_smoke_launch.py`.
+
+- `scripts/inspect_terminal_handshake.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`.
+
+- `scripts/laser_distance.py` — proposed MERGE / owner review; task owner C04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/sim09_expert_step_authority_node.py`, `scripts/test/test_sim09_laser_reward.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/live_depth_view.py` — proposed MERGE / owner review; task owner C04; CMake-listed: no. References: none found by this scan.
+
+- `scripts/manage_scenario_pools.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: `scripts/select_validation_scenes.sh`, `scripts/test/test_active_pool_review_sync.py`.
+
+- `scripts/metric_aggregator.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/run_validation_metrics.sh`, `scripts/test/test_shared_metrics.py`.
+
+- `scripts/metric_collector.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py`, `launch/lab_qbot2e_sim09_eval.launch.py`, `scripts/metric_aggregator.py`, `scripts/test/test_shared_metrics.py`.
+
+- `scripts/migrate_reviewed_pool_checkpoint.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: no. References: none found by this scan.
+
+- `scripts/observed_command_evidence.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/episode_expert_action_binder.py`, `scripts/handler_zero_action_smoke.py`, `scripts/test/test_observed_command_evidence.py`.
+
+- `scripts/planner_timing.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `real_test/interface_bindings.yaml`, `scripts/apf_controller.py`, `scripts/dwa_controller.py`, `scripts/metric_aggregator.py`, `scripts/metric_collector.py`, `scripts/test/test_planner_timing.py`, `scripts/test/test_shared_metrics.py`, `scripts/tld3_actor_node.py`, `scripts/tld3_episode_manager.py`, `scripts/tld3_eval_node_sim09.py`.
+
+- `scripts/plot_existing_expert_trajectories.py` — proposed MERGE / owner review; task owner E01; CMake-listed: no. References: none found by this scan.
+
+- `scripts/pose_source_contract.py` — proposed MERGE / owner review; task owner C01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_pose_source_contract.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/prepare_gbl_mixed_handoff.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/promote_reviewed_dynamic_variants.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/qbot_observation.py` — proposed MERGE / owner review; task owner C04; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py`, `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py`, `launch/lab_qbot2e_handler_readiness_smoke.launch.py`, `launch/lab_qbot2e_handler_zero_action_smoke.launch.py`, `launch/lab_qbot2e_mat_recording.launch.py`, `launch/lab_qbot2e_observation.launch.py`, `launch/lab_qbot2e_sim07_data.launch.py`, `launch/lab_qbot2e_sim08_train.launch.py`, `launch/lab_qbot2e_sim09_eval.launch.py`, `launch/lab_qbot2e_sim09_train.launch.py`, `real_test/interface_bindings.yaml`, `real_test/task.md`, `scripts/test/test_observation_source_stamp_surface.py`, `scripts/test/test_sim09_gazebo_pose_source.py`, `scripts/training_manager_preflight.py`.
+
+- `scripts/raw_capture_core.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_transition_recorder.py`, `scripts/fixed_s8_transition_pilot_validate.py`, `scripts/raw_depth_capture.py`, `scripts/test/test_raw_capture_core.py`, `scripts/unified_collection_dry_run.py`.
+
+- `scripts/raw_depth_capture.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_sim09_train.launch.py`, `scripts/test/test_observation_source_stamp_surface.py`.
+
+- `scripts/review_active_training_pool.sh` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: no. References: none found by this scan.
+
+- `scripts/review_training_layout.sh` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: no. References: none found by this scan.
+
+- `scripts/run_autonomous_collection.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: none found by this scan.
+
+- `scripts/run_dynamic_expert_collection.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: none found by this scan.
+
+- `scripts/run_expert_collection.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: `scripts/run_dynamic_expert_collection.sh`, `scripts/run_expert_reconciliation_collection.sh`, `scripts/run_gbl_expert_collection.sh`.
+
+- `scripts/run_expert_five_layouts_collection.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: none found by this scan.
+
+- `scripts/run_expert_reconciliation_collection.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: `scripts/run_expert_five_layouts_collection.sh`.
+
+- `scripts/run_gbl_expert_collection.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: none found by this scan.
+
+- `scripts/run_sim09_training.py` — proposed MERGE / owner review; task owner D04; CMake-listed: no. References: `scripts/run_sim09_training.sh`, `scripts/test/test_scheduled_resume.py`.
+
+- `scripts/run_sim09_training.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: `scripts/test/test_scheduled_resume.py`.
+
+- `scripts/run_validation_metrics.sh` — proposed KEEP / wrapper review; task owner E05; CMake-listed: no. References: none found by this scan.
+
+- `scripts/s8_runtime_scenario.py` — proposed MERGE / owner review; task owner C02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/build_reviewed_mixed_training_pool.py`, `scripts/fixed_s8_transition_pilot_validate.py`, `scripts/handler_readiness_smoke.py`, `scripts/manage_scenario_pools.py`, `scripts/migrate_reviewed_pool_checkpoint.py`, `scripts/promote_reviewed_dynamic_variants.py`, `scripts/run_sim09_training.py`, `scripts/sim09_expert_step_authority_node.py`, `scripts/sim09_handler_binding.py`, `scripts/test/test_approved_pool_rotation.py`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_frontal_boost.py`, `scripts/test/test_obstacle_count_schedule.py`, `scripts/test/test_pool_initial_scene_noop.py`, `scripts/test/test_s8_runtime_scenario.py`, `scripts/test/test_scheduled_resume.py`, `scripts/test/test_sim09_handler_binding.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/tld3_episode_manager.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/scenario_handler_gazebo.py` — proposed MERGE / owner review; task owner C01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_scenario_handler_gazebo.py`.
+
+- `scripts/scenario_handler_runtime.py` — proposed MERGE / owner review; task owner C02; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison_eval_node.py`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py`, `dataset/scenario_design/apf_selected_validation_20261116/comparison_eval_node.py`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval_node.py`, `dataset/scenario_design/experimental_l_corner_20261028/finalize_experiment.py`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_eval_node.py`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/finalize_experiment.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_eval_node.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison_eval_node.py`, `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py`, `dataset/scenario_design/train_pool_comparison_20261112/comparison_eval_node.py`, `scripts/autonomous_collection_host.py`, `scripts/collection_session_manager.py`, `scripts/episode_handler_runtime.py`, `scripts/expert_collection_host.py`, `scripts/handler_readiness_smoke.py`, `scripts/handler_session_coordinator.py`, `scripts/scenario_handler_gazebo.py`, `scripts/sim09_handler_binding.py`, `scripts/sim09_handler_reset_authority.py`, `scripts/test/test_autonomous_v11_pool.py`, `scripts/test/test_collection_session_manager.py`, `scripts/test/test_episode_expert_action_binder.py`, `scripts/test/test_episode_handler_runtime.py`, `scripts/test/test_expert_episode_session.py`, `scripts/test/test_expert_recorder_publishers.py`, `scripts/test/test_handler_session_coordinator.py`, `scripts/test/test_scenario_handler_gazebo.py`, `scripts/test/test_scenario_handler_runtime.py`.
+
+- `scripts/scenario_manifest_binding.py` — proposed MERGE / owner review; task owner C02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_scenario_manifest_binding.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/scenario_ready_evidence.py` — proposed MERGE / owner review; task owner C02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/handler_readiness_smoke.py`, `scripts/test/test_scenario_ready_evidence.py`.
+
+- `scripts/select_validation_scenes.sh` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: no. References: none found by this scan.
+
+- `scripts/sim09_checkpoint_compatibility.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/run_sim09_training.py`, `scripts/sim09_shadow_actor.py`, `scripts/test/test_sim09_checkpoint_compatibility.py`, `scripts/test/test_sim09_checkpoint_safety_surface.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/sim09_compound_collision_regression.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_sim09_compound_collision_regression.py`.
+
+- `scripts/sim09_contact_terminal_probe.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_sim09_contact_terminal_probe.py`.
+
+- `scripts/sim09_expert_step_authority_node.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/dataset_pipeline_unified/reward_laser_verification_20261102/expert_authority_ros_check.py`, `launch/lab_qbot2e_expert_recorder.launch.py`, `scripts/test/test_expert_recorder_launch.py`, `scripts/test/test_reward_sync_failure.py`, `scripts/test/test_sim09_expert_step_authority_node.py`.
+
+- `scripts/sim09_expert_tick_authority.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/sim09_expert_step_authority_node.py`, `scripts/test/test_expert_chain_integration.py`, `scripts/test/test_sim09_expert_tick_authority.py`.
+
+- `scripts/sim09_exploration_policy.py` — proposed MERGE / owner review; task owner D02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/autonomous_exploration_controller.py`, `scripts/test/test_sim09_exploration_policy.py`, `scripts/tld3_episode_manager.py`.
+
+- `scripts/sim09_handler_binding.py` — proposed MERGE / owner review; task owner C02; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py`, `dataset/scenario_design/apf_all_training_pool_20261112/prepare_trial.py`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py`, `dataset/scenario_design/apf_selected_validation_20261116/prepare_trial.py`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py`, `dataset/scenario_design/experimental_l_corner_20261028/finalize_experiment.py`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/finalize_experiment.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/prepare_trial.py`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_20261116/prepare_trial.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/prepare_trial.py`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode540/prepare_trial.py`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode800/prepare_trial.py`, `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py`, `dataset/scenario_design/train_pool_comparison_20261112/prepare_trial.py`, `launch/lab_qbot2e_sim09_eval.launch.py`, `scripts/sim09_compound_collision_regression.py`, `scripts/sim09_handler_reset_authority.py`, `scripts/sim09_handler_trace_regression.py`, `scripts/sim09_validation_preflight.py`, `scripts/test/test_sim09_handler_binding.py`, `scripts/test/test_sim09_handler_reset_authority.py`, `scripts/tld3_episode_manager.py`.
+
+- `scripts/sim09_handler_reset_authority.py` — proposed MERGE / owner review; task owner C03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_sim09_handler_reset_authority.py`, `scripts/tld3_episode_manager.py`.
+
+- `scripts/sim09_handler_trace_regression.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_sim09_handler_trace_regression.py`.
+
+- `scripts/sim09_shadow_actor.py` — proposed MERGE / owner review; task owner D05; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_transition_recorder.py`, `scripts/test/test_expert_recorder_runtime.py`, `scripts/test/test_sim09_shadow_actor.py`.
+
+- `scripts/sim09_step_evaluator.py` — proposed MERGE / owner review; task owner B03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/derive_c6_simple_static_rewards.py`, `scripts/sim09_expert_tick_authority.py`, `scripts/test/test_sim09_laser_reward.py`, `scripts/test/test_sim09_step_evaluator.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/sim09_validation_preflight.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`.
+
+- `scripts/sim09_validation_protocol.py` — proposed MOVE_TEST; task owner E04; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_all_training_pool_20261112/train_pool_eval_contract.py`, `dataset/scenario_design/apf_selected_validation_20261116/train_pool_eval_contract.py`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval_contract.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/train_pool_eval_contract.py`, `dataset/scenario_design/frozen_actor_validation_20261116/train_pool_eval_contract.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/train_pool_eval_contract.py`, `dataset/scenario_design/frozen_actor_validation_episode540/train_pool_eval_contract.py`, `dataset/scenario_design/frozen_actor_validation_episode800/train_pool_eval_contract.py`, `dataset/scenario_design/train_pool_comparison_20261112/train_pool_eval_contract.py`, `launch/lab_qbot2e_sim09_eval.launch.py`, `scripts/sim09_validation_preflight.py`, `scripts/test/test_sim09_validation_protocol.py`, `scripts/tld3_eval_node_sim09.py`.
+
+- `scripts/stage_reviewed_dynamic_variants.py` — proposed MOVE_TOOL / owner review; task owner E02; CMake-listed: no. References: none found by this scan.
+
+- `scripts/teleop_evidence.py` — proposed MERGE / owner review; task owner D01; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/transition_collection/tests/test_teleop_evidence.py`, `scripts/episode_expert_gate.py`, `scripts/expert_transition_core.py`, `scripts/test/test_expert_transition_recorder.py`.
+
+- `scripts/teleop_mapping_validate.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_teleop_mapping_validate.py`.
+
+- `scripts/teleop_preflight_recorder.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_teleop.launch.py`, `scripts/episode_expert_gate.py`, `scripts/expert_transition_recorder.py`, `scripts/handler_zero_action_smoke.py`, `scripts/observed_command_evidence.py`, `scripts/test/test_observed_command_evidence.py`, `scripts/test/test_teleop_preflight_recorder.py`.
+
+- `scripts/teleop_preflight_validate.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/teleop_mapping_validate.py`, `scripts/test/test_teleop_preflight_validate.py`.
+
+- `scripts/terminal_authority.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/terminal_authority_protocol.py`, `scripts/test/test_terminal_authority.py`.
+
+- `scripts/terminal_authority_node.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py`, `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py`, `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py`, `launch/lab_qbot2e_sim09_eval.launch.py`, `launch/lab_qbot2e_sim09_train.launch.py`.
+
+- `scripts/terminal_authority_protocol.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/terminal_authority_node.py`, `scripts/test/test_sim09_eval_terminal_handshake_integration.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/test/test_terminal_authority_protocol.py`, `scripts/test/test_terminal_trainer_client.py`.
+
+- `scripts/terminal_confirmation.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/terminal_authority.py`, `scripts/terminal_authority_protocol.py`, `scripts/terminal_episode_quarantine.py`, `scripts/terminal_trainer_client.py`, `scripts/test/test_terminal_authority.py`, `scripts/test/test_terminal_authority_protocol.py`, `scripts/test/test_terminal_confirmation.py`, `scripts/test/test_terminal_episode_quarantine.py`.
+
+- `scripts/terminal_episode_quarantine.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/test/test_terminal_episode_quarantine.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/terminal_gazebo_goal.py` — proposed MERGE / owner review; task owner C01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/terminal_authority.py`, `scripts/terminal_authority_protocol.py`, `scripts/test/test_terminal_gazebo_goal.py`.
+
+- `scripts/terminal_inspection.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_terminal_episode_quarantine.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/terminal_ros_handshake.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/terminal_trainer_client.py` — proposed KEEP / owner review; task owner UNASSIGNED; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_sim09_eval_terminal_handshake_integration.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/test/test_terminal_trainer_client.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/tld3_actor_node.py` — proposed MERGE / owner review; task owner D05; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_sim09_actor.launch.py`, `launch/lab_qbot2e_tld3_actor.launch.py`, `scripts/test/test_planner_timing.py`, `scripts/training_manager_preflight.py`.
+
+- `scripts/tld3_dashboard_sim09.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`.
+
+- `scripts/tld3_episode_manager.py` — proposed MERGE / owner review; task owner C03; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_sim07_data.launch.py`, `real_test/interface_bindings.yaml`, `real_test/task.md`, `real_test/tests/test_runtime_safety.py`, `scripts/test/test_pool_initial_scene_noop.py`, `scripts/test/test_sim09_contact_collision.py`, `scripts/test/test_sim09_eval_readiness_callback.py`, `scripts/test/test_sim09_gazebo_pose_source.py`, `scripts/test/test_sim09_handler_reset_authority.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node.py`, `scripts/tld3_train_node_sim09.py`, `scripts/training_manager_preflight.py`.
+
+- `scripts/tld3_eval_node_sim09.py` — proposed MERGE / owner review; task owner D05; CMake-listed: yes. References: `CMakeLists.txt`, `dataset/scenario_design/apf_all_training_pool_20261112/comparison_eval_node.py`, `dataset/scenario_design/apf_selected_validation_20261116/comparison_eval_node.py`, `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval_node.py`, `dataset/scenario_design/experimental_l_corner_20261028/l_corner_eval_node.py`, `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_eval_node.py`, `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_20261116/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode1080/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode540/comparison_eval_node.py`, `dataset/scenario_design/frozen_actor_validation_episode800/comparison_eval_node.py`, `dataset/scenario_design/train_pool_comparison_20261112/comparison_eval_node.py`, `launch/lab_qbot2e_mat_recording.launch.py`, `launch/lab_qbot2e_sim09_eval.launch.py`, `real_test/interface_bindings.yaml`, `scripts/test/test_sim09_eval_readiness_callback.py`, `scripts/test/test_sim09_eval_terminal_handshake_integration.py`, `scripts/test/test_sim09_validation_launch.py`.
+
+- `scripts/tld3_metrics.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `real_test/interface_bindings.yaml`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_shared_metrics.py`, `scripts/test/test_tld3_sim09.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/tld3_networks.py` — proposed MERGE / owner review; task owner B01; CMake-listed: yes. References: `CMakeLists.txt`, `real_test/interface_bindings.yaml`, `real_test/task.md`, `scripts/export_actor_onnx.py`, `scripts/sim09_shadow_actor.py`, `scripts/test/test_expert_recorder_runtime.py`, `scripts/test/test_sim09_shadow_actor.py`, `scripts/test/test_tld3_network.py`, `scripts/test/test_tld3_td3.py`, `scripts/tld3_actor_node.py`, `scripts/tld3_td3.py`, `scripts/training_manager_preflight.py`.
+
+- `scripts/tld3_plot_analysis_sim09.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`.
+
+- `scripts/tld3_td3.py` — proposed MERGE / owner review; task owner B02; CMake-listed: yes. References: `CMakeLists.txt`, `real_test/interface_bindings.yaml`, `real_test/task.md`, `scripts/test/test_actor_action_trace.py`, `scripts/test/test_approved_pool_rotation.py`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_fixed_replay_mix.py`, `scripts/test/test_replay_draw_ids.py`, `scripts/test/test_scheduled_resume.py`, `scripts/test/test_sim09_checkpoint_safety_surface.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/test/test_terminal_episode_quarantine.py`, `scripts/test/test_tld3_sim09.py`, `scripts/test/test_tld3_td3.py`, `scripts/test/test_training_manager_training.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node.py`, `scripts/tld3_train_node_sim09.py`, `scripts/training_manager_preflight.py`, `scripts/training_manager_training.py`.
+
+- `scripts/tld3_train_node.py` — proposed KEEP / active alternate use unverified; task owner D04; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_sim08_train.launch.py`.
+
+- `scripts/tld3_train_node_sim09.py` — proposed MERGE / owner review; task owner D04; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_sim09_train.launch.py`, `real_test/interface_bindings.yaml`, `real_test/task.md`, `scripts/test/test_autonomous_collection_surface.py`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_scheduled_resume.py`, `scripts/test/test_sim09_checkpoint_safety_surface.py`, `scripts/test/test_sim09_handler_reset_authority.py`, `scripts/test/test_sim09_ledger_binding_surface.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/test/test_sim09_validation_launch.py`, `scripts/training_manager_preflight.py`.
+
+- `scripts/tld3_training_core.py` — proposed MERGE / owner review; task owner B03; CMake-listed: yes. References: `CMakeLists.txt`, `real_test/tests/test_runtime_safety.py`, `scripts/derive_c6_simple_static_rewards.py`, `scripts/gbl_pool_switch_collision_probe.py`, `scripts/s8_runtime_scenario.py`, `scripts/sim09_compound_collision_regression.py`, `scripts/sim09_expert_step_authority_node.py`, `scripts/sim09_expert_tick_authority.py`, `scripts/sim09_handler_trace_regression.py`, `scripts/sim09_step_evaluator.py`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_expert_chain_integration.py`, `scripts/test/test_fixed_replay_mix.py`, `scripts/test/test_replay_draw_ids.py`, `scripts/test/test_scheduled_resume.py`, `scripts/test/test_sim09_contact_collision.py`, `scripts/test/test_sim09_eval_terminal_handshake_integration.py`, `scripts/test/test_sim09_expert_tick_authority.py`, `scripts/test/test_sim09_laser_reward.py`, `scripts/test/test_sim09_step_evaluator.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/test/test_terminal_episode_quarantine.py`, `scripts/test/test_tld3_sim09.py`, `scripts/test/test_tld3_td3.py`, `scripts/test/test_tld3_training.py`, `scripts/tld3_episode_manager.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_td3.py`, `scripts/tld3_train_node.py`, `scripts/tld3_train_node_sim09.py`, `scripts/training_manager_preflight.py`.
+
+- `scripts/tld3_training_observer.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `launch/lab_qbot2e_sim09_train.launch.py`, `scripts/test/test_tld3_training_observer.py`.
+
+- `scripts/training_manager_curriculum.py` — proposed MERGE / owner review; task owner C02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_training_manager_curriculum.py`, `scripts/training_manager_facade.py`.
+
+- `scripts/training_manager_experiment.py` — proposed MERGE / owner review; task owner D04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_training_manager_experiment.py`, `scripts/training_manager_facade.py`.
+
+- `scripts/training_manager_exploration.py` — proposed MERGE / owner review; task owner D02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_training_manager_exploration.py`, `scripts/training_manager_facade.py`.
+
+- `scripts/training_manager_facade.py` — proposed MERGE / owner review; task owner D04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_training_manager_facade.py`.
+
+- `scripts/training_manager_preflight.py` — proposed MERGE / owner review; task owner D04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_training_manager_preflight.py`.
+
+- `scripts/training_manager_replay.py` — proposed MERGE / owner review; task owner B02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/frozen_c6_h9_replay.py`, `scripts/test/test_collection_replay_adapter.py`, `scripts/test/test_fixed_replay_mix.py`, `scripts/test/test_training_manager_replay.py`, `scripts/test/test_training_manager_training.py`, `scripts/training_manager_facade.py`, `scripts/training_manager_training.py`.
+
+- `scripts/training_manager_scenario.py` — proposed MERGE / owner review; task owner C02; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/s8_runtime_scenario.py`, `scripts/scenario_handler_gazebo.py`, `scripts/test/test_training_manager_curriculum.py`, `scripts/test/test_training_manager_scenario.py`, `scripts/tld3_episode_manager.py`, `scripts/training_manager_curriculum.py`, `scripts/training_manager_facade.py`.
+
+- `scripts/training_manager_status.py` — proposed MERGE / owner review; task owner D04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_training_manager_status.py`.
+
+- `scripts/training_manager_training.py` — proposed MERGE / owner review; task owner D04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_training_manager_training.py`, `scripts/tld3_train_node_sim09.py`.
+
+- `scripts/training_observer_telemetry.py` — proposed MERGE / owner review; task owner E01; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_tld3_training_observer.py`.
+
+- `scripts/unified_capture_finalize.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_sim09_checkpoint_safety_surface.py`, `scripts/test/test_unified_capture_finalize.py`, `scripts/unified_collection_dry_run.py`.
+
+- `scripts/unified_collection_dry_run.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_unified_collection_dry_run.py`.
+
+- `scripts/unified_collection_store.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/expert_recorder_runtime.py`, `scripts/test/test_collection_handoff.py`, `scripts/test/test_expert_recorder_runtime.py`, `scripts/test/test_expert_transition_core.py`, `scripts/test/test_unified_collection_store.py`, `scripts/unified_collection_dry_run.py`.
+
+- `scripts/unified_ledger.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/collection_handoff.py`, `scripts/fixed_s8_transition_pilot_validate.py`, `scripts/teleop_mapping_validate.py`, `scripts/teleop_preflight_recorder.py`, `scripts/test/test_c6_mixed_replay_integration.py`, `scripts/test/test_fixed_s8_transition_pilot_validate.py`, `scripts/test/test_sim09_eval_terminal_handshake_integration.py`, `scripts/test/test_sim09_terminal_handshake_integration.py`, `scripts/test/test_teleop_mapping_validate.py`, `scripts/test/test_unified_ledger.py`, `scripts/tld3_eval_node_sim09.py`, `scripts/tld3_train_node_sim09.py`, `scripts/unified_collection_store.py`.
+
+- `scripts/unified_traceability.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/fixed_s8_transition_pilot_validate.py`, `scripts/test/test_collection_handoff.py`, `scripts/test/test_unified_traceability.py`, `scripts/unified_capture_finalize.py`, `scripts/unified_traceability_links.py`.
+
+- `scripts/unified_traceability_links.py` — proposed MERGE / owner review; task owner B04; CMake-listed: yes. References: `CMakeLists.txt`.
+
+- `scripts/validation_checklist_tracker.py` — proposed MOVE_TOOL / owner review; task owner E03; CMake-listed: yes. References: `CMakeLists.txt`, `scripts/test/test_validation_checklist_tracker.py`.
+
+### Current scripts/test files
+
+All are provisionally `MOVE_TEST`, subject to verifying that production code does not depend on them and that any non-test fixture or helper retains its required role.
+
+- `scripts/test/shared_metrics_surface_test_rules.md`
+- `scripts/test/test_active_pool_review_sync.py`
+- `scripts/test/test_actor_action_trace.py`
+- `scripts/test/test_apf_controller.py`
+- `scripts/test/test_approved_pool_rotation.py`
+- `scripts/test/test_autonomous_action_contract.py`
+- `scripts/test/test_autonomous_collection_core.py`
+- `scripts/test/test_autonomous_collection_surface.py`
+- `scripts/test/test_autonomous_v11_pool.py`
+- `scripts/test/test_c6_mixed_replay_integration.py`
+- `scripts/test/test_collection_handoff.py`
+- `scripts/test/test_collection_replay_adapter.py`
+- `scripts/test/test_collection_session_manager.py`
+- `scripts/test/test_collection_session_runtime.py`
+- `scripts/test/test_depth_pose_sync.py`
+- `scripts/test/test_dwa_controller.py`
+- `scripts/test/test_dynamic_obstacle_evidence.py`
+- `scripts/test/test_episode_expert_action_binder.py`
+- `scripts/test/test_episode_expert_gate.py`
+- `scripts/test/test_episode_handler_runtime.py`
+- `scripts/test/test_episode_readiness_gate.py`
+- `scripts/test/test_episode_terminal_contract.py`
+- `scripts/test/test_expert_chain_integration.py`
+- `scripts/test/test_expert_collection_host.py`
+- `scripts/test/test_expert_collection_operator.py`
+- `scripts/test/test_expert_episode_contract.py`
+- `scripts/test/test_expert_episode_lifecycle_node.py`
+- `scripts/test/test_expert_episode_session.py`
+- `scripts/test/test_expert_goal_observation_fallback.py`
+- `scripts/test/test_expert_recorder_launch.py`
+- `scripts/test/test_expert_recorder_publishers.py`
+- `scripts/test/test_expert_recorder_runtime.py`
+- `scripts/test/test_expert_tick_contract.py`
+- `scripts/test/test_expert_transition_core.py`
+- `scripts/test/test_expert_transition_recorder.py`
+- `scripts/test/test_fixed_replay_mix.py`
+- `scripts/test/test_fixed_s8_pilot_launch.py`
+- `scripts/test/test_fixed_s8_transition_pilot_validate.py`
+- `scripts/test/test_frontal_boost.py`
+- `scripts/test/test_gazebo_scene_pose_verifier.py`
+- `scripts/test/test_h9_training_readiness.py`
+- `scripts/test/test_handler_readiness_smoke_launch.py`
+- `scripts/test/test_handler_session_coordinator.py`
+- `scripts/test/test_handler_zero_action_smoke_launch.py`
+- `scripts/test/test_observation_source_stamp_surface.py`
+- `scripts/test/test_observed_command_evidence.py`
+- `scripts/test/test_obstacle_count_schedule.py`
+- `scripts/test/test_planner_timing.py`
+- `scripts/test/test_pool_initial_scene_noop.py`
+- `scripts/test/test_pose_source_contract.py`
+- `scripts/test/test_raw_capture_core.py`
+- `scripts/test/test_replay_draw_ids.py`
+- `scripts/test/test_reward_sync_failure.py`
+- `scripts/test/test_s8_runtime_scenario.py`
+- `scripts/test/test_scenario_handler_gazebo.py`
+- `scripts/test/test_scenario_handler_runtime.py`
+- `scripts/test/test_scenario_manifest_binding.py`
+- `scripts/test/test_scenario_ready_evidence.py`
+- `scripts/test/test_scheduled_resume.py`
+- `scripts/test/test_shared_metrics.py`
+- `scripts/test/test_sim09_actor_surface.py`
+- `scripts/test/test_sim09_checkpoint_compatibility.py`
+- `scripts/test/test_sim09_checkpoint_safety_surface.py`
+- `scripts/test/test_sim09_compound_collision_regression.py`
+- `scripts/test/test_sim09_contact_collision.py`
+- `scripts/test/test_sim09_contact_terminal_probe.py`
+- `scripts/test/test_sim09_eval_readiness_callback.py`
+- `scripts/test/test_sim09_eval_terminal_handshake_integration.py`
+- `scripts/test/test_sim09_expert_step_authority_node.py`
+- `scripts/test/test_sim09_expert_tick_authority.py`
+- `scripts/test/test_sim09_exploration_policy.py`
+- `scripts/test/test_sim09_gazebo_pose_source.py`
+- `scripts/test/test_sim09_handler_binding.py`
+- `scripts/test/test_sim09_handler_reset_authority.py`
+- `scripts/test/test_sim09_handler_trace_regression.py`
+- `scripts/test/test_sim09_laser_reward.py`
+- `scripts/test/test_sim09_ledger_binding_surface.py`
+- `scripts/test/test_sim09_shadow_actor.py`
+- `scripts/test/test_sim09_step_evaluator.py`
+- `scripts/test/test_sim09_terminal_handshake_integration.py`
+- `scripts/test/test_sim09_validation_launch.py`
+- `scripts/test/test_sim09_validation_protocol.py`
+- `scripts/test/test_teleop_mapping_validate.py`
+- `scripts/test/test_teleop_preflight_recorder.py`
+- `scripts/test/test_teleop_preflight_validate.py`
+- `scripts/test/test_terminal_authority.py`
+- `scripts/test/test_terminal_authority_protocol.py`
+- `scripts/test/test_terminal_confirmation.py`
+- `scripts/test/test_terminal_episode_quarantine.py`
+- `scripts/test/test_terminal_gazebo_goal.py`
+- `scripts/test/test_terminal_trainer_client.py`
+- `scripts/test/test_tld3_network.py`
+- `scripts/test/test_tld3_sim09.py`
+- `scripts/test/test_tld3_td3.py`
+- `scripts/test/test_tld3_training.py`
+- `scripts/test/test_tld3_training_observer.py`
+- `scripts/test/test_training_manager_curriculum.py`
+- `scripts/test/test_training_manager_experiment.py`
+- `scripts/test/test_training_manager_exploration.py`
+- `scripts/test/test_training_manager_facade.py`
+- `scripts/test/test_training_manager_preflight.py`
+- `scripts/test/test_training_manager_replay.py`
+- `scripts/test/test_training_manager_scenario.py`
+- `scripts/test/test_training_manager_status.py`
+- `scripts/test/test_training_manager_training.py`
+- `scripts/test/test_unified_capture_finalize.py`
+- `scripts/test/test_unified_collection_dry_run.py`
+- `scripts/test/test_unified_collection_store.py`
+- `scripts/test/test_unified_ledger.py`
+- `scripts/test/test_unified_traceability.py`
+- `scripts/test/test_validation_checklist_tracker.py`
+- `scripts/test/xtest_key_sender.c`
