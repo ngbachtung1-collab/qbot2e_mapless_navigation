@@ -2392,6 +2392,22 @@ Test code remains separate from production. Python tests and the C key-sender te
 
 A02 in-tree inventory status: the 137 top-level scripts, 112 `scripts/test` files, and 210 source files outside `scripts/` have recorded dispositions and responsibility owners. Known in-tree callers were cross-checked using Python import and literal-reference scans, targeted review of dynamic imports and subprocesses, launch-to-installed-executable checks, shell command-chain inspection, and non-code provenance searches. Ambiguous repeated experiment basenames and active runtime exceptions are documented above. No file is approved for retirement by this inventory; external or dynamically generated callers cannot be established from this workspace and public executable boundaries must be kept until each subsystem's callers and behavior are verified. The scope-limited inventory is sufficient to capture the offline baseline, but it is not evidence that a proposed move is safe or that every external caller has been discovered.
 
+## A03 offline baseline (in progress)
+
+After extracting the archived `dataset/` and reference run into `/tmp/qbot_refactor_clean/src/qbot2e_sim`, ran `python -m pytest -q -p no:cacheprovider --basetemp=/tmp/qbot_refactor_clean/pytest_temp scripts/test` in that isolated source copy. The environment used `/home/tung/.venv`, `/opt/ros/jazzy`, the isolated ROS install, system pytest via `/usr/lib/python3/dist-packages`, and a temporary Python cache. Result: **391 passed, 18 failed**, three warnings; full output `/tmp/qbot_refactor_clean/pytest_baseline.log`. None of the 18 failures is marked passed.
+
+To isolate relocation effects from pre-existing failures, reran the six affected test files in the original source workspace with pytest cache disabled, Python caches and pytest temporary directories under `/tmp`: `test_c6_mixed_replay_integration.py`, `test_fixed_s8_transition_pilot_validate.py`, `test_reward_sync_failure.py`, `test_scheduled_resume.py`, `test_sim09_compound_collision_regression.py`, and `test_sim09_handler_trace_regression.py`. Result: **10 passed, 12 failed**; full output `/tmp/qbot_refactor_baseline_original_failures.log`.
+
+* Six fixed-S8 pilot validation tests fail only in the relocated copy because the copied materialization index contains absolute paths to original worlds while the test expects the copied world path; the same six pass in the original workspace. This is a relocation limitation, not a newly introduced source regression.
+* One legacy mixed-replay integration test fails in both environments because `dataset/collection_handoff/unified_frozen_bank_8966/exact_inclusion.jsonl` is absent; the historical reward relabel path used by that test is absent too. This does not establish failure of the current filtered v11 handoff, which was checked separately.
+* One reward synchronization test fails in both because its `SimpleNamespace` fixture lacks `_dynamic_enabled`, which the current method accesses.
+* Six scheduled-resume tests fail in both because their fixtures specify v3 reward/frozen snapshot values while the active configuration is v11; the resume validator rejects the mismatch before their intended checks. Do not change active reward semantics to make these fixtures pass.
+* Four compound-collision/handler-trace tests fail in both because the regression fixture supplies goal reward 50 while its default `SIMPLE_STATIC_V1` mode requires 30.
+
+These are recorded pre-existing failures or isolated-environment failures; they are not fixed here because the task forbids unrelated behavioral fixes. The reference checkpoint and replay SHA-256 values were rechecked after the tests and matched the values above. Subsequent checks are recorded below; live gates remain unverified.
+
+Additional pytest suites were run separately in the isolated source/data copy using the same interpreter and ROS setup, cache disabled and temporary basetemp directories: `dataset/dataset_inspection/tests` **64 passed**; `dataset/dataset_pipeline_unified/tests` **7 passed**; `dataset/history_extension/tests` **12 passed**; `dataset/scenario_design/tests` **97 passed**; `dataset/transition_collection/tests` **32 passed**; `real_test/tests` **20 passed**. These 232 tests passed; their logs are under `/tmp/qbot_refactor_clean/`. The real-test tests use fixtures and mocks; this is not a live hardware or simulation run.
+
 - `scripts/test/shared_metrics_surface_test_rules.md` — **KEEP**; tests and test fixtures.
 - `scripts/test/test_active_pool_review_sync.py` — **MOVE_TEST**; tests and test fixtures.
 - `scripts/test/test_actor_action_trace.py` — **MOVE_TEST**; tests and test fixtures.
@@ -2504,3 +2520,400 @@ A02 in-tree inventory status: the 137 top-level scripts, 112 `scripts/test` file
 - `scripts/test/test_unified_traceability.py` — **MOVE_TEST**; tests and test fixtures.
 - `scripts/test/test_validation_checklist_tracker.py` — **MOVE_TEST**; tests and test fixtures.
 - `scripts/test/xtest_key_sender.c` — **MOVE_TEST**; tests and test fixtures.
+
+### A03 fixed-input CPU reference
+
+Captured read-only from the user-selected checkpoint and online replay using `/home/tung/.venv/bin/python`, PyTorch 2.11.0+cu128, CPU, one Torch thread and seed 20260809. `TLD3Agent` loaded checkpoint config, weights and optimizer states; `OnlineSequenceReplayBuffer` loaded the saved replay and sampled batch size 4, history length 9 using seed 20260809. Actions and critics use those sampled states; `diagnostic_loss` is forward-only and intentionally omits target-policy smoothing, so its mean target is not a complete stochastic optimizer-update baseline. Reward cases use `sim09_threshold_laser_v11`, previous/current goal distances 2.0/1.9 m, laser distance 0.39 m for near/collision and 0.5 m for goal/timeout. Scenario selections use the reviewed pool with obstacle schedule enabled at environment steps 0, 1, 3000 and 23000. The observation is one already-recorded replay vector, not proof of current raw-depth preprocessing. Hashes cover the float32 sampled history array bytes in NumPy native C order. No checkpoint, replay, weights or source dataset were written.
+
+```json
+{
+  "critic_q1": [
+    3.279770612716675,
+    4.075892448425293,
+    -0.8929349780082703,
+    1.4771077632904053
+  ],
+  "critic_q2": [
+    3.0588388442993164,
+    4.26759147644043,
+    -0.9482160806655884,
+    0.6616790890693665
+  ],
+  "device": "cpu",
+  "diagnostic_metrics": {
+    "action_saturation_fraction": 0.75,
+    "actor_loss": -1.9722518920898438,
+    "actor_policy_loss": -1.9849591255187988,
+    "actor_saturation_loss": 0.6353639960289001,
+    "actor_update": 44452,
+    "critic1_loss": 0.055609188973903656,
+    "critic2_loss": 0.11142139136791229,
+    "critic_update": 88905,
+    "q1_mean": 1.8529527187347412,
+    "q2_mean": 1.75033438205719,
+    "target_q_mean": 2.056426525115967
+  },
+  "draw_episode_ids": [
+    126,
+    616,
+    29,
+    142
+  ],
+  "draw_ids": [
+    "126:35:DYNAMIC_REVIEW_DIAGONAL_020",
+    "616:31:S011__REVIEW_001",
+    "29:24:S011__REVIEW_001",
+    "142:31:S022__REVIEW_001"
+  ],
+  "next_state_sequence_sha256": "d5fbcbbfb851849ddf51ed3d333879a47232cfb63392788f9ad30b9f4ef14c18",
+  "normalized_actions": [
+    [
+      0.9999934434890747,
+      -0.9957842826843262
+    ],
+    [
+      1.0,
+      0.3324538767337799
+    ],
+    [
+      0.9747352004051208,
+      -0.9999990463256836
+    ],
+    [
+      1.0,
+      0.3164976239204407
+    ]
+  ],
+  "replay_size": 88905,
+  "reward_cases": {
+    "collision": {
+      "collision": -20.0,
+      "dynamic_clearance": 0.0,
+      "goal": 0.0,
+      "progress": 1.5000000000000013,
+      "proximity": -0.2,
+      "terminal": -20.0,
+      "total": -18.7
+    },
+    "goal": {
+      "collision": 0.0,
+      "dynamic_clearance": 0.0,
+      "goal": 50.0,
+      "progress": 1.5000000000000013,
+      "proximity": 0.0,
+      "terminal": 50.0,
+      "total": 51.5
+    },
+    "progress_near": {
+      "collision": 0.0,
+      "dynamic_clearance": 0.0,
+      "goal": 0.0,
+      "progress": 1.5000000000000013,
+      "proximity": -0.2,
+      "terminal": 0.0,
+      "total": 1.3000000000000014
+    },
+    "timeout": {
+      "collision": 0.0,
+      "dynamic_clearance": 0.0,
+      "goal": 0.0,
+      "progress": 1.5000000000000013,
+      "proximity": 0.0,
+      "terminal": 0.0,
+      "total": 1.5000000000000013
+    }
+  },
+  "sample_observation": [
+    0.47950851917266846,
+    0.4845297336578369,
+    0.4897996187210083,
+    0.4951794743537903,
+    0.5006728768348694,
+    0.5062834024429321,
+    0.5120148062705994,
+    0.5178710222244263,
+    0.15841995179653168,
+    0.14266662299633026,
+    0.14419472217559814,
+    0.14607630670070648,
+    0.148000106215477,
+    0.14996746182441711,
+    0.15197992324829102,
+    0.15403904020786285,
+    0.15614645183086395,
+    0.4931738078594208,
+    0.4207586646080017,
+    -0.10822697728872299,
+    1.0,
+    0.2597012519836426
+  ],
+  "scenario_selections": [
+    {
+      "scenario_instance_id": "CAND_1297468652d6f17c",
+      "step": 0
+    },
+    {
+      "scenario_instance_id": "CAND_88ae236ef106635b",
+      "step": 1
+    },
+    {
+      "scenario_instance_id": "CAND_5f9ab032f25e015f",
+      "step": 3000
+    },
+    {
+      "scenario_instance_id": "CAND_4e393e89fd6c5b15",
+      "step": 23000
+    }
+  ],
+  "seed": 20260809,
+  "state_sequence_sha256": "c0f261c488c03b34c4cb6da1fbf36afee21de9a5aeed45c1da0a95717efd2447",
+  "torch": "2.11.0+cu128"
+}
+```
+
+### A03 synthetic observation, update and metrics references
+
+CPU, PyTorch 2.11.0+cu128, one Torch thread. Depth sectors call the existing `QbotObservationNode._reduce_depth_to_sectors` on the deterministic float32 array and parameters described in the JSON; this is a preprocessing subroutine, not a full ROS observation/timestamp test. The optimizer result comes from the existing `training_manager_preflight._baseline_fixture` using its own fixed seeds and synthetic H9 minibatch; it makes one critic update only and does not cover delayed actor updates. Metrics aggregate three `TLD3`/`S1` trials (one success with path 2 m/time 4 s, one collision, one timeout) and compute times 2, 5 and 12 ms, with deadline misses above 10 ms. No files or live ROS state were modified.
+
+```json
+{
+  "metrics_fixture": [
+    {
+      "collision_rate": 0.3333333333333333,
+      "controller": "TLD3",
+      "deadlock_timeout_rate": 0.3333333333333333,
+      "planner_compute_time_ms": {
+        "deadline_miss_rate": 0.3333333333333333,
+        "maximum": 12.0,
+        "mean": 6.333333333333333,
+        "minimum": 2.0,
+        "p95": 11.299999999999999,
+        "p99": 11.86
+      },
+      "scenario": "S1",
+      "success_rate": 0.3333333333333333,
+      "successful_path_length_m": {
+        "mean": 2.0,
+        "median": 2.0,
+        "stddev_population": 0.0
+      },
+      "successful_time_to_goal_s": {
+        "mean": 4.0,
+        "median": 4.0,
+        "stddev_population": 0.0
+      },
+      "trial_count": 3
+    }
+  ],
+  "observation_depth_reduction": {
+    "bottom": 4,
+    "empty": 0,
+    "far": 6.0,
+    "input": "numpy.linspace(0.1,6.2,216,float32).reshape(6,36); [2,4]=NaN; [3,17]=Inf",
+    "near": 0.15,
+    "percentile": 10.0,
+    "roi": [
+      0.3,
+      0.6
+    ],
+    "sectors": [
+      0.1684754490852356,
+      0.17817531526088715,
+      0.18739017844200134,
+      0.19757503271102905,
+      0.2072748988866806,
+      0.21697476506233215,
+      0.2266746163368225,
+      0.23637446761131287,
+      0.24558934569358826,
+      0.25577419996261597,
+      0.2654740512371063,
+      0.2751739025115967,
+      0.2848737835884094,
+      0.2945736348628998,
+      0.3042735159397125,
+      0.3139733672142029,
+      0.32367321848869324,
+      0.3333730697631836
+    ],
+    "shape": [
+      6,
+      36
+    ],
+    "top": 1,
+    "valid_ratio": 0.9814814814814815
+  },
+  "synthetic_optimizer_fixture": {
+    "action": [
+      0.5002710223197937,
+      -0.000983936246484518
+    ],
+    "actor_update": 0,
+    "critic1_loss": 1.1250582933425903,
+    "critic2_loss": 1.1161547899246216,
+    "critic_update": 1,
+    "target_changed_after_first_update": false,
+    "target_q_mean": -0.4740537703037262
+  }
+}
+```
+
+### A03 live no-motion readiness smoke
+
+Ran `ros2 launch qbot2e_sim lab_qbot2e_handler_readiness_smoke.launch.py` with `readiness_smoke_enabled:=true`, `gui:=false`, reviewed-pool manifest and materialization index, scenario `CAND_ef66dff119db266d`, `setup_timeout_s:=60.0`, output `/tmp/qbot_refactor_live/readiness.json`, `ROS_DOMAIN_ID=119` and `GZ_PARTITION=qbot_refactor_readiness_20261130`. No active Gazebo session was seen before launch. The result reports **PASS_NO_MOTION_EPISODE_LIFECYCLE**: scene, robot/obstacle poses, goal, fresh observation and no-motion episode handoff verified; zero motion commands and zero transitions. The launch returned exit 0; Gazebo did not exit within 5 seconds of SIGINT and ROS launch sent SIGTERM (Gazebo exit -15). No probe process remained afterward. This is a single-scenario baseline smoke, not the repeated-switch, collection, training, evaluation, controller or terminal release gates. ROS logs are under `/tmp/qbot_refactor_live/ros_logs`.
+
+```json
+{
+  "episode_handoff": {
+    "action_tickets_created": 0,
+    "controller_source": "PILOT",
+    "episode_end": {
+      "action_check_count": 0,
+      "outcome": "ABORTED",
+      "pending_action_disposition": null,
+      "reason": "NO_MOTION_SMOKE_COMPLETE",
+      "replay_candidate_count": 0,
+      "reset_generation": 1,
+      "run_id": "qbot-refactor-readiness-001-NO-MOTION",
+      "scenario_instance_id": "CAND_ef66dff119db266d",
+      "terminated": false,
+      "transition_count": 0,
+      "truncated": false
+    },
+    "final_state": "CLOSED",
+    "initial_observation_ref": "ros:/qbot2e/observation@694000000",
+    "initial_observation_source_stamp_ns": 694000000,
+    "motion_commands_published": 0,
+    "reached_state": "RUNNING",
+    "strictly_after_ready_observation": true
+  },
+  "scenario_ready_evidence": {
+    "catalog_hash": "120f74f18a7dddb27d9f9fd9eb5f26830ab380c8a99dabca6658cc4462d74091",
+    "clock_epoch_id": "readiness-smoke-reset-1",
+    "configuration_hash": "ef66dff119db266df1986cce4594ae1434e4c4cae0abbc050ba0eea824142a42",
+    "evidence_ref": "scene=/tmp/qbot_refactor_live/readiness.json#scene;sensor=/tmp/qbot_refactor_live/readiness.json#sensor",
+    "goal_observation_verified": true,
+    "goal_world_xy": [
+      1.43,
+      1.15
+    ],
+    "obstacle_poses_verified": true,
+    "ready_receipt_monotonic_ns": 12825894237980,
+    "request_id": "qbot-refactor-readiness-001",
+    "reset_generation": 1,
+    "robot_pose_verified": true,
+    "robot_start_pose_world": [
+      0.0,
+      -1.0,
+      0.664213480394
+    ],
+    "scenario_instance_id": "CAND_ef66dff119db266d",
+    "scene_verified": true,
+    "scene_verified_entities": [
+      "qbot2e",
+      "goal_marker",
+      "O01"
+    ],
+    "sensor_source_stamp_ns": 463000000,
+    "world_name": "lab"
+  },
+  "status": "PASS_NO_MOTION_EPISODE_LIFECYCLE"
+}
+```
+
+### A03 fixed-checkpoint gradients and optimizer updates
+
+The following read-only reference loads checkpoint and replay in memory, computes actor/critic gradient hashes, then makes two in-memory TD3 optimizer updates with fixed replay and Torch seeds. It exercises target smoothing and the delayed actor schedule, starting from the saved counters. It was run twice with byte-identical JSON output on CPU (PyTorch 2.11.0+cu128, one Torch thread); byte hashes are environment-specific. It did not save modified weights or replay. Run with `/home/tung/.venv/bin/python`, source root on `PYTHONPATH`, and system packages available.
+
+```python
+from dataclasses import asdict
+from pathlib import Path
+import hashlib,json
+import numpy as np
+import torch
+from tld3_td3 import TD3Config,TLD3Agent,OnlineSequenceReplayBuffer
+root=Path('/home/tung/qbot2e_path_planning/src/qbot2e_sim/training_runs/sim09_laser_training_1gmu3w75')
+torch.set_num_threads(1)
+payload=torch.load(root/'checkpoint.pt',map_location='cpu',weights_only=True)
+agent=TLD3Agent(TD3Config(**payload['config']),device='cpu',seed=20260809)
+agent.load_checkpoint(root/'checkpoint.pt')
+replay=OnlineSequenceReplayBuffer(agent.config.replay_capacity,seed=20260809)
+replay.load_npz(root/'replay.npz');batch=replay.sample(4,9)
+def digest(tensors):
+ h=hashlib.sha256()
+ for t in tensors:h.update(t.detach().cpu().contiguous().numpy().tobytes())
+ return h.hexdigest()
+seq=torch.from_numpy(batch['state_sequence']);obs=torch.from_numpy(batch['current_state']);act=torch.from_numpy(batch['action'])
+agent.actor.zero_grad(set_to_none=True);agent.actor(seq).sum().backward()
+a_grad=digest([p.grad for p in agent.actor.parameters()]);agent.actor.zero_grad(set_to_none=True)
+agent.critics.zero_grad(set_to_none=True);qs=agent.critics(obs,act);(qs[0].sum()+qs[1].sum()).backward()
+c_grad=digest([p.grad for p in agent.critics.parameters()]);agent.critics.zero_grad(set_to_none=True)
+before={'actor':digest(agent.actor.parameters()),'critics':digest(agent.critics.parameters())}
+torch.manual_seed(20260809);updates=[]
+for _ in range(2):
+ m=agent.update(batch);updates.append({'metrics':asdict(m),'actor':digest(agent.actor.parameters()),'critics':digest(agent.critics.parameters())})
+print(json.dumps({'seed':20260809,'torch':torch.__version__,'actor_gradient_sha256':a_grad,'critic_gradient_sha256':c_grad,'before':before,'updates':updates},indent=2,sort_keys=True,allow_nan=False))
+```
+
+```json
+{
+  "actor_gradient_sha256": "2ce7559f0c13a959a7c95bfacb8b04caa24ab44adfe582945391fac4c8f44e46",
+  "before": {
+    "actor": "312fa181371ff7a8c5299411d40d682159791322905407e35b2a0f959bab516c",
+    "critics": "fda94204f467204eb9cec307cfd61cf9e6a0e1dc385ea698146ce5e2ccc2a61d"
+  },
+  "critic_gradient_sha256": "7286ef3a564ef752379af51ca4e3621fd3138dbc1982945346f56a1c258adf81",
+  "seed": 20260809,
+  "torch": "2.11.0+cu128",
+  "updates": [
+    {
+      "actor": "812e22f267fb905202b25a9d054edfdacbcd0c8ff56d70d3ff09611c3f2e5166",
+      "critics": "eb0d70916c3ceeaf5a6e2c9a1113ce666bfc4d4e7d8b3ddd58a9f477dd90e7c6",
+      "metrics": {
+        "action_saturation_fraction": 0.75,
+        "actor_loss": -2.0894620418548584,
+        "actor_policy_loss": -2.1021692752838135,
+        "actor_saturation_loss": 0.6353639960289001,
+        "actor_update": 44453,
+        "critic1_loss": 0.061754219233989716,
+        "critic2_loss": 0.1271677017211914,
+        "critic_update": 88906,
+        "q1_mean": 1.8529527187347412,
+        "q2_mean": 1.75033438205719,
+        "target_q_mean": 2.0698952674865723
+      }
+    },
+    {
+      "actor": "812e22f267fb905202b25a9d054edfdacbcd0c8ff56d70d3ff09611c3f2e5166",
+      "critics": "77a4ed9e2ceca63827c45af1e317677f509bd4fd8a3fba2cb2466f68b1596ff9",
+      "metrics": {
+        "action_saturation_fraction": null,
+        "actor_loss": null,
+        "actor_policy_loss": null,
+        "actor_saturation_loss": null,
+        "actor_update": 44453,
+        "critic1_loss": 0.026624884456396103,
+        "critic2_loss": 0.014397014863789082,
+        "critic_update": 88907,
+        "q1_mean": 1.971482753753662,
+        "q2_mean": 1.9711952209472656,
+        "target_q_mean": 2.0748088359832764
+      }
+    }
+  ]
+}
+```
+
+### A03 live autonomous collection smoke
+
+Ran `scripts/autonomous_collection_host.py` with the reviewed-pool manifest/index, scenario `CAND_ef66dff119db266d`, seed 20261023, one episode, `--artifact-root /tmp/qbot_refactor_autonomous/artifacts`, `ROS_DOMAIN_ID=120`, `GZ_PARTITION=qbot_refactor_autonomous_20261130`, and GUI disabled. The host exited 0 after one **COLLISION** episode and admitted 37 transitions to the disposable session. Both Level-A and Level-B contain 37 rows; Level-A source is `AUTONOMOUS_EXPLORATION`, and terminal reason is `COLLISION`. The original datasets and replay were not used as output destinations. The collected rows' nested reward version is **`sim09_threshold_laser_v2`**, not the active trainer's v11: this is the current collection baseline and must not be mistaken for v11 or mixed without the existing relabeling/eligibility checks. This is one short seeded smoke, not proof of all autonomous scenarios, repeated resets or full release behavior. Evidence and logs remain under `/tmp/qbot_refactor_autonomous/`.
+
+### A03 live training continuation smoke
+
+Copied the reference `checkpoint.pt` and `replay.npz` into `/tmp/qbot_refactor_training/input/`, copied the saved run manifest and checkpoint-bounded scenario selections into disposable metrics, then launched `lab_qbot2e_sim09_train.launch.py` headless in ROS domain 121 and Gazebo partition `qbot_refactor_training_20261130`. The launch used the reviewed pool, validation-filtered v11 frozen replay, 60/40 replay mix, `resume_training:=true`, `resume_replay_mode:=restore`, input copies, and output/metrics paths under `/tmp/qbot_refactor_training/output`. The stopping limit was set to 88,910 transitions solely to bound the smoke; original reward and learning settings were not changed.
+
+The trainer loaded the copies at episode 1,120 / 88,905 transitions on CUDA, ran to 88,910, reported a timeout episode, and saved a disposable checkpoint/replay. Inspection of the before/after checkpoint states showed critic updates **88,905→88,910**, actor updates **44,452→44,455**, and both actor and critic weights changed; replay rows **88,905→88,910**. The trainer remained alive after its step-budget completion, so the isolated launch was interrupted; terminal authority and Gazebo reported SIGINT exit -2 during shutdown. Running the existing `scripts/run_sim09_training.py --resume /tmp/qbot_refactor_training/output --dry-run` passed, including 7,259 compatible v11 frozen transitions and CUDA preflight. The original checkpoint/replay hashes remained unchanged. This demonstrates one resumed short training run and resume preflight, not a second live training restart, all terminal modes, repeated scenario switches, or a release gate. Full log: `/tmp/qbot_refactor_training/launch.log`.
+
+### A03 live frozen evaluation smoke
+
+Ran `lab_qbot2e_sim09_eval.launch.py` headless in ROS domain 122 and Gazebo partition `qbot_refactor_eval_20261130`, using quick holdout `CAND_b9bb1551731bb941` (source S005), one repetition, a copied reference checkpoint, and metrics under `/tmp/qbot_refactor_eval/metrics`. The evaluator reported **COMPLETE** after one timeout episode of 600 steps; it wrote one metrics row with return -11.76379859 and goal progress -0.784253 m. This is a completed workflow smoke, not a claim of successful navigation or representative model performance. The copied and original checkpoint SHA-256 remained `1b7f85c1c57c77ff89c39c44983e69d289d07ef60c60fec80b411738cc13c51b`. The launch kept the stopped system alive after completion; the 120-second outer timeout sent SIGINT and exited 124, with some nodes reporting exit -2 on shutdown. Evaluation log: `/tmp/qbot_refactor_eval/launch.log`.
