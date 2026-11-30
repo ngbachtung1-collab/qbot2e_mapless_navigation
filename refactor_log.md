@@ -3949,3 +3949,293 @@ options:
                         Read-only Markdown checklist
   --state STATE         Separate JSON tracker file
 ```
+
+### A04 metrics CSV schemas
+
+Field order as literal declarations in the current source. `CsvSink` has append and header-upgrade behavior; preserve historical fields and rows.
+
+- `scripts/tld3_train_node_sim09.py:EPISODE_FIELDS`: `episode`, `global_environment_steps`, `scenario_id`, `category`, `variant`, `curriculum_level`, `outcome`, `steps`, `return`, `real_return`, `elapsed_s`, `initial_goal_distance_m`, `final_goal_distance_m`, `goal_progress_m`, `mean_command_v_mps`, `mean_abs_command_omega_radps`, `mean_measured_v_mps`, `mean_abs_measured_omega_radps`, `replay_size`, `critic_updates`, `actor_updates`, `goal_x`, `goal_y`, `world_spawn_x`, `world_spawn_y`, `initial_yaw`, `dynamic`, `obstacle_1_x`, `obstacle_1_y`, `obstacle_1_yaw`, `obstacle_2_x`, `obstacle_2_y`, `obstacle_2_yaw`, `obstacle_3_x`, `obstacle_3_y`, `obstacle_3_yaw`, `terminal_confirmation_status`, `obstacle_count`, `obstacle_4_x`, `obstacle_4_y`, `obstacle_4_yaw`, `obstacle_schedule_stage_at_start`.
+- `scripts/tld3_train_node_sim09.py:UPDATE_FIELDS`: `optimizer_replay_source`, `global_environment_steps`, `episode`, `critic_update`, `actor_update`, `critic1_loss`, `critic2_loss`, `actor_loss`, `actor_policy_loss`, `actor_saturation_loss`, `action_saturation_fraction`, `target_q_mean`, `q1_mean`, `q2_mean`.
+- `scripts/tld3_train_node_sim09.py:TRAJECTORY_FIELDS`: `episode`, `scenario_id`, `category`, `episode_step`, `global_environment_steps`, `x_m`, `y_m`, `yaw_rad`, `goal_x`, `goal_y`, `goal_distance_m`, `reward`, `real_reward`, `environment_reward`, `progress_reward`, `dynamic_reward`, `terminal_reward`, `time_penalty`, `static_proximity_reward`, `nearest_obstacle_distance_m`, `laser_minimum_range_m`, `laser_stamp_ns`, `laser_status`, `laser_valid`, `laser_threshold_m`, `distance_reward`, `observation_source_stamp_ns`, `configuration_hash`, `reward_version`, `goal_reward`, `collision_reward`, `terminated`, `truncated`, `reward_scale`, `outcome`, `command_v_mps`, `command_omega_radps`, `measured_v_mps`, `measured_omega_radps`, `admission_status_at_recording`.
+- `scripts/tld3_eval_node_sim09.py:EVAL_FIELDS`: `evaluation_episode`, `repetition`, `validation_panel`, `scenario_instance_id`, `source_scenario_id`, `scenario_id`, `category`, `outcome`, `steps`, `return`, `elapsed_s`, `initial_goal_distance_m`, `final_goal_distance_m`, `goal_progress_m`, `abort_reason`.
+- `scripts/tld3_eval_node_sim09.py:EVAL_BOUND_FIELDS`: `checkpoint_sha256`, `checkpoint_episode`, `critic_update`, `environment_steps`, `protocol_sha256`, `validation_panel`, `partition`, `scenario_instance_id`, `evaluation_episode`, `outcome`, `return`, `elapsed_s`, `abort_reason`.
+- `scripts/tld3_eval_node_sim09.py:EVAL_TRAJECTORY_FIELDS`: `evaluation_episode`, `repetition`, `validation_panel`, `scenario_instance_id`, `source_scenario_id`, `scenario_id`, `category`, `step`, `x_m`, `y_m`, `yaw_rad`, `goal_x`, `goal_y`, `goal_distance_m`, `command_v_mps`, `command_omega_radps`, `measured_v_mps`, `measured_omega_radps`, `reward`, `outcome`.
+- `scripts/metric_collector.py:TRIAL_FIELDS`: `controller`, `scenario`, `trial_id`, `seed`, `outcome`, `success`, `collision`, `deadlock`, `timeout`, `path_length_m`, `time_to_goal_s`, `planner_cycles`.
+- `scripts/metric_collector.py:TIMING_FIELDS`: `controller`, `scenario`, `trial_id`, `cycle_id`, `compute_time_ms`, `deadline_miss`.
+
+### A04 CLI argument definitions
+
+Source expressions for argparse definitions preserve declared defaults, types, required flags and help text; values referenced by variables are resolved in the original module. This is a static record and does not cover custom parsing or shell argument handling.
+
+**`scripts/autonomous_collection_host.py`**
+
+- line 28: `parser.add_argument('--scenario-manifest', type=Path, default=DEFAULT_V11_AUTONOMOUS_MANIFEST)`
+- line 29: `parser.add_argument('--materialization-index', type=Path, default=DEFAULT_V11_INDEX)`
+- line 30: `parser.add_argument('--artifact-root', required=True)`
+- line 31: `parser.add_argument('--session-id', required=True)`
+- line 33: `selection.add_argument('--scenario-instance-id')`
+- line 34: `selection.add_argument('--selector-config-id')`
+- line 35: `parser.add_argument('--shadow-actor-checkpoint')`
+- line 36: `parser.add_argument('--target', type=int, default=3000)`
+- line 37: `parser.add_argument('--seed', type=int, default=20261023)`
+- line 38: `parser.add_argument('--max-episodes', type=int, default=1)`
+- line 39: `parser.add_argument('--startup-timeout-s', type=float, default=90.0)`
+- line 40: `parser.add_argument('--completion-timeout-s', type=float, default=900.0)`
+- line 41: `parser.add_argument('--cancel-path')`
+- line 42: `parser.add_argument('--gui', action='store_true', help='Show Gazebo rendering; controller remains autonomous.')`
+
+**`scripts/autonomous_collection_operator.py`**
+
+- line 101: `parser.add_argument('--status', action='store_true', help='Show totals and next scenario without launching')`
+- line 102: `parser.add_argument('--artifact-root', type=Path, default=DEFAULT_ARTIFACT_ROOT)`
+- line 103: `parser.add_argument('--session-id', default=DEFAULT_SESSION_ID)`
+- line 104: `parser.add_argument('--target', type=int, default=DEFAULT_TARGET)`
+- line 105: `parser.add_argument('--scenario-manifest', type=Path, default=DEFAULT_MANIFEST)`
+- line 106: `parser.add_argument('--materialization-index', type=Path, default=DEFAULT_INDEX)`
+- line 107: `parser.add_argument('--shadow-actor-checkpoint', type=Path, default=None, help='optional trained H9 shadow actor; absent proposals are recorded explicitly')`
+- line 109: `parser.add_argument('--seed', type=int, default=DEFAULT_SEED)`
+- line 110: `parser.add_argument('--startup-timeout-s', type=float, default=120.0)`
+- line 111: `parser.add_argument('--completion-timeout-s', type=float, default=900.0)`
+- line 112: `parser.add_argument('--continuous', action='store_true', help='advance to the next scene after each successful episode')`
+
+**`scripts/build_threshold_laser_handoff.py`**
+
+- line 218: `parser.add_argument('--output-dir', type=Path, default=DEFAULT_OUTPUT)`
+- line 219: `parser.add_argument('--reward-version', choices=('sim09_threshold_laser_v2', 'sim09_threshold_laser_v3', 'sim09_threshold_laser_v4', 'sim09_threshold_laser_v5', 'sim09_threshold_laser_v6', 'sim09_threshold_laser_v7', 'sim09_threshold_laser_v8', 'sim09_threshold_laser_v9', 'sim09_threshold_laser_v10', 'sim09_threshold_laser_v11'), default='sim09_threshold_laser_v2')`
+
+**`scripts/collection_handoff.py`**
+
+- line 181: `parser.add_argument('--collection-root', type=Path, required=True)`
+- line 182: `parser.add_argument('--depth-links', type=Path, required=True)`
+- line 183: `parser.add_argument('--output', type=Path, required=True)`
+
+**`scripts/create_autonomous_v11_pool.py`**
+
+- line 21: `parser.add_argument('--source-manifest', type=Path, required=True)`
+- line 22: `parser.add_argument('--output-manifest', type=Path, required=True)`
+- line 23: `parser.add_argument('--audit-path', type=Path, required=True)`
+- line 24: `parser.add_argument('--exclude', action='append', default=[])`
+
+**`scripts/create_reused_start_goal_pair.py`**
+
+- line 28: `ap.add_argument('--obstacle-source', required=True)`
+- line 28: `ap.add_argument('--out', type=Path, required=True)`
+- line 28: `ap.add_argument('--pose-source', required=True)`
+- line 28: `ap.add_argument('--source-manifest', type=Path, required=True)`
+
+**`scripts/derive_c6_simple_static_rewards.py`**
+
+- line 143: `parser.add_argument('--project-root', type=Path, required=True)`
+- line 144: `parser.add_argument('--exact-inclusion', type=Path, required=True)`
+- line 145: `parser.add_argument('--output', type=Path, required=True)`
+- line 146: `parser.add_argument('--summary', type=Path, required=True)`
+
+**`scripts/expert_collection_host.py`**
+
+- line 334: `parser.add_argument('--scenario-manifest', required=True)`
+- line 335: `parser.add_argument('--materialization-index', required=True)`
+- line 336: `parser.add_argument('--artifact-root', required=True)`
+- line 337: `parser.add_argument('--review-root', required=True)`
+- line 338: `parser.add_argument('--session-id', required=True)`
+- line 339: `parser.add_argument('--target', type=int, default=5000)`
+- line 341: `selection.add_argument('--selector-config-id')`
+- line 342: `selection.add_argument('--scenario-instance-id', help='Explicit certified TRAIN_POOL scene for a bounded operator session.')`
+- line 344: `parser.add_argument('--seed', type=int, default=0, help='Used only by seeded selection; recorded for a bounded exact-ID session.')`
+- line 346: `parser.add_argument('--max-episodes', type=int, default=1, help='Bounded by default; never starts quota-scale collection implicitly.')`
+- line 348: `parser.add_argument('--startup-timeout-s', type=float, default=60.0)`
+- line 349: `parser.add_argument('--review-timeout-s', type=float, default=3600.0)`
+- line 350: `parser.add_argument('--cancel-path', help='Optional operator-owned file whose presence aborts and tears down this session.')`
+- line 352: `parser.add_argument('--headless', action='store_true')`
+
+**`scripts/expert_collection_operator.py`**
+
+- line 249: `parser.add_argument('--scenario-manifest', type=Path, default=DEFAULT_MANIFEST)`
+- line 250: `parser.add_argument('--materialization-index', type=Path, default=DEFAULT_INDEX)`
+- line 251: `parser.add_argument('--artifact-root', type=Path, default=DEFAULT_ARTIFACT_ROOT)`
+- line 252: `parser.add_argument('--progress', type=Path, default=DEFAULT_PROGRESS)`
+- line 253: `parser.add_argument('--source-scenario-prefix', default='', help='limit selection to TRAIN_POOL rows whose source_scenario_id starts with this prefix')`
+- line 255: `parser.add_argument('--repeat-approved-scenarios', action='store_true', help='cycle through selected TRAIN_POOL scenes until the transition target is reached')`
+- line 257: `parser.add_argument('--repeat-skipped-scenarios', action='store_true', help='allow skipped TRAIN_POOL scenes to be selected again')`
+- line 259: `parser.add_argument('--approved-scenes-once', action='store_true', help='visit previously approved TRAIN_POOL scenes once in manifest order, then stop')`
+- line 261: `parser.add_argument('--start-scenario-instance-id', default='', help='start the filtered scene queue at this exact instance ID')`
+- line 267: `parser.add_argument('--target', type=int, default=4575)`
+- line 268: `parser.add_argument('--startup-timeout-s', type=float, default=90.0)`
+
+**`scripts/export_actor_onnx.py`**
+
+- line 40: `parser.add_argument('--checkpoint', type=Path, default=DEFAULT_CHECKPOINT)`
+- line 41: `parser.add_argument('--training-config', type=Path, default=DEFAULT_TRAINING_CONFIG)`
+- line 42: `parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)`
+
+**`scripts/fixed_s8_transition_pilot_validate.py`**
+
+- line 234: `parser.add_argument('--ledger', type=Path, required=True)`
+- line 235: `parser.add_argument('--observations', type=Path, required=True)`
+- line 236: `parser.add_argument('--depth-frames', type=Path, required=True)`
+- line 237: `parser.add_argument('--manifest', type=Path, required=True)`
+- line 238: `parser.add_argument('--materialization-index', type=Path, required=True)`
+- line 239: `parser.add_argument('--scenario-instance-id', required=True)`
+- line 240: `parser.add_argument('--world', type=Path, required=True)`
+- line 241: `parser.add_argument('--output', type=Path)`
+
+**`scripts/four_obstacle_validation_split.py`**
+
+- line 13: `ap.add_argument('action', choices=('split', 'restore'))`
+
+**`scripts/gbl_pool_switch_collision_probe.py`**
+
+- line 58: `parser.add_argument('--gui', action='store_true', help='show the Gazebo GUI')`
+- line 59: `parser.add_argument('--output', type=Path, required=True)`
+- line 60: `parser.add_argument('--drive-timeout-s', type=float, default=8.0)`
+
+**`scripts/h9_training_readiness.py`**
+
+- line 72: `parser.add_argument('--integration-state', type=Path, required=True)`
+- line 73: `parser.add_argument('--quota-summary', type=Path)`
+- line 74: `parser.add_argument('--handoff-manifest', type=Path)`
+- line 75: `parser.add_argument('--authorized', action='store_true')`
+
+**`scripts/inspect_terminal_handshake.py`**
+
+- line 101: `parser.add_argument('run_or_metrics_directory', type=Path)`
+- line 102: `parser.add_argument('--episode-id', type=int, help='show only this episode')`
+
+**`scripts/manage_scenario_pools.py`**
+
+- line 139: `p.add_argument('command', choices=['status', 'list', 'validation', 'training', 'restore-all', 'preview', 'stop', 'review', 'review-status', 'select', 'skip'])`
+- line 139: `p.add_argument('items', nargs='*')`
+
+**`scripts/metric_aggregator.py`**
+
+- line 288: `parser.add_argument('trial_csv', type=Path)`
+- line 289: `parser.add_argument('planner_timing_csv', type=Path)`
+- line 290: `parser.add_argument('--output-json', type=Path)`
+
+**`scripts/plot_existing_expert_trajectories.py`**
+
+- line 254: `parser.add_argument('--artifact-root', required=True, type=Path)`
+- line 255: `parser.add_argument('--out-dir', required=True, type=Path, help='output directory; must not be inside artifact root')`
+- line 256: `parser.add_argument('--scenario-manifest', action='append', type=Path, default=[])`
+- line 257: `parser.add_argument('--limit', type=int, default=0, help='maximum sessions (0 means all)')`
+
+**`scripts/prepare_gbl_mixed_handoff.py`**
+
+- line 185: `parser.add_argument('--active-manifest', type=Path, required=True)`
+- line 186: `parser.add_argument('--active-index', type=Path, required=True)`
+- line 187: `parser.add_argument('--candidates', type=Path, required=True)`
+- line 188: `parser.add_argument('--partitions', type=Path, required=True)`
+- line 189: `parser.add_argument('--staged-index', type=Path, required=True)`
+- line 190: `parser.add_argument('--output', type=Path, required=True)`
+- line 191: `parser.add_argument('--approve-requested-scenes', action='store_true', help="apply the owner's explicit inclusion request after evidence gates pass")`
+- line 193: `parser.add_argument('--geometry-evidence', type=Path)`
+- line 194: `parser.add_argument('--depth-evidence', type=Path)`
+- line 195: `parser.add_argument('--detour-summary', type=Path)`
+- line 196: `parser.add_argument('--contact-probe', type=Path)`
+
+**`scripts/run_sim09_training.py`**
+
+- line 470: `parser.add_argument('--resume', type=Path, help='continue from checkpoint.pt and replay.npz in a prior session folder')`
+- line 471: `parser.add_argument('--gbl-pool-transfer', action='store_true', help='use the approved GBL mixed catalog, a seed-matched bootstrap world, and fresh online replay')`
+- line 473: `parser.add_argument('--acknowledge-unverified', action='store_true', help='after inspecting unverified episodes, resume from the last saved checkpoint')`
+- line 475: `parser.add_argument('--gbl-bank-transfer', action='store_true', help='use the frozen expert bank including the new GBL demonstrations with fresh online replay')`
+- line 477: `parser.add_argument('--fresh-laser-replay', action='store_true', help='explicitly use only fresh online replay instead of the verified reward handoff')`
+- line 479: `parser.add_argument('--dry-run', action='store_true', help='check inputs and CUDA without starting training')`
+
+**`scripts/sim09_checkpoint_compatibility.py`**
+
+- line 188: `parser.add_argument('checkpoint')`
+- line 189: `parser.add_argument('--history-length', type=int, default=9)`
+- line 190: `parser.add_argument('--linear-speed-mps', type=float, default=0.5)`
+- line 191: `parser.add_argument('--angular-speed-radps', type=float, default=1.57)`
+- line 192: `parser.add_argument('--allow-untrained', action='store_true')`
+- line 193: `parser.add_argument('--allow-actor-angular-saturation', action='store_true', help='preserve a narrower trained actor turn range inside the Sim09 range')`
+
+**`scripts/sim09_compound_collision_regression.py`**
+
+- line 234: `parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])`
+- line 235: `parser.add_argument('--output', type=Path)`
+
+**`scripts/sim09_handler_trace_regression.py`**
+
+- line 292: `parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])`
+- line 293: `parser.add_argument('--scenario-instance-id', required=True)`
+- line 294: `parser.add_argument('--output', type=Path)`
+
+**`scripts/sim09_validation_preflight.py`**
+
+- line 55: `parser.add_argument('--protocol', required=True)`
+- line 56: `parser.add_argument('--panel', choices=('quick', 'full_validation', 'final_test'), required=True)`
+- line 57: `parser.add_argument('--scenario-instance-id', required=True)`
+- line 58: `parser.add_argument('--materialization-index', default='')`
+- line 59: `parser.add_argument('--handoff-index', default='')`
+- line 60: `parser.add_argument('--checkpoint', required=True)`
+- line 61: `parser.add_argument('--world', default='')`
+- line 62: `parser.add_argument('--allow-final-test', action='store_true')`
+- line 63: `parser.add_argument('--skip-checkpoint', action='store_true')`
+
+**`scripts/teleop_mapping_validate.py`**
+
+- line 119: `parser.add_argument('--ledger', type=Path, required=True)`
+- line 120: `parser.add_argument('--output', type=Path)`
+
+**`scripts/teleop_preflight_validate.py`**
+
+- line 99: `parser.add_argument('--ledger', type=Path, required=True)`
+- line 100: `parser.add_argument('--output', type=Path)`
+
+**`scripts/tld3_dashboard_sim09.py`**
+
+- line 49: `parser.add_argument('--data-dir', default='~/.ros/qbot2e_tld3/simulation_09')`
+- line 50: `parser.add_argument('--host', default='127.0.0.1')`
+- line 51: `parser.add_argument('--port', type=int, default=8050)`
+- line 52: `parser.add_argument('--refresh-ms', type=int, default=2000)`
+
+**`scripts/tld3_plot_analysis_sim09.py`**
+
+- line 54: `parser.add_argument('--data-dir', default='~/.ros/qbot2e_tld3/simulation_09', help='Directory containing simulation_09 CSV files.')`
+- line 59: `parser.add_argument('--rolling-window', type=int, default=50)`
+- line 60: `parser.add_argument('--trajectory-episode', default='last', help="Training episode id to draw, or 'last'.")`
+
+**`scripts/tld3_training_observer.py`**
+
+- line 349: `parser.add_argument('--data-dir', type=Path, default=Path('~/.ros/qbot2e_tld3/simulation_09'))`
+- line 350: `parser.add_argument('--refresh-seconds', type=float, default=3.0)`
+- line 351: `parser.add_argument('--window', type=int, default=30)`
+- line 352: `parser.add_argument('--max-rows', type=int, default=3000)`
+- line 353: `parser.add_argument('--family', default='all')`
+- line 354: `parser.add_argument('--once', action='store_true')`
+- line 355: `parser.add_argument('--headless', action='store_true')`
+- line 356: `parser.add_argument('--save', type=Path)`
+- line 357: `parser.add_argument('--gui-backend', choices=('auto', 'TkAgg', 'QtAgg'), default='auto')`
+
+**`scripts/training_manager_preflight.py`**
+
+- line 223: `parser.add_argument('--output', type=Path, required=True)`
+
+**`scripts/unified_capture_finalize.py`**
+
+- line 53: `parser.add_argument('--ledger', type=Path, required=True)`
+- line 54: `parser.add_argument('--observations', type=Path, required=True)`
+- line 55: `parser.add_argument('--out', type=Path, required=True)`
+
+**`scripts/unified_collection_dry_run.py`**
+
+- line 150: `parser.add_argument('--output', type=Path, required=True)`
+
+**`scripts/unified_traceability_links.py`**
+
+- line 10: `parser.add_argument('--ledger', required=True, type=Path)`
+- line 11: `parser.add_argument('--observations', required=True, type=Path)`
+- line 12: `parser.add_argument('--output', required=True, type=Path)`
+
+**`scripts/validation_checklist_tracker.py`**
+
+- line 146: `parser.add_argument('--checklist', type=Path, required=True, help='Read-only Markdown checklist')`
+- line 147: `parser.add_argument('--state', type=Path, default=Path('validation_artifacts/validation_checklist_state.json'), help='Separate JSON tracker file')`
+- line 155: `show.add_argument('--json', action='store_true')`
+- line 157: `update.add_argument('--item', required=True)`
+- line 158: `update.add_argument('--status', choices=STATUSES, required=True)`
+- line 159: `update.add_argument('--note', action='append', default=[])`
+- line 160: `update.add_argument('--evidence', action='append', default=[])`
+- line 161: `update.add_argument('--operator')`
+
