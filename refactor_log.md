@@ -1950,6 +1950,8 @@ In-tree Python imports and literal filename references for source files outside 
 
 Manual resolution of eight repeated comparison workflow families: their `run_all*.sh`/`run_failed.sh`/`run_remaining_apf.sh` scripts invoke their own directory's `run_trial.sh`; that script invokes its own `prepare_trial.py` and `comparison.launch.py`; the launch and preparation code use that directory's `train_pool_eval_contract.py` and comparison node. The shared filenames in the scan below do not imply cross-directory calls. `scripts/run_validation_metrics.sh` specifically invokes the `apf_selected_validation_20261116` trial. These scripts contain absolute project paths. Their cleanup handlers send TERM and then KILL to Gazebo processes matching a derived `GZ_PARTITION`, so disposable live-gate execution must avoid partition collisions and must not run against an active user simulation. This is a source inspection, not an executed test.
 
+Byte-hash comparison across the eight workflow directories found 3 distinct `comparison.launch.py` contents, 2 distinct `comparison_eval_node.py` contents, 3 distinct `train_pool_eval_contract.py` contents, and 8 distinct versions each of `prepare_trial.py` and `run_trial.sh`. Shared names therefore do not establish equivalence. Preserve the selected-validation variant and each workflow's configuration and output destinations when considering consolidation.
+
 - `dataset/dataset_inspection/actor_evidence_contract.py`: `dataset/dataset_inspection/tests/test_actor_evidence_contract.py`.
 - `dataset/dataset_inspection/aggregation_contract.py`: `dataset/dataset_inspection/tests/test_aggregation_contract.py`.
 - `dataset/dataset_inspection/behavior_contract.py`: `dataset/dataset_inspection/tests/test_behavior_contract.py`.
