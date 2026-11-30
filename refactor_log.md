@@ -1948,6 +1948,8 @@ This reconciles the task sections with the manual corrections above. MERGE refer
 
 In-tree Python imports and literal filename references for source files outside `scripts/`, using the same bounded source scan. A repeated basename is ambiguous and its reference set may include unrelated files; dynamic imports, data consumers and external callers are not exhausted. Files with no found caller are not presumed unused. Dispositions remain conservative as recorded above.
 
+Manual resolution of eight repeated comparison workflow families: their `run_all*.sh`/`run_failed.sh`/`run_remaining_apf.sh` scripts invoke their own directory's `run_trial.sh`; that script invokes its own `prepare_trial.py` and `comparison.launch.py`; the launch and preparation code use that directory's `train_pool_eval_contract.py` and comparison node. The shared filenames in the scan below do not imply cross-directory calls. `scripts/run_validation_metrics.sh` specifically invokes the `apf_selected_validation_20261116` trial. These scripts contain absolute project paths. Their cleanup handlers send TERM and then KILL to Gazebo processes matching a derived `GZ_PARTITION`, so disposable live-gate execution must avoid partition collisions and must not run against an active user simulation. This is a source inspection, not an executed test.
+
 - `dataset/dataset_inspection/actor_evidence_contract.py`: `dataset/dataset_inspection/tests/test_actor_evidence_contract.py`.
 - `dataset/dataset_inspection/aggregation_contract.py`: `dataset/dataset_inspection/tests/test_aggregation_contract.py`.
 - `dataset/dataset_inspection/behavior_contract.py`: `dataset/dataset_inspection/tests/test_behavior_contract.py`.
