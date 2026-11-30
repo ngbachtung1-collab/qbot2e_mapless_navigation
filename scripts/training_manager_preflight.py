@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE_FILES = (
     "scripts/tld3_train_node_sim09.py",
     "scripts/tld3_td3.py",
-    "scripts/tld3_networks.py",
+    "core/networks.py",
     "scripts/tld3_training_core.py",
     "scripts/tld3_episode_manager.py",
     "scripts/qbot_observation.py",

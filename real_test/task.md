@@ -142,7 +142,7 @@ Start with these known candidate files if present:
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
-/home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_networks.py
+/home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_training.yaml
 ```

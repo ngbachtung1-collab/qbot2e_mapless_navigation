@@ -15,7 +15,7 @@ from typing import Any
 import torch
 import yaml
 
-from tld3_networks import TLD3Actor
+from core.networks import TLD3Actor
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]

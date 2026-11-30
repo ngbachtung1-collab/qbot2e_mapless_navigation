@@ -17,7 +17,7 @@ import numpy as np
 import torch
 
 from sim09_checkpoint_compatibility import inspect_checkpoint
-from tld3_networks import OBSERVATION_DIM, TLD3Actor
+from core.networks import OBSERVATION_DIM, TLD3Actor
 
 
 class Sim09ShadowActor:

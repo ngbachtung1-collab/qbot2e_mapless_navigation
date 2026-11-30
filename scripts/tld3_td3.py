@@ -20,7 +20,7 @@ import numpy as np
 import torch
 from torch import Tensor, nn
 
-from tld3_networks import NetworkDimensions, TLD3Actor, TwinCritic
+from core.networks import NetworkDimensions, TLD3Actor, TwinCritic
 from tld3_training_core import ACTION_DIM, OBSERVATION_DIM, Transition
 
 

@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.8)
 project(qbot2e_sim)
 
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(gz_gui_vendor REQUIRED)
@@ -117,7 +118,6 @@ install(
 install(
   FILES
     scripts/actor_mat_recorder.py
-    scripts/tld3_networks.py
     scripts/tld3_training_core.py
     scripts/tld3_td3.py
     scripts/tld3_metrics.py
@@ -191,6 +191,8 @@ install(
     dataset/transition_collection/history_reference_contract.py
   DESTINATION lib/${PROJECT_NAME}
 )
+
+ament_python_install_package(core)
 
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()
