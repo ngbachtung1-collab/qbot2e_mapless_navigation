@@ -3,7 +3,7 @@
 set -e
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-workspace_install="/home/tung/qbot2e_path_planning/install/setup.bash"
+workspace_install="$(cd -- "$script_dir/../../.." && pwd)/install/setup.bash"
 venv_activate="/home/tung/.venv/bin/activate"
 
 if [[ ! -f "$venv_activate" || ! -f "$workspace_install" ]]; then

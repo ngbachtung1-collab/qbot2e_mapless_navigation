@@ -21,7 +21,7 @@ checkpoint="$(realpath -- "$checkpoint")"
 export QBOT_VALIDATION_OUTPUT="$output" QBOT_VALIDATION_CHECKPOINT="$checkpoint"
 source /home/tung/.venv/bin/activate
 set +u
-source /home/tung/qbot2e_path_planning/install/setup.bash
+source "$(cd -- "$root/../.." && pwd)/install/setup.bash"
 set -u
 count="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["scenario_instance_ids"]))' "$here/protocol.json")"
 if [[ ! "$start" =~ ^[0-9]+$ ]] || (( start < 1 || start > count )); then
