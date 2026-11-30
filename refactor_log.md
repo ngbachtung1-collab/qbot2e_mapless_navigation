@@ -810,3 +810,151 @@ ff502a3a67699c2f8da719fd9a37f95489763efc407aeede789521683b50c2dd  dataset/scenar
 1560352a8cd09902dd34640c055e7788b65b590251c75d4b2455304bf4bb6636  dataset/scenario_design/reviewed_training_pool_20261105/generated/CAND_c70a7b402dc87402/materialization_manifest.json
 e71d6c195c8962ff1b1e0ce6519e54d5ed734d5b9547ac01348eff96232bcefb  dataset/scenario_design/reviewed_training_pool_20261105/generated/CAND_c70a7b402dc87402/world.sdf
 ```
+
+## A02 preliminary direct-dependency inventory (not verified)
+
+Deviation from the requested strict order: this read-only preliminary scan was performed while A01 was still marked in progress. No source was moved or changed. Complete A01's reproduction and backup limitations before treating A02 as complete or starting implementation.
+
+This mechanical inventory scans Python imports and literal filenames across script, test, launch, parameter, real-test and Python/shell dataset source files plus build metadata. Counts are distinct files, not calls. It can miss dynamic imports, indirect calls, file consumers, and nonliteral executable names; it does not establish safe retirement or satisfy A02 acceptance. Every disposition and owner remains pending manual verification.
+
+| Script | Static Python importers | Literal filename references | Installed by CMake |
+|---|---:|---:|---|
+| `scripts/actor_mat_recorder.py` | 1 | 1 | yes |
+| `scripts/apf_controller.py` | 11 | 5 | yes |
+| `scripts/autonomous_action_contract.py` | 4 | 1 | yes |
+| `scripts/autonomous_collection_host.py` | 0 | 3 | yes |
+| `scripts/autonomous_collection_operator.py` | 0 | 1 | no |
+| `scripts/autonomous_exploration_controller.py` | 1 | 3 | yes |
+| `scripts/build_reviewed_mixed_training_pool.py` | 0 | 3 | no |
+| `scripts/build_threshold_laser_handoff.py` | 0 | 0 | no |
+| `scripts/certify_reviewed_dynamic_variants.py` | 0 | 0 | no |
+| `scripts/collection_handoff.py` | 2 | 1 | yes |
+| `scripts/collection_replay_adapter.py` | 1 | 1 | yes |
+| `scripts/collection_session_manager.py` | 5 | 1 | yes |
+| `scripts/collection_session_runtime.py` | 3 | 1 | yes |
+| `scripts/create_autonomous_v11_pool.py` | 0 | 0 | no |
+| `scripts/create_reused_start_goal_pair.py` | 0 | 0 | no |
+| `scripts/depth_diagnostic.py` | 0 | 2 | yes |
+| `scripts/depth_pose_sync.py` | 3 | 1 | yes |
+| `scripts/derive_c6_simple_static_rewards.py` | 0 | 0 | no |
+| `scripts/dwa_controller.py` | 1 | 3 | yes |
+| `scripts/dynamic_obstacle_evidence.py` | 9 | 1 | yes |
+| `scripts/episode_artifact_reader.py` | 1 | 1 | yes |
+| `scripts/episode_expert_action_binder.py` | 2 | 1 | yes |
+| `scripts/episode_expert_gate.py` | 2 | 1 | yes |
+| `scripts/episode_handler_runtime.py` | 16 | 1 | yes |
+| `scripts/episode_readiness_gate.py` | 4 | 1 | yes |
+| `scripts/episode_terminal_contract.py` | 3 | 1 | yes |
+| `scripts/expert_collection_host.py` | 2 | 3 | yes |
+| `scripts/expert_collection_operator.py` | 1 | 1 | no |
+| `scripts/expert_episode_contract.py` | 3 | 1 | yes |
+| `scripts/expert_episode_lifecycle_node.py` | 2 | 4 | yes |
+| `scripts/expert_episode_session.py` | 1 | 1 | yes |
+| `scripts/expert_recorder_publishers.py` | 3 | 1 | yes |
+| `scripts/expert_recorder_runtime.py` | 3 | 1 | yes |
+| `scripts/expert_tick_contract.py` | 7 | 1 | yes |
+| `scripts/expert_transition_core.py` | 4 | 1 | yes |
+| `scripts/expert_transition_recorder.py` | 3 | 4 | yes |
+| `scripts/export_actor_onnx.py` | 0 | 1 | yes |
+| `scripts/filter_validation_replay.py` | 1 | 0 | no |
+| `scripts/fixed_replay_mix.py` | 3 | 1 | yes |
+| `scripts/fixed_s8_transition_pilot_validate.py` | 1 | 1 | yes |
+| `scripts/four_obstacle_validation_split.py` | 0 | 0 | no |
+| `scripts/frozen_c6_h9_replay.py` | 6 | 1 | yes |
+| `scripts/gazebo_scene_pose_verifier.py` | 3 | 1 | yes |
+| `scripts/gbl_pool_switch_collision_probe.py` | 0 | 0 | no |
+| `scripts/h9_training_readiness.py` | 1 | 0 | no |
+| `scripts/handler_readiness_smoke.py` | 1 | 3 | yes |
+| `scripts/handler_session_coordinator.py` | 2 | 1 | yes |
+| `scripts/handler_zero_action_smoke.py` | 0 | 3 | yes |
+| `scripts/inspect_terminal_handshake.py` | 0 | 1 | yes |
+| `scripts/laser_distance.py` | 3 | 1 | yes |
+| `scripts/live_depth_view.py` | 0 | 0 | no |
+| `scripts/manage_scenario_pools.py` | 1 | 1 | no |
+| `scripts/metric_aggregator.py` | 1 | 3 | yes |
+| `scripts/metric_collector.py` | 2 | 4 | yes |
+| `scripts/migrate_reviewed_pool_checkpoint.py` | 0 | 0 | no |
+| `scripts/observed_command_evidence.py` | 3 | 1 | yes |
+| `scripts/planner_timing.py` | 9 | 3 | yes |
+| `scripts/plot_existing_expert_trajectories.py` | 0 | 0 | no |
+| `scripts/pose_source_contract.py` | 3 | 1 | yes |
+| `scripts/prepare_gbl_mixed_handoff.py` | 0 | 0 | no |
+| `scripts/promote_reviewed_dynamic_variants.py` | 0 | 0 | no |
+| `scripts/qbot_observation.py` | 1 | 24 | yes |
+| `scripts/raw_capture_core.py` | 5 | 1 | yes |
+| `scripts/raw_depth_capture.py` | 0 | 3 | yes |
+| `scripts/review_active_training_pool.sh` | 0 | 0 | no |
+| `scripts/review_training_layout.sh` | 0 | 0 | no |
+| `scripts/run_autonomous_collection.sh` | 0 | 0 | no |
+| `scripts/run_dynamic_expert_collection.sh` | 0 | 0 | no |
+| `scripts/run_expert_collection.sh` | 0 | 3 | no |
+| `scripts/run_expert_five_layouts_collection.sh` | 0 | 0 | no |
+| `scripts/run_expert_reconciliation_collection.sh` | 0 | 1 | no |
+| `scripts/run_gbl_expert_collection.sh` | 0 | 0 | no |
+| `scripts/run_sim09_training.py` | 1 | 1 | no |
+| `scripts/run_sim09_training.sh` | 0 | 0 | no |
+| `scripts/run_validation_metrics.sh` | 0 | 0 | no |
+| `scripts/s8_runtime_scenario.py` | 20 | 1 | yes |
+| `scripts/scenario_handler_gazebo.py` | 1 | 1 | yes |
+| `scripts/scenario_handler_runtime.py` | 42 | 1 | yes |
+| `scripts/scenario_manifest_binding.py` | 2 | 1 | yes |
+| `scripts/scenario_ready_evidence.py` | 2 | 1 | yes |
+| `scripts/select_validation_scenes.sh` | 0 | 0 | no |
+| `scripts/sim09_checkpoint_compatibility.py` | 4 | 2 | yes |
+| `scripts/sim09_compound_collision_regression.py` | 1 | 1 | yes |
+| `scripts/sim09_contact_terminal_probe.py` | 1 | 2 | yes |
+| `scripts/sim09_expert_step_authority_node.py` | 2 | 5 | yes |
+| `scripts/sim09_expert_tick_authority.py` | 3 | 1 | yes |
+| `scripts/sim09_exploration_policy.py` | 3 | 1 | yes |
+| `scripts/sim09_handler_binding.py` | 29 | 1 | yes |
+| `scripts/sim09_handler_reset_authority.py` | 2 | 1 | yes |
+| `scripts/sim09_handler_trace_regression.py` | 1 | 1 | yes |
+| `scripts/sim09_shadow_actor.py` | 3 | 1 | yes |
+| `scripts/sim09_step_evaluator.py` | 5 | 1 | yes |
+| `scripts/sim09_validation_preflight.py` | 0 | 1 | yes |
+| `scripts/sim09_validation_protocol.py` | 13 | 1 | yes |
+| `scripts/stage_reviewed_dynamic_variants.py` | 0 | 0 | no |
+| `scripts/teleop_evidence.py` | 4 | 1 | yes |
+| `scripts/teleop_mapping_validate.py` | 1 | 1 | yes |
+| `scripts/teleop_preflight_recorder.py` | 6 | 3 | yes |
+| `scripts/teleop_preflight_validate.py` | 2 | 1 | yes |
+| `scripts/terminal_authority.py` | 2 | 1 | yes |
+| `scripts/terminal_authority_node.py` | 0 | 14 | yes |
+| `scripts/terminal_authority_protocol.py` | 5 | 1 | yes |
+| `scripts/terminal_confirmation.py` | 8 | 1 | yes |
+| `scripts/terminal_episode_quarantine.py` | 3 | 1 | yes |
+| `scripts/terminal_gazebo_goal.py` | 3 | 1 | yes |
+| `scripts/terminal_inspection.py` | 3 | 1 | yes |
+| `scripts/terminal_ros_handshake.py` | 2 | 1 | yes |
+| `scripts/terminal_trainer_client.py` | 5 | 1 | yes |
+| `scripts/tld3_actor_node.py` | 0 | 5 | yes |
+| `scripts/tld3_dashboard_sim09.py` | 0 | 1 | yes |
+| `scripts/tld3_episode_manager.py` | 9 | 7 | yes |
+| `scripts/tld3_eval_node_sim09.py` | 13 | 5 | yes |
+| `scripts/tld3_metrics.py` | 4 | 3 | yes |
+| `scripts/tld3_networks.py` | 8 | 4 | yes |
+| `scripts/tld3_plot_analysis_sim09.py` | 0 | 1 | yes |
+| `scripts/tld3_td3.py` | 16 | 5 | yes |
+| `scripts/tld3_train_node.py` | 0 | 2 | yes |
+| `scripts/tld3_train_node_sim09.py` | 3 | 10 | yes |
+| `scripts/tld3_training_core.py` | 29 | 2 | yes |
+| `scripts/tld3_training_observer.py` | 1 | 2 | yes |
+| `scripts/training_manager_curriculum.py` | 2 | 1 | yes |
+| `scripts/training_manager_experiment.py` | 2 | 1 | yes |
+| `scripts/training_manager_exploration.py` | 2 | 1 | yes |
+| `scripts/training_manager_facade.py` | 1 | 1 | yes |
+| `scripts/training_manager_preflight.py` | 1 | 1 | yes |
+| `scripts/training_manager_replay.py` | 7 | 1 | yes |
+| `scripts/training_manager_scenario.py` | 7 | 1 | yes |
+| `scripts/training_manager_status.py` | 1 | 1 | yes |
+| `scripts/training_manager_training.py` | 2 | 1 | yes |
+| `scripts/training_observer_telemetry.py` | 1 | 1 | yes |
+| `scripts/unified_capture_finalize.py` | 2 | 2 | yes |
+| `scripts/unified_collection_dry_run.py` | 1 | 1 | yes |
+| `scripts/unified_collection_store.py` | 6 | 1 | yes |
+| `scripts/unified_ledger.py` | 13 | 1 | yes |
+| `scripts/unified_traceability.py` | 5 | 1 | yes |
+| `scripts/unified_traceability_links.py` | 0 | 1 | yes |
+| `scripts/validation_checklist_tracker.py` | 1 | 1 | yes |
+
+Python parse failures during this scan: none.
