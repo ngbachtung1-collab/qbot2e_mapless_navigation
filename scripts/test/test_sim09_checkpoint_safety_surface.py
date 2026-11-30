@@ -12,12 +12,12 @@ class CheckpointSafetySurfaceTests(unittest.TestCase):
         self.assertIn("weights_only=True", source)
 
     def test_fresh_run_overwrite_requires_explicit_opt_in(self):
-        source = (ROOT / "scripts" / "tld3_train_node_sim09.py").read_text()
+        source = (ROOT / "scripts" / "train.py").read_text()
         self.assertIn('declare_parameter("allow_checkpoint_overwrite_on_fresh_run", False)', source)
         self.assertIn("fresh Sim09 run refuses to overwrite existing checkpoint", source)
 
     def test_resume_checks_contract_before_state_load(self):
-        source = (ROOT / "scripts" / "tld3_train_node_sim09.py").read_text()
+        source = (ROOT / "scripts" / "train.py").read_text()
         audit = source.index("compatibility = inspect_checkpoint(")
         load = source.index("payload = self._agent.load_checkpoint(", audit)
         self.assertLess(audit, load)

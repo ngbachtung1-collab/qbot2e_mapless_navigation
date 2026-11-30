@@ -14,7 +14,7 @@ from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.reward import RewardConfig
 from tld3_training_core import Transition
-from tld3_train_node_sim09 import TLD3Simulation09TrainingNode as Trainer
+from train import TLD3Simulation09TrainingNode as Trainer
 from core.dataset import AppendOnlyLedger
 from test_terminal_authority_protocol import arm
 from test_terminal_gazebo_goal import vector

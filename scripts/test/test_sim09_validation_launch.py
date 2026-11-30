@@ -33,6 +33,6 @@ def test_evaluator_records_identity_and_aborted_separately_from_timeout():
 
 
 def test_training_checkpoint_records_reproducibility_seeds():
-    source = (ROOT / "scripts/tld3_train_node_sim09.py").read_text(encoding="utf-8")
+    source = (ROOT / "scripts/train.py").read_text(encoding="utf-8")
     assert '"training_seed": self._training_seed' in source
     assert '"scenario_seed": self._scenario_seed' in source

@@ -3,7 +3,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "scripts/tld3_train_node_sim09.py"
+SOURCE = ROOT / "scripts/train.py"
 
 
 class Sim09LedgerBindingSurfaceTest(unittest.TestCase):

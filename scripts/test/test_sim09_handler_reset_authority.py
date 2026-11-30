@@ -133,7 +133,7 @@ def test_transition_capable_handler_requires_contact_enabled_world():
 
 
 def test_handler_pilot_steps_cannot_enter_sim09_replay_or_training_artifacts():
-    source = (ROOT / "scripts/tld3_train_node_sim09.py").read_text(encoding="utf-8")
+    source = (ROOT / "scripts/train.py").read_text(encoding="utf-8")
     assert "def _handler_pilot_is_noncollecting" in source
     assert "replay_eligible = not self._handler_pilot_is_noncollecting()" in source
     callback = source[source.index("def _on_observation(self, message:"):source.index("def _write_trajectory_row")]
@@ -146,7 +146,7 @@ def test_handler_pilot_steps_cannot_enter_sim09_replay_or_training_artifacts():
 
 
 def test_sim09_observation_override_preserves_handler_readiness_side_effect():
-    source = (ROOT / "scripts/tld3_train_node_sim09.py").read_text(encoding="utf-8")
+    source = (ROOT / "scripts/train.py").read_text(encoding="utf-8")
     callback = source[source.index("def _on_observation(self, message:"):source.index("def _write_trajectory_row")]
     latest_index = callback.index("self._latest_observation_receipt = now")
     readiness_index = callback.index("self._record_handler_observation(message, now)")

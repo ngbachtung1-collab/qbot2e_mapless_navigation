@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-import run_sim09_training as launcher
+import core.training as launcher
 from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent
@@ -77,7 +77,7 @@ def test_conflicting_selection_is_rejected(scheduled_run):
 
 
 def test_trainer_save_binds_checkpoint_to_saved_replay(tmp_path):
-    from tld3_train_node_sim09 import TLD3Simulation09TrainingNode as Trainer
+    from train import TLD3Simulation09TrainingNode as Trainer
     from tld3_training_core import RewardConfig
     replay = OnlineSequenceReplayBuffer(32, seed=1)
     captured = {}
@@ -101,7 +101,7 @@ def test_trainer_save_binds_checkpoint_to_saved_replay(tmp_path):
 
 
 def test_interrupted_save_recovers_previous_replay(scheduled_run):
-    from tld3_train_node_sim09 import TLD3Simulation09TrainingNode as Trainer
+    from train import TLD3Simulation09TrainingNode as Trainer
     from tld3_training_core import RewardConfig
     path, settings, frozen = scheduled_run
     old_hash = launcher.digest(path/'replay.npz')
@@ -143,7 +143,7 @@ def test_hard_process_exit_recovers_last_complete_pair(scheduled_run):
 import os, sys
 from pathlib import Path
 from types import SimpleNamespace as N
-from tld3_train_node_sim09 import TLD3Simulation09TrainingNode as Trainer
+from train import TLD3Simulation09TrainingNode as Trainer
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from tld3_training_core import RewardConfig
 p=Path(sys.argv[1])

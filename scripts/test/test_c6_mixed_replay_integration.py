@@ -20,7 +20,7 @@ from core.td3 import TD3Config, TLD3Agent
 from tld3_training_core import Transition
 from tld3_metrics import CsvSink
 from core.dataset import AppendOnlyLedger
-from tld3_train_node_sim09 import TLD3Simulation09TrainingNode
+from train import TLD3Simulation09TrainingNode
 
 
 class MixedReplayIntegrationTest(unittest.TestCase):

@@ -96,7 +96,7 @@ inference:
     angular:
     - -1.0
     - 1.0
-  training_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py
+  training_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/train.py
   training_action_function: TLD3Simulation09TrainingNode._choose_training_action
   training_note: Training uses exploration=True after replay/history warmup and otherwise uses the base
     action selector; evaluator repeats first observation and uses exploration=False.
@@ -333,7 +333,7 @@ verification:
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py: eb02cb78cae9c810f7c47adf5d2247f611c9c433a1ddc394da127236065cbc78
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py: d5f49e950e3a3650aef266796fb7c8a5ea8171898e7fba24d61877afb7b2043a
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py: 86aae96148a8e90e3b88982bdade0fdd00959f916e5b11b4440fe647517b95be
-    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py: fbee61b73b0726de01a2bc612ea1336300416297fb97ab670f8e171938a5ab5d
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/train.py: 6dc4ad9690cde723d4c5262b879dd3ca20e6c13579f76e34ab2b7f588fbb0273
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py: 0bdd60045a665d2597fbd295d6d0ecb22816a7121e96f10d71d6c65bf00ebfa2
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/replay_buffer.py: 6ca5abb5da17a4659dd5982a42dd03252333955e536e55dbc39af084bc62c8b5
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py: 585d873fb9862598eec49349fe16c6c65f9d13d80d0c56c5c4558c1f96f45048

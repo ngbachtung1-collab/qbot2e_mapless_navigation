@@ -117,6 +117,7 @@ install(
 
 install(
   FILES
+    scripts/train.py
     scripts/autonomous_collection.py
     scripts/expert_collection.py
     scripts/actor_mat_recorder.py
@@ -133,11 +134,7 @@ install(
     scripts/sim09_step_evaluator.py
     scripts/frozen_c6_h9_replay.py
     scripts/fixed_replay_mix.py
-    scripts/training_manager_experiment.py
-    scripts/training_manager_training.py
-    scripts/training_manager_status.py
     scripts/training_observer_telemetry.py
-    scripts/training_manager_facade.py
     scripts/sim09_handler_binding.py
     scripts/sim09_handler_trace_regression.py
     scripts/sim09_compound_collision_regression.py

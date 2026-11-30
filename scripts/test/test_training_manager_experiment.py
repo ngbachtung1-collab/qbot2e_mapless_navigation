@@ -8,7 +8,7 @@ import unittest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from training_manager_experiment import EvaluationWriteFirewall, ExperimentContractError, ExperimentRegistry
+from core.training import EvaluationWriteFirewall, ExperimentContractError, ExperimentRegistry
 
 
 class ExperimentManagerTest(unittest.TestCase):

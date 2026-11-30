@@ -140,7 +140,7 @@ Start with these known candidate files if present:
 
 ```text
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py
-/home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py
+/home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/train.py
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py
 /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py

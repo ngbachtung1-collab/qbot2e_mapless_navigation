@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from training_manager_facade import TrainingManagerFacade
+from core.training import TrainingManagerFacade
 
 
 ROOT = Path(__file__).resolve().parents[2]

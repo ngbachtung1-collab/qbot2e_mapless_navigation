@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from training_manager_status import IntegrationState, IntegrationStatusError
+from core.training import IntegrationState, IntegrationStatusError
 
 
 class IntegrationStateTest(unittest.TestCase):

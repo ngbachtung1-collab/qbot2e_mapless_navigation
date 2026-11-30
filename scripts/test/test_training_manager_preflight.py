@@ -10,7 +10,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from training_manager_preflight import build_bundle, source_bindings
+from core.training import build_bundle, source_bindings
 
 
 class TrainingManagerPreflightTest(unittest.TestCase):

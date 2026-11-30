@@ -12,7 +12,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.td3 import TD3Config, TLD3Agent
 from core.replay_buffer import SourceAwareReplay
-from training_manager_training import TrainingManager
+from core.training import TrainingManager
 
 
 class TrainingAdapterParityTest(unittest.TestCase):
