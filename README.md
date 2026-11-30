@@ -1,2 +1,47 @@
-# qbot2e_mapless_navigation
-Simulation of mapless navigation using Deep Reinforcement Learning for mobile robot Qbot 2e
+# QBot 2e mapless navigation
+
+ROS 2 and Gazebo simulation for QBot 2e navigation with a recurrent TD3 actor, expert and autonomous data collection, and APF/DWA baselines.
+
+## Source layout
+
+- `core/observation.py` produces the 22-element observation; `core/gazebo_interface.py`, `core/scenario_manager.py`, and `core/episode_manager.py` own simulator interaction, scenario selection, and episode/terminal handling.
+- `core/networks.py`, `core/td3.py`, `core/reward.py`, and `core/replay_buffer.py` contain the actor/critics, optimization, reward, and online/frozen replay. `core/training.py` contains training orchestration and preflight checks.
+- `core/expert_collection.py`, `core/autonomous_collection.py`, and `core/dataset.py` own collection, transition evidence, storage, and dataset views. `core/controllers.py` contains the APF and DWA implementations; `core/metrics.py` owns shared metrics and timing.
+- `scripts/` contains active ROS executables, workflow entry points, and compatibility imports. `tools/` contains offline maintenance and inspection commands. `scripts/test/` contains regression tests and standalone probes. `launch/`, `params/`, `models/`, and `worlds/` provide ROS/Gazebo configuration.
+- `dataset/` contains scenario assets and recorded data. Training run artifacts are under `training_runs/`. These data are not all tracked by Git; a Git checkout alone is not a complete runtime backup.
+
+## Build and test
+
+From the ROS workspace root (`/home/tung/qbot2e_path_planning` in the current setup):
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select qbot2e_sim
+source install/setup.bash
+```
+
+The current virtual environment provides PyTorch, and system Python provides pytest. One tested combination for the checkpoint and TD3 tests is:
+
+```bash
+cd /home/tung/qbot2e_path_planning/src/qbot2e_sim
+source /home/tung/.venv/bin/activate
+source /home/tung/qbot2e_path_planning/install/setup.bash
+export PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}"
+python -m pytest -q scripts/test/test_sim09_checkpoint_compatibility.py scripts/test/test_tld3_td3.py
+```
+
+The full offline suite was last compared against the captured baseline: 414 passed and the same 18 baseline failures remained. See `refactor_log.md` for the failure identifiers, exact environment, and limits of the live checks.
+
+## Workflows and scene selection
+
+- `scripts/run_sim09_training.sh --resume RUN_DIRECTORY --dry-run` checks resume inputs and CUDA without starting training. Remove `--dry-run` only when a new training run is intended. The selected reference checkpoint and replay are in `training_runs/sim09_laser_training_1gmu3w75/`; they are examples, not a universal baseline.
+- `scripts/run_expert_collection.sh` and `scripts/run_autonomous_collection.sh` are collection entry points. Expert recordings already exist; smoke tests must use disposable output locations and must not overwrite them.
+- The current user-selected validation split has 26 cases in `dataset/scenario_design/four_obstacle_validation_test/split.json`; the associated APF/TLD3 comparison protocol is in `dataset/scenario_design/apf_selected_validation_20261116/protocol.json`. `scripts/run_validation_metrics.sh apf|tld3 CHECKPOINT NEW_OUTPUT_DIRECTORY [START_SCENE]` runs that comparison. It requires a new output directory. Validation scenes must not be admitted to training or collection replay.
+- `qbot2e_APF.launch.py` and `qbot2e_DWA.launch.py` start the older three-box demonstration world. They are useful for launch/command smoke checks, but they do not select the 26 validation scenes. The selected-scene comparison workflow currently supports APF and TLD3, not DWA.
+- Offline commands include `python tools/scenario_design.py` for scenario-maintenance subcommands and `python tools/dataset_inspection.py` for checklist, synthetic dry-run, readiness, and replay-handoff commands. Run the command without a subcommand to see its available modes; maintenance commands may write to their specified outputs.
+
+## Refactor status and recovery
+
+The source baseline at commit `175c5af` had 126 tracked top-level Python files in `scripts/` (29,826 lines); the current tree has 49 there and 15 top-level `core/` Python files (25,667 lines combined). The separate `tools/` directory has 6 Python files; `scripts/test/` has 115 Python files, up from 110 as probes moved there. These are directory counts, not a precise count of production-only code: top-level scripts also include entry points and diagnostics. `refactor_log.md` records the detailed moves, retained compatibility entry points, and verification evidence.
+
+A local reference archive was created at `backups/refactor_baseline_20261130/reference_assets.tar`, containing the dataset and the selected reference run. It is on the same disk as the originals, is not tracked by Git, and is not an off-device backup; other training runs are not included. A complete restore to another path has not been verified. Preserve the recordings, checkpoints, replay files, and scenario assets separately from the Git source branch.
