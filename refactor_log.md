@@ -2166,3 +2166,218 @@ The two `experimental_l_corner*_20261028/run_l_corner_comparison.sh` files are b
 - `real_test/tools/validate_scenarios.py`: `real_test/execution.md`, `real_test/launch/real_test.launch.py`, `real_test/task.md`, `real_test/tools/generate_scenarios.py`.
 - `src/QbotTeleopEventObserver.qml`: no direct in-tree reference found.
 - `src/qbot_teleop_event_observer.cc`: `CMakeLists.txt`, `scripts/training_manager_preflight.py`.
+
+## A02 outside-script conservative dispositions
+
+All inventoried source files outside `scripts/` are assigned **KEEP** for this refactor baseline. This preserves independent experiment workflows, tests, launch files, dataset contracts and the GUI plugin while their callers are assessed. A subsystem task may change an individual disposition only after verifying its specific callers and acceptance tests. Related data and evidence are not source files and remain preserved outside Git.
+
+- `dataset/dataset_inspection/actor_evidence_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/aggregation_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/behavior_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/c6_autonomous_depth_histogram.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/c6_autonomous_inspection.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/c6_frozen_figures.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/compression_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/coverage_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/depth_alignment_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/depth_capture_binding_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/depth_render.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/depth_stage_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/free_roaming_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/inspect_dataset.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/outcome_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/pilot_depth_inspection.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/reward_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/run_report_contract.py` — **KEEP**; dataset inspection.
+- `dataset/dataset_inspection/tests/test_actor_evidence_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_aggregation_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_behavior_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_c6_autonomous_inspection.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_compression_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_coverage_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_depth_alignment_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_depth_capture_binding_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_depth_render.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_depth_stage_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_free_roaming_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_inspect_dataset.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_outcome_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_pilot_depth_inspection.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_reward_contract.py` — **KEEP**; tests.
+- `dataset/dataset_inspection/tests/test_run_report_contract.py` — **KEEP**; tests.
+- `dataset/dataset_pipeline_unified/implementation_readiness.py` — **KEEP**; dataset pipeline unified.
+- `dataset/dataset_pipeline_unified/live_binding_gate.py` — **KEEP**; dataset pipeline unified.
+- `dataset/dataset_pipeline_unified/reward_laser_verification_20261102/expert_authority_ros_check.py` — **KEEP**; dataset pipeline unified.
+- `dataset/dataset_pipeline_unified/tests/test_implementation_readiness.py` — **KEEP**; tests.
+- `dataset/dataset_pipeline_unified/tests/test_live_binding_gate.py` — **KEEP**; tests.
+- `dataset/history_extension/history_contract.py` — **KEEP**; history extension.
+- `dataset/history_extension/history_reference.py` — **KEEP**; history extension.
+- `dataset/history_extension/interface_contract.py` — **KEEP**; history extension.
+- `dataset/history_extension/sim09_history_audit.py` — **KEEP**; history extension.
+- `dataset/history_extension/tests/test_history_contract.py` — **KEEP**; tests.
+- `dataset/history_extension/tests/test_history_reference.py` — **KEEP**; tests.
+- `dataset/history_extension/tests/test_interface_contract.py` — **KEEP**; tests.
+- `dataset/scenario_design/active_pool_review_operator.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_all_training_pool_20261112/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_all_training_pool_20261112/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_all_training_pool_20261112/run_all_actor.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_all_training_pool_20261112/run_all_apf.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_all_training_pool_20261112/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_all_training_pool_20261112/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_selected_validation_20261116/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_selected_validation_20261116/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_selected_validation_20261116/run_all.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_selected_validation_20261116/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/apf_selected_validation_20261116/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/build_gbl_lower_start_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/catalog_migration.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/certify_staged_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/coverage_activation.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/coverage_obligations.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/coverage_proposal.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/dynamic_box_approach/certify_collection_motion.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/dynamic_box_approach/prepare_collection_scenes.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/dynamic_box_approach/prepare_integration_handoff.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/dynamic_box_approach/publish_expert_pool.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/dynamic_box_approach/run_scene.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_20261028/finalize_experiment.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_20261028/l_corner_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_20261028/run_l_corner_comparison.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/finalize_experiment.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/run_l_corner_comparison.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/family_review_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/feasibility_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/run_failed.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_20261116/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_20261116/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_20261116/run_all.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_20261116/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_20261116/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/run_all.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode540/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode540/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode540/run_all.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode540/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode540/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode800/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode800/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode800/run_all.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode800/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/frozen_actor_validation_episode800/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/gazebo_smoke_scene.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/gbl_depth_visibility_probe.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/gbl_detour_feasibility_probe.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/gbl_goal_observation_probe.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/geometry_classifier.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/geometry_feasibility.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/goal_behind_obstacle_candidates.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/live_feasibility_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/partition_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/promote_scrambled_start_goal_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/refine_goal_behind_obstacle.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/review_training_pool_operator.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/route_evidence_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/scenario_design.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/scenario_freeze_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/scenario_handoff.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/scenario_materializer.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/scenario_review_freeze.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/scramble_start_goal_catalog.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/tests/test_catalog_migration.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_certify_staged_catalog.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_coverage_activation.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_coverage_obligations.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_coverage_proposal.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_family_review_catalog.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_feasibility_catalog.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_gazebo_smoke_scene.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_geometry_classifier.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_geometry_feasibility.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_live_feasibility_catalog.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_partition_contract.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_route_evidence_catalog.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_scenario_design.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_scenario_freeze_contract.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_scenario_handoff.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_scenario_materializer.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_scenario_review_freeze.py` — **KEEP**; tests.
+- `dataset/scenario_design/tests/test_visibility_contract.py` — **KEEP**; tests.
+- `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/train_pool_comparison_20261112/comparison_eval_node.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/train_pool_comparison_20261112/prepare_trial.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/train_pool_comparison_20261112/run_remaining_apf.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/train_pool_comparison_20261112/run_trial.sh` — **KEEP**; scenario design.
+- `dataset/scenario_design/train_pool_comparison_20261112/train_pool_eval_contract.py` — **KEEP**; scenario design.
+- `dataset/scenario_design/visibility_contract.py` — **KEEP**; scenario design.
+- `dataset/transition_collection/command_chain_contract.py` — **KEEP**; transition collection.
+- `dataset/transition_collection/filter_contract.py` — **KEEP**; transition collection.
+- `dataset/transition_collection/history_reference_contract.py` — **KEEP**; transition collection.
+- `dataset/transition_collection/ledger_contract.py` — **KEEP**; transition collection.
+- `dataset/transition_collection/quota_contract.py` — **KEEP**; transition collection.
+- `dataset/transition_collection/storage_separation_contract.py` — **KEEP**; transition collection.
+- `dataset/transition_collection/teleop_binding_contract.py` — **KEEP**; transition collection.
+- `dataset/transition_collection/tests/test_command_chain_contract.py` — **KEEP**; tests.
+- `dataset/transition_collection/tests/test_filter_contract.py` — **KEEP**; tests.
+- `dataset/transition_collection/tests/test_ledger_contract.py` — **KEEP**; tests.
+- `dataset/transition_collection/tests/test_quota_contract.py` — **KEEP**; tests.
+- `dataset/transition_collection/tests/test_storage_separation_contract.py` — **KEEP**; tests.
+- `dataset/transition_collection/tests/test_teleop_binding_contract.py` — **KEEP**; tests.
+- `dataset/transition_collection/tests/test_teleop_evidence.py` — **KEEP**; tests.
+- `dataset/validate_integration.py` — **KEEP**; validate integration.py.
+- `launch/lab_and_box.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_autonomous_session.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_depth.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_drive.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_expert_recorder.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_expert_session.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_fixed_s8_pilot.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_handler_readiness_smoke.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_handler_zero_action_smoke.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_mat_recording.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_observation.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_sim07_data.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_sim08_train.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_sim09_actor.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_sim09_eval.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_sim09_train.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_teleop.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_qbot2e_tld3_actor.launch.py` — **KEEP**; ROS launch.
+- `launch/lab_three_obstacles.launch.py` — **KEEP**; ROS launch.
+- `launch/qbot2e_APF.launch.py` — **KEEP**; ROS launch.
+- `launch/qbot2e_DWA.launch.py` — **KEEP**; ROS launch.
+- `real_test/launch/real_test.launch.py` — **KEEP**; real-world test workflow.
+- `real_test/tests/test_clearance.py` — **KEEP**; tests.
+- `real_test/tests/test_run_batch.py` — **KEEP**; tests.
+- `real_test/tests/test_run_capture.py` — **KEEP**; tests.
+- `real_test/tests/test_runtime_safety.py` — **KEEP**; tests.
+- `real_test/tests/test_summarize_results.py` — **KEEP**; tests.
+- `real_test/tools/generate_scenarios.py` — **KEEP**; real-world test workflow.
+- `real_test/tools/plot_results.py` — **KEEP**; real-world test workflow.
+- `real_test/tools/run_batch.py` — **KEEP**; real-world test workflow.
+- `real_test/tools/run_capture.py` — **KEEP**; real-world test workflow.
+- `real_test/tools/runtime_isolation.py` — **KEEP**; real-world test workflow.
+- `real_test/tools/summarize_results.py` — **KEEP**; real-world test workflow.
+- `real_test/tools/validate_scenarios.py` — **KEEP**; real-world test workflow.
+- `src/QbotTeleopEventObserver.qml` — **KEEP**; Gazebo GUI plugin.
+- `src/qbot_teleop_event_observer.cc` — **KEEP**; Gazebo GUI plugin.
