@@ -76,7 +76,7 @@ normalization:
     maximum remains the source default. These strings document source only; never implement a second normalization.
 inference:
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  agent_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
+  agent_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
   network_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py
   actor_object: self._agent.actor
   actor_call: 'TLD3Agent.action: self.actor(tensor)[0].detach().cpu().numpy().astype(np.float32)'
@@ -219,8 +219,8 @@ source_evidence:
   line: 233
   exact_source: sequence = np.stack(tuple(self._history), axis=0).astype(np.float32)
 - binding: history.actor_tensor_shape
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
-  line: 435
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
+  line: 145
   exact_source: tensor = torch.from_numpy(sequence).unsqueeze(0).to(self.device)
 - binding: normalization.goal_distance_function
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
@@ -258,22 +258,22 @@ source_evidence:
   line: 45
   exact_source: '"near_range_m": 0.15'
 - binding: inference.actor_object
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
-  line: 409
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
+  line: 115
   exact_source: self.actor = TLD3Actor(**actor_kwargs).to(self.device)
 - binding: inference.actor_call
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
-  line: 436
-  exact_source: normalized = self.actor(tensor)[0].detach().cpu().numpy().astype(np.float32)
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
+  line: 146
+  exact_source: proposal = self.actor(tensor)[0].detach().cpu().numpy().astype(np.float32)
 - binding: inference.agent_call
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
   line: 237
   exact_source: "self._agent.action(\n                sequence, exploration=False, rng=self._rng\n   \
     \         )"
 - binding: inference.normalized_action_variable
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
-  line: 445
-  exact_source: return normalized
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
+  line: 154
+  exact_source: normalized = proposal + noise
 - binding: inference.scaling_function
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
   line: 245
@@ -330,11 +330,12 @@ verification:
   source_check: 42 source excerpts and 10 qualified methods validated; 17 required input files exist;
     existing metrics files also exist
   protected_sha256:
-    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py: 58c3b5429c9ed76327030f9da3fefcf55cc79716b7b5b1e8b96fecdbedaf8223
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py: eb02cb78cae9c810f7c47adf5d2247f611c9c433a1ddc394da127236065cbc78
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py: d5f49e950e3a3650aef266796fb7c8a5ea8171898e7fba24d61877afb7b2043a
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py: d7269fe9d36c650f1de08a126716c37d24f136254e030ac7d328401ea0c931b1
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py: fbee61b73b0726de01a2bc612ea1336300416297fb97ab670f8e171938a5ab5d
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py: 0bdd60045a665d2597fbd295d6d0ecb22816a7121e96f10d71d6c65bf00ebfa2
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/replay_buffer.py: 6ca5abb5da17a4659dd5982a42dd03252333955e536e55dbc39af084bc62c8b5
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py: a83324944b36dc4a0f686e8d0b7c4fac25b4bf506f28276a32bba7452b3846db
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/test/test_tld3_td3.py: 199a7fbe7f2ea32b5cf300eeba6f6986376c6d210c3041501d8d30f8e1de69c4
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_training.yaml: c9cffd351b11d893ac474aadff0404ee03de9c92c0c537c0d0632e2910e5e286

@@ -19,7 +19,7 @@ from typing import Any, Iterable
 
 import numpy as np
 
-from training_manager_replay import SOURCE_ORDER, SourceAwareReplay
+from core.replay_buffer import SOURCE_ORDER, SourceAwareReplay
 
 
 OBSERVATION_DIM = 22

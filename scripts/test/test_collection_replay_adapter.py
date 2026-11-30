@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from collection_replay_adapter import CollectionReplayAdapterError, adapt_level_b_for_training
-from training_manager_replay import SourceAwareReplay
+from core.replay_buffer import SourceAwareReplay
 
 
 def catalog(partition="TRAIN_POOL", family="OPEN_GOAL_APPROACH"):

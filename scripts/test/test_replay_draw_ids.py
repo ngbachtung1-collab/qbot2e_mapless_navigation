@@ -5,7 +5,7 @@ import sys
 import tempfile
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tld3_td3 import OnlineSequenceReplayBuffer
+from core.replay_buffer import OnlineSequenceReplayBuffer
 from tld3_training_core import Transition
 
 class ReplayDrawIdentityTests(unittest.TestCase):

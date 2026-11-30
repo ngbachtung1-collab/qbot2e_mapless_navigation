@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from fixed_replay_mix import sample_fixed_mix
 from frozen_c6_h9_replay import FrozenC6H9Replay
 from s8_runtime_scenario import ApprovedPoolSampler
-from tld3_td3 import OnlineSequenceReplayBuffer, TD3Config, TLD3Agent
+from core.replay_buffer import OnlineSequenceReplayBuffer
+from core.td3 import TD3Config, TLD3Agent
 from tld3_training_core import Transition
 from tld3_metrics import CsvSink
 from unified_ledger import AppendOnlyLedger

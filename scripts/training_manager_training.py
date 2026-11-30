@@ -12,8 +12,8 @@ from typing import Callable
 
 import numpy as np
 
-from tld3_td3 import TLD3Agent, UpdateMetrics
-from training_manager_replay import BatchResult, SourceAwareReplay
+from core.td3 import TLD3Agent, UpdateMetrics
+from core.replay_buffer import BatchResult, SourceAwareReplay
 
 
 @dataclass(frozen=True)

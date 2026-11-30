@@ -8,7 +8,8 @@ import pytest
 
 import run_sim09_training as launcher
 from s8_runtime_scenario import ApprovedPoolSampler
-from tld3_td3 import OnlineSequenceReplayBuffer, TD3Config, TLD3Agent
+from core.replay_buffer import OnlineSequenceReplayBuffer
+from core.td3 import TD3Config, TLD3Agent
 from tld3_training_core import Transition
 
 
@@ -143,7 +144,7 @@ import os, sys
 from pathlib import Path
 from types import SimpleNamespace as N
 from tld3_train_node_sim09 import TLD3Simulation09TrainingNode as Trainer
-from tld3_td3 import OnlineSequenceReplayBuffer
+from core.replay_buffer import OnlineSequenceReplayBuffer
 from tld3_training_core import RewardConfig
 p=Path(sys.argv[1])
 class Agent:

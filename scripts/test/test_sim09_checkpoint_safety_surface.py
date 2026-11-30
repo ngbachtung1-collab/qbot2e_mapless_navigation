@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class CheckpointSafetySurfaceTests(unittest.TestCase):
     def test_checkpoint_serialization_is_atomic_and_tensor_only_load_is_used(self):
-        source = (ROOT / "scripts" / "tld3_td3.py").read_text()
+        source = (ROOT / "core" / "td3.py").read_text()
         self.assertIn("os.replace(temporary, output)", source)
         self.assertIn("weights_only=True", source)
 

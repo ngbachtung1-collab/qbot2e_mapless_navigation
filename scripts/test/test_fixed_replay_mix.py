@@ -8,9 +8,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fixed_replay_mix import fixed_online_quota, sample_fixed_mix
 from frozen_c6_h9_replay import natural_frozen_sampler_config
-from tld3_td3 import OnlineSequenceReplayBuffer
+from core.replay_buffer import OnlineSequenceReplayBuffer
 from tld3_training_core import Transition
-from training_manager_replay import SourceAwareReplay
+from core.replay_buffer import SourceAwareReplay
 
 
 class FrozenFixture:

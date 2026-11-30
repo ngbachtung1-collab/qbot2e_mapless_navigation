@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tld3_td3 import TD3Config, TLD3Agent
+from core.td3 import TD3Config, TLD3Agent
 
 class ActorActionTraceTests(unittest.TestCase):
     def test_trace_is_reproducible_and_executed_is_clipped_proposal_plus_noise(self):

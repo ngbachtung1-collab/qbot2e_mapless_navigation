@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from training_manager_replay import ReplaySamplingError, SourceAwareReplay, largest_remainder_quotas
+from core.replay_buffer import ReplaySamplingError, SourceAwareReplay, largest_remainder_quotas
 
 
 def entry(source: str, number: int, partition: str = "TRAIN_POOL") -> dict[str, str]:

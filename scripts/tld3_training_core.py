@@ -12,8 +12,7 @@ import random
 import numpy as np
 import yaml
 
-OBSERVATION_DIM = 22
-ACTION_DIM = 2
+from core.replay_buffer import ACTION_DIM, OBSERVATION_DIM, Transition
 
 
 @dataclass(frozen=True)
@@ -68,36 +67,6 @@ class ScenarioSpec:
     start_y: float = 0.0
 
 
-@dataclass
-class Transition:
-    state: np.ndarray
-    action: np.ndarray
-    reward: float
-    next_state: np.ndarray
-    done: bool
-    outcome: str
-    episode_id: int
-    scenario_id: str
-    scenario_category: str
-    step_index: int
-
-    def validate(self) -> None:
-        if self.state.shape != (OBSERVATION_DIM,):
-            raise ValueError(f"state shape={self.state.shape}, expected (22,)")
-        if self.next_state.shape != (OBSERVATION_DIM,):
-            raise ValueError(
-                f"next_state shape={self.next_state.shape}, expected (22,)"
-            )
-        if self.action.shape != (ACTION_DIM,):
-            raise ValueError(f"action shape={self.action.shape}, expected (2,)")
-        if not np.isfinite(self.state).all():
-            raise ValueError("state contains NaN/inf")
-        if not np.isfinite(self.next_state).all():
-            raise ValueError("next_state contains NaN/inf")
-        if not np.isfinite(self.action).all():
-            raise ValueError("action contains NaN/inf")
-        if not math.isfinite(float(self.reward)):
-            raise ValueError("reward is not finite")
 
 
 @dataclass

@@ -11,7 +11,7 @@ from terminal_authority_protocol import TerminalAuthorityProtocol
 from terminal_episode_quarantine import EpisodeQuarantine
 from terminal_trainer_client import TerminalTrainerClient
 from s8_runtime_scenario import ApprovedPoolSampler
-from tld3_td3 import OnlineSequenceReplayBuffer
+from core.replay_buffer import OnlineSequenceReplayBuffer
 from tld3_training_core import RewardConfig
 from tld3_training_core import Transition
 from tld3_train_node_sim09 import TLD3Simulation09TrainingNode as Trainer
@@ -287,7 +287,7 @@ def test_dynamic_contact_missing_pose_times_out_unverified():
 
 
 def test_run_contract_is_stable_when_schedule_stage_changes(tmp_path):
-    from tld3_td3 import TD3Config
+    from core.td3 import TD3Config
     stage = {'value': 'obstacle-count-1'}
     values = {'approved_pool_transfer_mode': False}
     node = NS(_reward_config=RewardConfig(), _goal_threshold=.15, _robot_radius=.175,

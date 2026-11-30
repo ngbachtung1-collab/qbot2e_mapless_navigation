@@ -29,7 +29,8 @@ from rclpy.executors import ExternalShutdownException
 
 from qbot2e_sim.msg import QbotObservation
 from tld3_episode_manager import TLD3EpisodeManager, clamp
-from tld3_td3 import OnlineSequenceReplayBuffer, TD3Config, TLD3Agent, UpdateMetrics
+from core.replay_buffer import OnlineSequenceReplayBuffer
+from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
 from tld3_training_core import EpisodeRecord, RewardConfig, ScenarioSpec, Transition, compute_reward
 
 

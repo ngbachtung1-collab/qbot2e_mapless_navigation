@@ -33,7 +33,7 @@ from terminal_ros_handshake import TerminalRosHandshakeMixin
 from terminal_trainer_client import TerminalTrainerClient
 from unified_ledger import AppendOnlyLedger
 from pose_source_contract import resolve_pose_source_lineage
-from tld3_td3 import TD3Config, TLD3Agent
+from core.td3 import TD3Config, TLD3Agent
 from sim09_validation_protocol import load_validation_protocol, select_validation_case
 from tld3_training_core import (
     ScenarioSpec,

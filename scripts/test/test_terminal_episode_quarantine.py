@@ -61,7 +61,7 @@ def test_quarantine_rejects_missing_steps_and_disagreement():
 
 def test_real_h9_replay_cannot_sample_unconfirmed_episode():
     import numpy as np
-    from tld3_td3 import OnlineSequenceReplayBuffer
+    from core.replay_buffer import OnlineSequenceReplayBuffer
     from tld3_training_core import Transition as RealTransition
 
     replay = OnlineSequenceReplayBuffer(64, seed=1)

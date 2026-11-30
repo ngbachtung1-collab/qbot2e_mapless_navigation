@@ -23,13 +23,14 @@ from typing import Any
 import numpy as np
 import torch
 
-from tld3_td3 import TD3Config, TLD3Agent
+from core.td3 import TD3Config, TLD3Agent
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE_FILES = (
     "scripts/tld3_train_node_sim09.py",
-    "scripts/tld3_td3.py",
+    "core/td3.py",
+    "core/replay_buffer.py",
     "core/networks.py",
     "scripts/tld3_training_core.py",
     "scripts/tld3_episode_manager.py",
@@ -127,12 +128,12 @@ def source_bindings() -> dict[str, Any]:
             "authority": "SOURCE_VERIFIED_NOT_PRODUCTION_AUTHORITY",
         },
         "learning": {
-            "agent": "scripts/tld3_td3.py:TLD3Agent",
-            "replay": "scripts/tld3_td3.py:OnlineSequenceReplayBuffer",
+            "agent": "core/td3.py:TLD3Agent",
+            "replay": "core/replay_buffer.py:OnlineSequenceReplayBuffer",
             "replay_insert": "scripts/tld3_train_node_sim09.py:_on_observation -> _online_replay.add",
             "replay_sample": "scripts/tld3_train_node_sim09.py:_on_observation -> _online_replay.sample",
-            "update": "scripts/tld3_td3.py:TLD3Agent.update",
-            "checkpoint": "scripts/tld3_td3.py:TLD3Agent.save_checkpoint/load_checkpoint",
+            "update": "core/td3.py:TLD3Agent.update",
+            "checkpoint": "core/td3.py:TLD3Agent.save_checkpoint/load_checkpoint",
             "reward": "scripts/tld3_training_core.py:compute_reward",
             "normalization": "scripts/qbot_observation.py:QbotObservationNode",
         },

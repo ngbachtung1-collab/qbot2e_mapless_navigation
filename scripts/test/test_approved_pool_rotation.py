@@ -94,7 +94,7 @@ def test_sampler_checkpoint_rejects_identity_or_catalog_changes():
 
 def test_native_pytorch_checkpoint_round_trip_preserves_pool_state(tmp_path):
     import torch
-    from tld3_td3 import TLD3Agent, TD3Config
+    from core.td3 import TLD3Agent, TD3Config
 
     source = sampler()
     for _ in range(3):
