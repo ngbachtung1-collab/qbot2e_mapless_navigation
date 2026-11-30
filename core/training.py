@@ -201,6 +201,7 @@ BASELINE_FILES = (
     "core/episode_manager.py",
     "core/observation.py",
     "scripts/tld3_actor_node.py",
+    "scripts/deploy.py",
     "params/qbot2e_sim09_training.yaml",
     "params/qbot2e_sim09_actor.yaml",
     "params/qbot2e_bridge.yaml",

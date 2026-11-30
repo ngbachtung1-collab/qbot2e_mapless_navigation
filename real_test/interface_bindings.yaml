@@ -38,7 +38,7 @@ observation:
   consumer_callback: TLD3Simulation09EvaluationNode._on_observation
   publish_rate_hz: 15.0
 history:
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
   builder_function: TLD3Simulation09EvaluationNode._on_observation
   history_variable: self._history
   history_length: 9
@@ -75,7 +75,7 @@ normalization:
   note: Near range is overridden from observation default 0.50 to 0.15 by both sim09 launches. Goal-distance
     maximum remains the source default. These strings document source only; never implement a second normalization.
 inference:
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
   agent_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
   network_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py
   actor_object: self._agent.actor
@@ -102,7 +102,7 @@ inference:
     action selector; evaluator repeats first observation and uses exploration=False.
 episode:
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
-  terminal_predicate_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  terminal_predicate_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
   start_source: 'TLD3EpisodeManager._activate_episode: self._episode_active = True; self._publish_trial_event("TRIAL_START")'
   success_source: 'TLD3Simulation09EvaluationNode._on_observation: success = current_goal_distance <=
     self._goal_threshold and not collision'
@@ -140,7 +140,7 @@ episode:
   reset_note: Manager automatically samples next scenario and resets when inactive and next_episode_due
     reached, unless maximum_episodes is reached. Scenario pose and goal use episode-local coordinates.
 metrics:
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
   collector: TLD3Simulation09EvaluationNode._finish_episode using tld3_metrics.CsvSink
   collector_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_metrics.py
   result_output: /home/tung/.ros/qbot2e_tld3/simulation_09/evaluation_metrics.csv
@@ -195,12 +195,12 @@ source_evidence:
   line: 1073
   exact_source: message.angular_velocity_radps = float(self._angular_velocity)
 - binding: history.builder_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 252
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 542
   exact_source: 'def _on_observation(self, message: QbotObservation) -> None:'
 - binding: history.history_variable
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 140
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 209
   exact_source: 'self._history: deque[np.ndarray] = deque(maxlen=self._history_length)'
 - binding: history.history_length
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_eval.yaml
@@ -211,12 +211,12 @@ source_evidence:
   line: 22
   exact_source: 'OBSERVATION_DIM: Final[int] = 22'
 - binding: history.reset_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 224
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 489
   exact_source: "def _activate_episode(self) -> None:\n        super()._activate_episode()\n        self._history.clear()"
 - binding: history.sequence_expression
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 233
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 516
   exact_source: sequence = np.stack(tuple(self._history), axis=0).astype(np.float32)
 - binding: history.actor_tensor_shape
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py
@@ -266,8 +266,8 @@ source_evidence:
   line: 146
   exact_source: proposal = self.actor(tensor)[0].detach().cpu().numpy().astype(np.float32)
 - binding: inference.agent_call
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 237
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 520
   exact_source: "self._agent.action(\n                sequence, exploration=False, rng=self._rng\n   \
     \         )"
 - binding: inference.normalized_action_variable
@@ -275,8 +275,8 @@ source_evidence:
   line: 154
   exact_source: normalized = proposal + noise
 - binding: inference.scaling_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 245
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 528
   exact_source: "command.linear.x = float(action[0] * self._v_max)\n        command.angular.z = float(action[1]\
     \ * self._w_max)\n        self._command_publisher.publish(command)"
 - binding: inference.cmd_vel_topic
@@ -292,17 +292,17 @@ source_evidence:
   line: 3223
   exact_source: self._publish_trial_event("TRIAL_START")
 - binding: episode.success_source
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 285
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 597
   exact_source: success = current_goal_distance <= self._goal_threshold and not collision
 - binding: episode.collision_source
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 282
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 594
   exact_source: "collision_reason = self._collision_reason_now()\n        collision = collision_reason\
     \ is not None"
 - binding: episode.timeout_source
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 286
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 598
   exact_source: timeout = (step_index + 1) >= self._max_steps and not success and not collision
 - binding: episode.reset_function
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
@@ -317,11 +317,11 @@ source_evidence:
   line: 1687
   exact_source: self.declare_parameter("trial_event_topic", "/qbot2e/trial_event")
 - binding: metrics.collector
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
-  line: 402
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
+  line: 735
   exact_source: self._eval_sink.write(payload)
 - binding: metrics.result_output
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
   line: 166
   exact_source: self._eval_sink = CsvSink(metrics_dir / "evaluation_metrics.csv", EVAL_FIELDS)
 verification:
@@ -331,7 +331,7 @@ verification:
     existing metrics files also exist
   protected_sha256:
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py: eb02cb78cae9c810f7c47adf5d2247f611c9c433a1ddc394da127236065cbc78
-    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py: d5f49e950e3a3650aef266796fb7c8a5ea8171898e7fba24d61877afb7b2043a
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py: b5c21d5ec25fb9cd78300366c90027074feca0e5695028c04027a18308716278
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py: 86aae96148a8e90e3b88982bdade0fdd00959f916e5b11b4440fe647517b95be
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/train.py: 6dc4ad9690cde723d4c5262b879dd3ca20e6c13579f76e34ab2b7f588fbb0273
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py: 0bdd60045a665d2597fbd295d6d0ecb22816a7121e96f10d71d6c65bf00ebfa2

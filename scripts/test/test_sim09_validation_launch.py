@@ -20,7 +20,7 @@ def test_eval_launch_is_fixed_s8_and_fail_closed():
 
 
 def test_evaluator_records_identity_and_aborted_separately_from_timeout():
-    source = (ROOT / "scripts/tld3_eval_node_sim09.py").read_text(encoding="utf-8")
+    source = (ROOT / "scripts/evaluate.py").read_text(encoding="utf-8")
     assert '"scenario_instance_id"' in source
     assert '"source_scenario_id"' in source
     assert '"outcome": "ABORTED"' in source

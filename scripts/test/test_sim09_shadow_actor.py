@@ -8,7 +8,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sim09_shadow_actor import Sim09ShadowActor
+from core.expert_collection import Sim09ShadowActor
 from core.networks import TLD3Actor, TwinCritic
 
 

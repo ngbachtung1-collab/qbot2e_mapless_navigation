@@ -117,6 +117,8 @@ install(
 
 install(
   FILES
+    scripts/evaluate.py
+    scripts/deploy.py
     scripts/train.py
     scripts/autonomous_collection.py
     scripts/expert_collection.py
@@ -129,7 +131,6 @@ install(
     scripts/dynamic_obstacle_evidence.py
     scripts/expert_tick_contract.py
     scripts/sim09_checkpoint_compatibility.py
-    scripts/sim09_shadow_actor.py
     scripts/autonomous_collection_host.py
     scripts/sim09_step_evaluator.py
     scripts/frozen_c6_h9_replay.py
@@ -147,7 +148,7 @@ install(
 
 ament_python_install_package(core)
 ament_get_python_install_dir(QBOT_PYTHON_INSTALL_DIR)
-install(FILES scripts/planner_timing.py scripts/tld3_training_core.py scripts/sim09_step_evaluator.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
+install(FILES scripts/planner_timing.py scripts/tld3_training_core.py scripts/sim09_step_evaluator.py scripts/sim09_checkpoint_compatibility.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
 
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

@@ -64,7 +64,7 @@ class PlannerTimingSurfaceTests(unittest.TestCase):
         sources = {
             "apf": SCRIPTS.parent / "core" / "controllers.py",
             "dwa": SCRIPTS.parent / "core" / "controllers.py",
-            "tld3": SCRIPTS / "tld3_actor_node.py",
+            "tld3": SCRIPTS / "deploy.py",
         }
         for controller, path in sources.items():
             text = path.read_text(encoding="utf-8")
