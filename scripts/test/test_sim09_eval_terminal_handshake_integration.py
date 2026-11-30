@@ -7,8 +7,8 @@ from types import SimpleNamespace as NS
 import numpy as np
 import pytest
 
-from terminal_authority_protocol import TerminalAuthorityProtocol
-from terminal_trainer_client import TerminalTrainerClient
+from core.episode_manager import TerminalAuthorityProtocol
+from core.episode_manager import TerminalTrainerClient
 from tld3_eval_node_sim09 import TLD3Simulation09EvaluationNode as Evaluator
 from core.reward import RewardConfig
 from core.dataset import AppendOnlyLedger

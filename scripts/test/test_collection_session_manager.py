@@ -9,7 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from collection_session_manager import CollectionSessionError, CollectionSessionManager, EpisodeReview
-from episode_handler_runtime import EpisodeHandler
+from core.episode_manager import EpisodeHandler
 from core.scenario_manager import CatalogAdapter, ScenarioHandler
 
 

@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from episode_terminal_contract import TerminalEvidence, classify_terminal
+from core.episode_manager import TerminalEvidence, classify_terminal
 
 
 def test_collision_wins_over_simultaneous_goal_and_flags_are_preserved():

@@ -36,7 +36,7 @@ from sensor_msgs.msg import LaserScan
 from laser_distance import LaserBuffer
 
 from qbot2e_sim.msg import QbotObservation
-from tld3_episode_manager import TLD3EpisodeManager
+from core.episode_manager import TLD3EpisodeManager
 from tld3_metrics import CsvSink, safe_mean
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
@@ -61,10 +61,10 @@ from frozen_c6_h9_replay import (
 from training_manager_training import TrainingManager
 from fixed_replay_mix import sample_fixed_mix
 from core.scenario_manager import ApprovedPoolSampler
-from terminal_episode_quarantine import EpisodeQuarantine
-from terminal_inspection import save_unverified_episode
-from terminal_trainer_client import TerminalTrainerClient
-from terminal_ros_handshake import TerminalRosHandshakeMixin
+from core.episode_manager import EpisodeQuarantine
+from core.episode_manager import save_unverified_episode
+from core.episode_manager import TerminalTrainerClient
+from core.episode_manager import TerminalRosHandshakeMixin
 from core.gazebo_interface import resolve_pose_source_lineage
 from dynamic_obstacle_evidence import DynamicPoseBuffer, publish_dynamic_velocity
 

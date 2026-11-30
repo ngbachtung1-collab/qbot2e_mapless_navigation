@@ -101,7 +101,7 @@ inference:
   training_note: Training uses exploration=True after replay/history warmup and otherwise uses the base
     action selector; evaluator repeats first observation and uses exploration=False.
 episode:
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
   terminal_predicate_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
   start_source: 'TLD3EpisodeManager._activate_episode: self._episode_active = True; self._publish_trial_event("TRIAL_START")'
   success_source: 'TLD3Simulation09EvaluationNode._on_observation: success = current_goal_distance <=
@@ -284,12 +284,12 @@ source_evidence:
   line: 7
   exact_source: 'command_topic: /cmd_vel'
 - binding: inference.publisher_owner
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
-  line: 306
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
+  line: 2044
   exact_source: self._command_publisher = self.create_publisher(Twist, self._command_topic, 10)
 - binding: episode.start_source
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
-  line: 1032
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
+  line: 3223
   exact_source: self._publish_trial_event("TRIAL_START")
 - binding: episode.success_source
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
@@ -305,16 +305,16 @@ source_evidence:
   line: 286
   exact_source: timeout = (step_index + 1) >= self._max_steps and not success and not collision
 - binding: episode.reset_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
-  line: 865
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
+  line: 2926
   exact_source: 'def _begin_episode_reset(self) -> None:'
 - binding: episode.terminal_event_function
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
-  line: 1144
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
+  line: 3486
   exact_source: self._publish_trial_event(outcome.upper())
 - binding: episode.event_topic
-  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
-  line: 115
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py
+  line: 1687
   exact_source: self.declare_parameter("trial_event_topic", "/qbot2e/trial_event")
 - binding: metrics.collector
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
@@ -336,7 +336,7 @@ verification:
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py: fbee61b73b0726de01a2bc612ea1336300416297fb97ab670f8e171938a5ab5d
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py: 0bdd60045a665d2597fbd295d6d0ecb22816a7121e96f10d71d6c65bf00ebfa2
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/replay_buffer.py: 6ca5abb5da17a4659dd5982a42dd03252333955e536e55dbc39af084bc62c8b5
-    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py: a83324944b36dc4a0f686e8d0b7c4fac25b4bf506f28276a32bba7452b3846db
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/episode_manager.py: 29af094afd2c69db64b85c8db3aaaec00fa9f9cccd6e9945f5165d207ebc1f90
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/test/test_tld3_td3.py: 199a7fbe7f2ea32b5cf300eeba6f6986376c6d210c3041501d8d30f8e1de69c4
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_training.yaml: c9cffd351b11d893ac474aadff0404ee03de9c92c0c537c0d0632e2910e5e286
     /home/tung/.ros/qbot2e_tld3/simulation_09/simulation_09_latest.pt: 7027b6453b02a48a70400c53799b3d49337c2c4da9b54b54f10b257b52147f99

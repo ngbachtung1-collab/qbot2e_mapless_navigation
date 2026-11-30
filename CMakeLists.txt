@@ -137,14 +137,7 @@ install(
     scripts/sim09_exploration_policy.py
     scripts/laser_distance.py
     scripts/sim09_step_evaluator.py
-    scripts/terminal_confirmation.py
-    scripts/terminal_episode_quarantine.py
     scripts/depth_pose_sync.py
-    scripts/terminal_authority.py
-    scripts/terminal_authority_protocol.py
-    scripts/terminal_trainer_client.py
-    scripts/terminal_ros_handshake.py
-    scripts/terminal_inspection.py
     scripts/sim09_expert_tick_authority.py
     scripts/collection_session_manager.py
     scripts/collection_session_runtime.py
@@ -156,17 +149,12 @@ install(
     scripts/training_manager_status.py
     scripts/training_observer_telemetry.py
     scripts/training_manager_facade.py
-    scripts/episode_handler_runtime.py
-    scripts/episode_readiness_gate.py
-    scripts/handler_session_coordinator.py
     scripts/observed_command_evidence.py
     scripts/episode_expert_gate.py
     scripts/episode_expert_action_binder.py
-    scripts/episode_terminal_contract.py
     scripts/sim09_handler_binding.py
     scripts/sim09_handler_trace_regression.py
     scripts/sim09_compound_collision_regression.py
-    scripts/sim09_handler_reset_authority.py
     scripts/sim09_validation_protocol.py
     dataset/transition_collection/filter_contract.py
     dataset/transition_collection/ledger_contract.py
@@ -175,6 +163,8 @@ install(
 )
 
 ament_python_install_package(core)
+ament_get_python_install_dir(QBOT_PYTHON_INSTALL_DIR)
+install(FILES scripts/planner_timing.py scripts/sim09_exploration_policy.py scripts/tld3_training_core.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
 
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

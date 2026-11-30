@@ -7,9 +7,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from episode_handler_runtime import (EpisodeHandler, EpisodeHandlerError, EpisodeState, KeyGate,
+from core.episode_manager import (EpisodeHandler, EpisodeHandlerError, EpisodeState, KeyGate,
                                      ObservationEvidence, ObservedCommandEvidence)
-from episode_terminal_contract import TerminalEvidence
+from core.episode_manager import TerminalEvidence
 from core.dataset import EpisodeArtifactError, reconstruct_history, verify_episode_artifacts
 from core.scenario_manager import ScenarioReady
 

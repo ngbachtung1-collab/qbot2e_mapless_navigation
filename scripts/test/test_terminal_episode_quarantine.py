@@ -2,8 +2,8 @@ from dataclasses import dataclass
 
 import pytest
 
-from terminal_confirmation import ReceiptConfirmation, TerminalConfirmationGate, TerminalNotice
-from terminal_episode_quarantine import EpisodeQuarantine
+from core.episode_manager import ReceiptConfirmation, TerminalConfirmationGate, TerminalNotice
+from core.episode_manager import EpisodeQuarantine
 
 
 @dataclass
@@ -87,7 +87,7 @@ def test_real_h9_replay_cannot_sample_unconfirmed_episode():
 def test_unverified_episode_is_persisted_without_pickle_or_replay_admission(tmp_path):
     import json
     import numpy as np
-    from terminal_inspection import save_unverified_episode
+    from core.episode_manager import save_unverified_episode
     from tld3_training_core import Transition as RealTransition
 
     state = np.zeros(22, dtype=np.float32)

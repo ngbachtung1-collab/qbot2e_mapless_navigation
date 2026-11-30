@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 from episode_expert_action_binder import EpisodeExpertActionBinder, ExpertActionBinding
-from episode_handler_runtime import EpisodeHandler, ObservationEvidence
+from core.episode_manager import EpisodeHandler, ObservationEvidence
 from expert_recorder_publishers import ExpertEpisodeRecorderBridge
 
 

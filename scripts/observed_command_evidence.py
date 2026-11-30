@@ -7,7 +7,7 @@ monotonic evidence object that the Episode Handler can bind to an action.
 
 from __future__ import annotations
 
-from episode_handler_runtime import ObservedCommandEvidence
+from core.episode_manager import ObservedCommandEvidence
 from teleop_preflight_recorder import parse_command
 
 

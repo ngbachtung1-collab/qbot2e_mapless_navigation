@@ -1,6 +1,6 @@
 import pytest
 
-from terminal_confirmation import (
+from core.episode_manager import (
     ReceiptConfirmation, TerminalConfirmationGate, TerminalNotice, TerminalNoticeProducer,
     TerminalReceipt,
 )

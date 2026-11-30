@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from core.scenario_manager import load_binding
-from sim09_handler_reset_authority import (
+from core.episode_manager import (
     Sim09HandlerAuthorityError,
     Sim09HandlerResetAuthority,
 )
@@ -107,7 +107,7 @@ def test_unverified_scene_never_arms_sensor_phase():
 
 
 def test_sim09_handler_path_disables_legacy_sampling_and_pose_batch():
-    source = (ROOT / "scripts/tld3_episode_manager.py").read_text(encoding="utf-8")
+    source = (ROOT / "core/episode_manager.py").read_text(encoding="utf-8")
     branch = source[source.index("def _begin_episode_reset"):source.index("def _begin_handler_episode_reset")]
     assert "if self._handler_reset_authority is not None:" in branch
     assert "self._begin_handler_episode_reset()" in branch
@@ -118,7 +118,7 @@ def test_sim09_handler_path_disables_legacy_sampling_and_pose_batch():
 
 
 def test_readiness_only_gate_precedes_episode_activation():
-    source = (ROOT / "scripts/tld3_episode_manager.py").read_text(encoding="utf-8")
+    source = (ROOT / "core/episode_manager.py").read_text(encoding="utf-8")
     housekeeping = source[source.index("def _housekeeping(self)"):source.index("def _periodic_reset_wait")]
     ready_index = housekeeping.index("if self._handler_readiness_only:")
     activation_index = housekeeping.index("self._activate_episode()")
@@ -128,7 +128,7 @@ def test_readiness_only_gate_precedes_episode_activation():
 
 
 def test_transition_capable_handler_requires_contact_enabled_world():
-    source = (ROOT / "scripts/tld3_episode_manager.py").read_text(encoding="utf-8")
+    source = (ROOT / "core/episode_manager.py").read_text(encoding="utf-8")
     assert "require_contact_system=not self._handler_readiness_only" in source
 
 
@@ -155,7 +155,7 @@ def test_sim09_observation_override_preserves_handler_readiness_side_effect():
 
 
 def test_holdout_purpose_is_bound_and_active_eval_is_narrowly_scoped():
-    source = (ROOT / "scripts/tld3_episode_manager.py").read_text(encoding="utf-8")
+    source = (ROOT / "core/episode_manager.py").read_text(encoding="utf-8")
     assert 'self.declare_parameter("handler_scenario_purpose", "PILOT")' in source
     assert "purpose=self._handler_scenario_purpose" in source
     assert 'self._runtime_label == "simulation-09-eval"' in source

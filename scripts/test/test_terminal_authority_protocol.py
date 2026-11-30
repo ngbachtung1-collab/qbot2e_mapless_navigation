@@ -2,8 +2,8 @@ from dataclasses import asdict
 
 import pytest
 
-from terminal_authority_protocol import TerminalAuthorityProtocol
-from terminal_confirmation import TerminalConfirmationGate, TerminalNotice
+from core.episode_manager import TerminalAuthorityProtocol
+from core.episode_manager import TerminalConfirmationGate, TerminalNotice
 from test_terminal_gazebo_goal import vector
 
 
@@ -45,7 +45,7 @@ def test_lost_messages_retry_before_new_scene_is_permitted():
     receipt = gate.receive(TerminalNotice(**notice_message["notice"]), now=2.2)
     confirmation = source.acknowledge(identity(receipt=asdict(receipt)), now=3.0)
     assert confirmation == source.poll(now=3.1)
-    from terminal_confirmation import ReceiptConfirmation, TerminalReceipt
+    from core.episode_manager import ReceiptConfirmation, TerminalReceipt
     body = confirmation["confirmation"]
     returned = body["receipt"]
     gate.confirm(ReceiptConfirmation(TerminalReceipt(TerminalNotice(**returned["notice"]),

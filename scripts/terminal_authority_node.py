@@ -23,7 +23,7 @@ from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 from std_msgs.msg import String
 
-from terminal_authority_protocol import TerminalAuthorityProtocol
+from core.episode_manager import TerminalAuthorityProtocol
 
 
 class TerminalAuthorityNode(Node):

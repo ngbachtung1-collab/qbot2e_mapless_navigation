@@ -1,7 +1,7 @@
 import pytest
 
-from terminal_authority_protocol import TerminalAuthorityProtocol
-from terminal_trainer_client import TerminalTrainerClient
+from core.episode_manager import TerminalAuthorityProtocol
+from core.episode_manager import TerminalTrainerClient
 from test_terminal_authority_protocol import arm
 from test_terminal_gazebo_goal import vector
 

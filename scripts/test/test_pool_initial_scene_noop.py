@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from core.scenario_manager import ApprovedPoolSampler
-from tld3_episode_manager import TLD3EpisodeManager
+from core.episode_manager import TLD3EpisodeManager
 
 
 class InitialPoolSceneNoopTest(unittest.TestCase):

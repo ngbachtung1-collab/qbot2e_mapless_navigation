@@ -28,7 +28,7 @@ from geometry_msgs.msg import Twist
 from rclpy.executors import ExternalShutdownException
 
 from qbot2e_sim.msg import QbotObservation
-from tld3_episode_manager import TLD3EpisodeManager, clamp
+from core.episode_manager import TLD3EpisodeManager, clamp
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
 from core.reward import RewardConfig, compute_reward

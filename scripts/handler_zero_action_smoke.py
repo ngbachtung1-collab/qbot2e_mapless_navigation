@@ -15,7 +15,7 @@ import rclpy
 from geometry_msgs.msg import Twist
 from std_msgs.msg import String
 
-from episode_handler_runtime import EpisodeState, ObservationEvidence
+from core.episode_manager import EpisodeState, ObservationEvidence
 from handler_readiness_smoke import HandlerReadinessSmoke, _stamp_ns
 from observed_command_evidence import ObservedCommandTracker
 from teleop_preflight_recorder import EventValidationError

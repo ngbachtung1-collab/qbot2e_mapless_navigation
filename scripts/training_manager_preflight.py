@@ -35,6 +35,7 @@ BASELINE_FILES = (
     "scripts/tld3_training_core.py",
     "core/reward.py",
     "scripts/tld3_episode_manager.py",
+    "core/episode_manager.py",
     "scripts/qbot_observation.py",
     "scripts/tld3_actor_node.py",
     "params/qbot2e_sim09_training.yaml",

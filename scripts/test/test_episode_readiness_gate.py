@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from episode_readiness_gate import EpisodeReadinessGate, ObservationSample, OdomSample, ReadinessGateError
+from core.episode_manager import EpisodeReadinessGate, ObservationSample, OdomSample, ReadinessGateError
 
 
 def _gate():

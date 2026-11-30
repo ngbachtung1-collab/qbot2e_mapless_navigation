@@ -25,8 +25,8 @@ from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPo
 from std_msgs.msg import String
 
 from qbot2e_sim.msg import QbotObservation
-from episode_handler_runtime import EpisodeHandler, EpisodeState, ObservationEvidence
-from episode_readiness_gate import EpisodeReadinessGate, ObservationSample, OdomSample, ReadinessGateError
+from core.episode_manager import EpisodeHandler, EpisodeState, ObservationEvidence
+from core.episode_manager import EpisodeReadinessGate, ObservationSample, OdomSample, ReadinessGateError
 from core.gazebo_interface import verify_materialized_pose_info
 from core.scenario_manager import load_s8_runtime_scenario
 from core.scenario_manager import combine_readiness_evidence

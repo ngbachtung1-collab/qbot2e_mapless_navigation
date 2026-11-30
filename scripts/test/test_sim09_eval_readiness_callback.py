@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from episode_readiness_gate import EpisodeReadinessGate, OdomSample
-from tld3_episode_manager import TLD3EpisodeManager
+from core.episode_manager import EpisodeReadinessGate, OdomSample
+from core.episode_manager import TLD3EpisodeManager
 from tld3_eval_node_sim09 import TLD3Simulation09EvaluationNode
 
 

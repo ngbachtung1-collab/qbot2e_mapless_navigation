@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from episode_handler_runtime import KeyGate
+from core.episode_manager import KeyGate
 from teleop_evidence import MOVEMENT_KEYS, TeleopEvidenceGate, TeleopEvidenceSnapshot
 from teleop_preflight_recorder import parse_event
 

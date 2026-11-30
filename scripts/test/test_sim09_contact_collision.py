@@ -36,7 +36,7 @@ def test_stale_contact_is_rejected_when_current_scene_geometry_is_clear():
 
 
 def test_sim09_subscribes_latches_stops_and_clears_contact_evidence():
-    source = (ROOT / "scripts/tld3_episode_manager.py").read_text(encoding="utf-8")
+    source = (ROOT / "core/episode_manager.py").read_text(encoding="utf-8")
     assert 'self.declare_parameter("contact_topic", "/qbot2e/contacts")' in source
     assert "self._on_contact_guarded" in source
     assert 'self._publish_stop("physical contact detected")' in source
@@ -50,7 +50,7 @@ def test_sim09_subscribes_latches_stops_and_clears_contact_evidence():
 def test_moving_contact_uses_timestamped_pose_not_obstacle_start_geometry():
     from types import SimpleNamespace as NS
     import pytest
-    from tld3_episode_manager import TLD3EpisodeManager
+    from core.episode_manager import TLD3EpisodeManager
 
     class Buffer:
         obstacle_name = 'O01'

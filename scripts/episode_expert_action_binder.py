@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from episode_expert_gate import EpisodeExpertGate
-from episode_handler_runtime import ActionTicket, EpisodeHandler
+from core.episode_manager import ActionTicket, EpisodeHandler
 from observed_command_evidence import ObservedCommandTracker
 
 

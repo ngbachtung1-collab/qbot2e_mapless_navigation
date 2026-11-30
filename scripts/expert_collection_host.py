@@ -23,7 +23,7 @@ from collection_session_manager import (
     ActiveCollectionEpisode, CollectionSessionManager, EpisodeReview,
 )
 from collection_session_runtime import CollectionSessionRuntime
-from episode_handler_runtime import EpisodeHandler
+from core.episode_manager import EpisodeHandler
 from core.scenario_manager import CatalogAdapter, ScenarioHandler, ScenarioHandlerError
 
 

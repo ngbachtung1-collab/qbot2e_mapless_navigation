@@ -6,8 +6,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from episode_handler_runtime import EpisodeHandler, EpisodeState
-from handler_session_coordinator import HandlerSessionCoordinator, HandlerSessionError
+from core.episode_manager import EpisodeHandler, EpisodeState
+from core.episode_manager import HandlerSessionCoordinator, HandlerSessionError
 from core.scenario_manager import CatalogAdapter, ScenarioHandler, ScenarioRequest
 
 

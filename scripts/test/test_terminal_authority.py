@@ -1,7 +1,7 @@
 import pytest
 
-from terminal_authority import TerminalAuthoritySession, TerminalCandidate
-from terminal_confirmation import TerminalConfirmationGate
+from core.episode_manager import TerminalAuthoritySession, TerminalCandidate
+from core.episode_manager import TerminalConfirmationGate
 from test_terminal_gazebo_goal import observer, vector
 
 

@@ -26,11 +26,11 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from qbot2e_sim.msg import QbotObservation
 from actor_mat_recorder import ActorMatRecorder
 from planner_timing import PlannerTimingPublisher
-from tld3_episode_manager import TLD3EpisodeManager
+from core.episode_manager import TLD3EpisodeManager
 from tld3_metrics import CsvSink
-from terminal_inspection import save_unverified_episode
-from terminal_ros_handshake import TerminalRosHandshakeMixin
-from terminal_trainer_client import TerminalTrainerClient
+from core.episode_manager import save_unverified_episode
+from core.episode_manager import TerminalRosHandshakeMixin
+from core.episode_manager import TerminalTrainerClient
 from core.dataset import AppendOnlyLedger
 from core.gazebo_interface import resolve_pose_source_lineage
 from core.td3 import TD3Config, TLD3Agent
