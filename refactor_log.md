@@ -47,6 +47,10 @@ The user-selected run's saved manifest and the actual current files agree for th
 
 These checksums identify the manifest and index inputs; they do not verify all referenced worlds, frozen source records, depth files or other transitive assets. Those still require inventory and independent backup. The current run manifest records 22 observation features, H9, v11 reward, 60% online replay, and obstacle-count schedule boundaries at 3,000 and 23,000 transitions; it is a saved run contract, not proof that a live session is currently running.
 
+Raw-depth reference check: for all 7,296 selected rows, the `raw_depth_frame_id_t` and `raw_depth_frame_id_tp1` values resolved in the session's `capture/depth_frames.jsonl`. All 254 indexes were present; the 14,592 row/frame bindings resolved to 13,843 unique stored payloads, each present and matching its recorded `stored_payload_sha256`. This checks stored compressed payload integrity, not decompressed content, other history-frame links, or every recording. Some metadata contains absolute paths; a relocated backup will need path and restore testing. All checks were read-only. `dataset/collection_runs` is approximately 3.3 GiB, `dataset/scenario_design` 128 MiB, and `dataset/collection_handoff` 131 MiB; preserve these along with the relevant `training_runs` files outside Git.
+
+History-frame follow-up: all 129,252 `history_source_observation_stamps_ns` entries in those selected rows resolved through exact epoch/timestamp observation bindings to depth-frame records. Their 29,567 unique stored payloads were present and matched `stored_payload_sha256`. The check detects conflicting frame mappings and payload hashes. It checks the compressed payloads only, not decompressed image content or unrelated recordings.
+
 ### CMake-installed scenario asset inventory
 
 SHA-256 and relative path, captured without modifying the assets:
