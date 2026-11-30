@@ -3223,3 +3223,729 @@ Static source expressions for ROS publishers, subscriptions, services, clients a
 - line 479: `self.create_subscription(String, '/qbot2e/terminal_authority/events', self._on_terminal_authority_event, terminal_qos)`
 - line 481: `self.create_timer(0.1, self._terminal_handshake_tick, clock=Clock(clock_type=ClockType.STEADY_TIME))`
 
+
+### A04 literal ROS node names
+
+Names passed as literal first arguments to superclass constructors; launch may override names and inherited/keyword/dynamic names need separate inspection. Sim09 trainer and evaluator names are recorded above.
+
+- `scripts/apf_controller.py:APFController` — `qbot_apf_controller`.
+- `scripts/autonomous_exploration_controller.py:AutonomousExplorationController` — `qbot2e_autonomous_exploration_controller`.
+- `scripts/depth_diagnostic.py:DepthDiagnostic` — `depth_diagnostic`.
+- `scripts/dwa_controller.py:DWAController` — `qbot_dwa_controller`.
+- `scripts/expert_episode_lifecycle_node.py:ExpertEpisodeLifecycleNode` — `qbot2e_expert_episode_lifecycle`.
+- `scripts/expert_recorder_publishers.py:ExpertRecorderRosPublisher` — `qbot2e_expert_recorder_publishers`.
+- `scripts/expert_transition_recorder.py:ExpertTransitionRecorder` — `qbot2e_expert_transition_recorder`.
+- `scripts/gbl_pool_switch_collision_probe.py:Probe` — `gbl_pool_switch_collision_probe`.
+- `scripts/handler_readiness_smoke.py:HandlerReadinessSmoke` — `qbot_handler_readiness_smoke`.
+- `scripts/live_depth_view.py:Viewer` — `qbot_live_depth_view`.
+- `scripts/metric_collector.py:MetricCollector` — `qbot_metric_collector`.
+- `scripts/qbot_observation.py:QbotObservationNode` — `qbot_observation`.
+- `scripts/raw_depth_capture.py:RawDepthCaptureNode` — `qbot2e_raw_depth_capture`.
+- `scripts/sim09_contact_terminal_probe.py:ContactTerminalProbe` — `qbot_sim09_contact_terminal_probe`.
+- `scripts/sim09_expert_step_authority_node.py:Sim09ExpertStepAuthorityNode` — `qbot2e_sim09_expert_step_authority`.
+- `scripts/teleop_preflight_recorder.py:TeleopPreflightRecorder` — `qbot2e_teleop_preflight_recorder`.
+- `scripts/terminal_authority_node.py:TerminalAuthorityNode` — `qbot_terminal_authority`.
+- `scripts/tld3_actor_node.py:TLD3ActorNode` — `qbot_tld3_actor`.
+
+### A04 CLI `--help` baseline
+
+The 34 top-level scripts found by the static argparse scan were run with `--help` in the isolated source workspace and all exited 0. No workflow or output-generating operation was invoked. Captured help below records the displayed interface; it does not guarantee side effects, defaults not shown by argparse, or shell wrapper behavior.
+
+**`scripts/autonomous_collection_host.py --help`**
+
+```text
+usage: autonomous_collection_host.py [-h]
+                                     [--scenario-manifest SCENARIO_MANIFEST]
+                                     [--materialization-index MATERIALIZATION_INDEX]
+                                     --artifact-root ARTIFACT_ROOT
+                                     --session-id SESSION_ID
+                                     (--scenario-instance-id SCENARIO_INSTANCE_ID | --selector-config-id SELECTOR_CONFIG_ID)
+                                     [--shadow-actor-checkpoint SHADOW_ACTOR_CHECKPOINT]
+                                     [--target TARGET] [--seed SEED]
+                                     [--max-episodes MAX_EPISODES]
+                                     [--startup-timeout-s STARTUP_TIMEOUT_S]
+                                     [--completion-timeout-s COMPLETION_TIMEOUT_S]
+                                     [--cancel-path CANCEL_PATH] [--gui]
+
+options:
+  -h, --help            show this help message and exit
+  --scenario-manifest SCENARIO_MANIFEST
+  --materialization-index MATERIALIZATION_INDEX
+  --artifact-root ARTIFACT_ROOT
+  --session-id SESSION_ID
+  --scenario-instance-id SCENARIO_INSTANCE_ID
+  --selector-config-id SELECTOR_CONFIG_ID
+  --shadow-actor-checkpoint SHADOW_ACTOR_CHECKPOINT
+  --target TARGET
+  --seed SEED
+  --max-episodes MAX_EPISODES
+  --startup-timeout-s STARTUP_TIMEOUT_S
+  --completion-timeout-s COMPLETION_TIMEOUT_S
+  --cancel-path CANCEL_PATH
+  --gui                 Show Gazebo rendering; controller remains autonomous.
+```
+
+**`scripts/autonomous_collection_operator.py --help`**
+
+```text
+usage: autonomous_collection_operator.py [-h] [--status]
+                                         [--artifact-root ARTIFACT_ROOT]
+                                         [--session-id SESSION_ID]
+                                         [--target TARGET]
+                                         [--scenario-manifest SCENARIO_MANIFEST]
+                                         [--materialization-index MATERIALIZATION_INDEX]
+                                         [--shadow-actor-checkpoint SHADOW_ACTOR_CHECKPOINT]
+                                         [--seed SEED]
+                                         [--startup-timeout-s STARTUP_TIMEOUT_S]
+                                         [--completion-timeout-s COMPLETION_TIMEOUT_S]
+                                         [--continuous]
+
+Run one reviewed autonomous GUI collection episode
+
+options:
+  -h, --help            show this help message and exit
+  --status              Show totals and next scenario without launching
+  --artifact-root ARTIFACT_ROOT
+  --session-id SESSION_ID
+  --target TARGET
+  --scenario-manifest SCENARIO_MANIFEST
+  --materialization-index MATERIALIZATION_INDEX
+  --shadow-actor-checkpoint SHADOW_ACTOR_CHECKPOINT
+                        optional trained H9 shadow actor; absent proposals are
+                        recorded explicitly
+  --seed SEED
+  --startup-timeout-s STARTUP_TIMEOUT_S
+  --completion-timeout-s COMPLETION_TIMEOUT_S
+  --continuous          advance to the next scene after each successful
+                        episode
+```
+
+**`scripts/build_threshold_laser_handoff.py --help`**
+
+```text
+usage: build_threshold_laser_handoff.py [-h] [--output-dir OUTPUT_DIR]
+                                        [--reward-version {sim09_threshold_laser_v2,sim09_threshold_laser_v3,sim09_threshold_laser_v4,sim09_threshold_laser_v5,sim09_threshold_laser_v6,sim09_threshold_laser_v7,sim09_threshold_laser_v8,sim09_threshold_laser_v9,sim09_threshold_laser_v10,sim09_threshold_laser_v11}]
+
+Build a hash-bound 0.30 m replay handoff from the post-reset source banks.
+Only derived indexes and rewards are written. Original collection rows and
+their recorded reward metadata are never changed.
+
+options:
+  -h, --help            show this help message and exit
+  --output-dir OUTPUT_DIR
+  --reward-version {sim09_threshold_laser_v2,sim09_threshold_laser_v3,sim09_threshold_laser_v4,sim09_threshold_laser_v5,sim09_threshold_laser_v6,sim09_threshold_laser_v7,sim09_threshold_laser_v8,sim09_threshold_laser_v9,sim09_threshold_laser_v10,sim09_threshold_laser_v11}
+```
+
+**`scripts/collection_handoff.py --help`**
+
+```text
+usage: collection_handoff.py [-h] --collection-root COLLECTION_ROOT
+                             --depth-links DEPTH_LINKS --output OUTPUT
+
+Build verified C6 collection handoff indexes
+
+options:
+  -h, --help            show this help message and exit
+  --collection-root COLLECTION_ROOT
+  --depth-links DEPTH_LINKS
+  --output OUTPUT
+```
+
+**`scripts/create_autonomous_v11_pool.py --help`**
+
+```text
+usage: create_autonomous_v11_pool.py [-h] --source-manifest SOURCE_MANIFEST
+                                     --output-manifest OUTPUT_MANIFEST
+                                     --audit-path AUDIT_PATH
+                                     [--exclude EXCLUDE]
+
+options:
+  -h, --help            show this help message and exit
+  --source-manifest SOURCE_MANIFEST
+  --output-manifest OUTPUT_MANIFEST
+  --audit-path AUDIT_PATH
+  --exclude EXCLUDE
+```
+
+**`scripts/create_reused_start_goal_pair.py --help`**
+
+```text
+usage: create_reused_start_goal_pair.py [-h] --source-manifest SOURCE_MANIFEST
+                                        --obstacle-source OBSTACLE_SOURCE
+                                        --pose-source POSE_SOURCE --out OUT
+
+options:
+  -h, --help            show this help message and exit
+  --source-manifest SOURCE_MANIFEST
+  --obstacle-source OBSTACLE_SOURCE
+  --pose-source POSE_SOURCE
+  --out OUT
+```
+
+**`scripts/derive_c6_simple_static_rewards.py --help`**
+
+```text
+usage: derive_c6_simple_static_rewards.py [-h] --project-root PROJECT_ROOT
+                                          --exact-inclusion EXACT_INCLUSION
+                                          --output OUTPUT --summary SUMMARY
+
+options:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+  --exact-inclusion EXACT_INCLUSION
+  --output OUTPUT
+  --summary SUMMARY
+```
+
+**`scripts/expert_collection_host.py --help`**
+
+```text
+usage: expert_collection_host.py [-h] --scenario-manifest SCENARIO_MANIFEST
+                                 --materialization-index MATERIALIZATION_INDEX
+                                 --artifact-root ARTIFACT_ROOT --review-root
+                                 REVIEW_ROOT --session-id SESSION_ID
+                                 [--target TARGET]
+                                 (--selector-config-id SELECTOR_CONFIG_ID | --scenario-instance-id SCENARIO_INSTANCE_ID)
+                                 [--seed SEED] [--max-episodes MAX_EPISODES]
+                                 [--startup-timeout-s STARTUP_TIMEOUT_S]
+                                 [--review-timeout-s REVIEW_TIMEOUT_S]
+                                 [--cancel-path CANCEL_PATH] [--headless]
+
+Run a bounded serial expert collection host.
+
+options:
+  -h, --help            show this help message and exit
+  --scenario-manifest SCENARIO_MANIFEST
+  --materialization-index MATERIALIZATION_INDEX
+  --artifact-root ARTIFACT_ROOT
+  --review-root REVIEW_ROOT
+  --session-id SESSION_ID
+  --target TARGET
+  --selector-config-id SELECTOR_CONFIG_ID
+  --scenario-instance-id SCENARIO_INSTANCE_ID
+                        Explicit certified TRAIN_POOL scene for a bounded
+                        operator session.
+  --seed SEED           Used only by seeded selection; recorded for a bounded
+                        exact-ID session.
+  --max-episodes MAX_EPISODES
+                        Bounded by default; never starts quota-scale
+                        collection implicitly.
+  --startup-timeout-s STARTUP_TIMEOUT_S
+  --review-timeout-s REVIEW_TIMEOUT_S
+  --cancel-path CANCEL_PATH
+                        Optional operator-owned file whose presence aborts and
+                        tears down this session.
+  --headless
+```
+
+**`scripts/expert_collection_operator.py --help`**
+
+```text
+usage: expert_collection_operator.py [-h]
+                                     [--scenario-manifest SCENARIO_MANIFEST]
+                                     [--materialization-index MATERIALIZATION_INDEX]
+                                     [--artifact-root ARTIFACT_ROOT]
+                                     [--progress PROGRESS]
+                                     [--source-scenario-prefix SOURCE_SCENARIO_PREFIX]
+                                     [--repeat-approved-scenarios]
+                                     [--repeat-skipped-scenarios]
+                                     [--approved-scenes-once]
+                                     [--start-scenario-instance-id START_SCENARIO_INSTANCE_ID]
+                                     [--target TARGET]
+                                     [--startup-timeout-s STARTUP_TIMEOUT_S]
+
+Interactive one-scene expert collection command
+
+options:
+  -h, --help            show this help message and exit
+  --scenario-manifest SCENARIO_MANIFEST
+  --materialization-index MATERIALIZATION_INDEX
+  --artifact-root ARTIFACT_ROOT
+  --progress PROGRESS
+  --source-scenario-prefix SOURCE_SCENARIO_PREFIX
+                        limit selection to TRAIN_POOL rows whose
+                        source_scenario_id starts with this prefix
+  --repeat-approved-scenarios
+                        cycle through selected TRAIN_POOL scenes until the
+                        transition target is reached
+  --repeat-skipped-scenarios
+                        allow skipped TRAIN_POOL scenes to be selected again
+  --approved-scenes-once
+                        visit previously approved TRAIN_POOL scenes once in
+                        manifest order, then stop
+  --start-scenario-instance-id START_SCENARIO_INSTANCE_ID
+                        start the filtered scene queue at this exact instance
+                        ID
+  --target TARGET
+  --startup-timeout-s STARTUP_TIMEOUT_S
+```
+
+**`scripts/export_actor_onnx.py --help`**
+
+```text
+usage: export_actor_onnx.py [-h] [--checkpoint CHECKPOINT]
+                            [--training-config TRAINING_CONFIG]
+                            [--output OUTPUT]
+
+Export the trained simulation_09 TLD3 actor to ONNX. The exported graph
+accepts a complete observation history and returns only the normalized action.
+Conversion to physical linear/angular velocity remains the responsibility of
+the deployment runtime.
+
+options:
+  -h, --help            show this help message and exit
+  --checkpoint CHECKPOINT
+  --training-config TRAINING_CONFIG
+  --output OUTPUT
+```
+
+**`scripts/fixed_s8_transition_pilot_validate.py --help`**
+
+```text
+usage: fixed_s8_transition_pilot_validate.py [-h] --ledger LEDGER
+                                             --observations OBSERVATIONS
+                                             --depth-frames DEPTH_FRAMES
+                                             --manifest MANIFEST
+                                             --materialization-index
+                                             MATERIALIZATION_INDEX
+                                             --scenario-instance-id
+                                             SCENARIO_INSTANCE_ID --world
+                                             WORLD [--output OUTPUT]
+
+Validate one future fixed-S8 transition pilot
+
+options:
+  -h, --help            show this help message and exit
+  --ledger LEDGER
+  --observations OBSERVATIONS
+  --depth-frames DEPTH_FRAMES
+  --manifest MANIFEST
+  --materialization-index MATERIALIZATION_INDEX
+  --scenario-instance-id SCENARIO_INSTANCE_ID
+  --world WORLD
+  --output OUTPUT
+```
+
+**`scripts/four_obstacle_validation_split.py --help`**
+
+```text
+usage: four_obstacle_validation_split.py [-h] {split,restore}
+
+positional arguments:
+  {split,restore}
+
+options:
+  -h, --help       show this help message and exit
+```
+
+**`scripts/gbl_pool_switch_collision_probe.py --help`**
+
+```text
+usage: gbl_pool_switch_collision_probe.py [-h] [--gui] --output OUTPUT
+                                          [--drive-timeout-s DRIVE_TIMEOUT_S]
+
+One GUI-only Gazebo scene-replacement and base-contact probe. No TLD3 process,
+training updates, replay, or collection are started. The probe loads the
+existing approved bootstrap world, replaces O01 with the staged GBL model
+through the same Gazebo create/remove services used by the pool handler, then
+drives the robot slowly into that model and records the bridged contact.
+
+options:
+  -h, --help            show this help message and exit
+  --gui                 show the Gazebo GUI
+  --output OUTPUT
+  --drive-timeout-s DRIVE_TIMEOUT_S
+```
+
+**`scripts/h9_training_readiness.py --help`**
+
+```text
+usage: h9_training_readiness.py [-h] --integration-state INTEGRATION_STATE
+                                [--quota-summary QUOTA_SUMMARY]
+                                [--handoff-manifest HANDOFF_MANIFEST]
+                                [--authorized]
+
+options:
+  -h, --help            show this help message and exit
+  --integration-state INTEGRATION_STATE
+  --quota-summary QUOTA_SUMMARY
+  --handoff-manifest HANDOFF_MANIFEST
+  --authorized
+```
+
+**`scripts/inspect_terminal_handshake.py --help`**
+
+```text
+usage: inspect_terminal_handshake.py [-h] [--episode-id EPISODE_ID]
+                                     run_or_metrics_directory
+
+Inspect the GOAL/COLLISION/TIMEOUT confirmation record for a Sim09 episode.
+
+positional arguments:
+  run_or_metrics_directory
+
+options:
+  -h, --help            show this help message and exit
+  --episode-id EPISODE_ID
+                        show only this episode
+```
+
+**`scripts/manage_scenario_pools.py --help`**
+
+```text
+usage: manage_scenario_pools.py [-h]
+                                {status,list,validation,training,restore-all,preview,stop,review,review-status,select,skip}
+                                [items ...]
+
+Select validation scenes from a recoverable, hash-bound total scenario pool.
+
+positional arguments:
+  {status,list,validation,training,restore-all,preview,stop,review,review-status,select,skip}
+  items
+
+options:
+  -h, --help            show this help message and exit
+```
+
+**`scripts/metric_aggregator.py --help`**
+
+```text
+usage: metric_aggregator.py [-h] [--output-json OUTPUT_JSON]
+                            trial_csv planner_timing_csv
+
+Validate and aggregate shared QBot trial and planner metrics.
+
+positional arguments:
+  trial_csv
+  planner_timing_csv
+
+options:
+  -h, --help            show this help message and exit
+  --output-json OUTPUT_JSON
+```
+
+**`scripts/plot_existing_expert_trajectories.py --help`**
+
+```text
+usage: plot_existing_expert_trajectories.py [-h] --artifact-root ARTIFACT_ROOT
+                                            --out-dir OUT_DIR
+                                            [--scenario-manifest SCENARIO_MANIFEST]
+                                            [--limit LIMIT]
+
+Read-only plots for already-recorded expert trajectories. The expert recorder
+does not save robot poses. This utility reconstructs a *goal-inverted
+estimate* from the saved 22-D observation stream. It never launches
+ROS/Gazebo, writes to a collection directory, or modifies replay data. When an
+exact scenario manifest match exists, it overlays the declared obstacle
+geometry by assuming the first observed pose is the declared start. That is
+useful for visual review, but is visibly labelled as an assumption, not a
+measured world-pose alignment.
+
+options:
+  -h, --help            show this help message and exit
+  --artifact-root ARTIFACT_ROOT
+  --out-dir OUT_DIR     output directory; must not be inside artifact root
+  --scenario-manifest SCENARIO_MANIFEST
+  --limit LIMIT         maximum sessions (0 means all)
+```
+
+**`scripts/prepare_gbl_mixed_handoff.py --help`**
+
+```text
+usage: prepare_gbl_mixed_handoff.py [-h] --active-manifest ACTIVE_MANIFEST
+                                    --active-index ACTIVE_INDEX --candidates
+                                    CANDIDATES --partitions PARTITIONS
+                                    --staged-index STAGED_INDEX --output
+                                    OUTPUT [--approve-requested-scenes]
+                                    [--geometry-evidence GEOMETRY_EVIDENCE]
+                                    [--depth-evidence DEPTH_EVIDENCE]
+                                    [--detour-summary DETOUR_SUMMARY]
+                                    [--contact-probe CONTACT_PROBE]
+
+Prepare a versioned merged catalog without changing the active handoff. By
+default, new rows stay pending review. ``--approve-requested-scenes`` may be
+used when the owner has explicitly requested their inclusion, and only after
+the geometry, Gazebo, depth, and route evidence gates are present.
+
+options:
+  -h, --help            show this help message and exit
+  --active-manifest ACTIVE_MANIFEST
+  --active-index ACTIVE_INDEX
+  --candidates CANDIDATES
+  --partitions PARTITIONS
+  --staged-index STAGED_INDEX
+  --output OUTPUT
+  --approve-requested-scenes
+                        apply the owner's explicit inclusion request after
+                        evidence gates pass
+  --geometry-evidence GEOMETRY_EVIDENCE
+  --depth-evidence DEPTH_EVIDENCE
+  --detour-summary DETOUR_SUMMARY
+  --contact-probe CONTACT_PROBE
+```
+
+**`scripts/run_sim09_training.py --help`**
+
+```text
+usage: run_sim09_training.py [-h] [--resume RESUME] [--gbl-pool-transfer]
+                             [--acknowledge-unverified] [--gbl-bank-transfer]
+                             [--fresh-laser-replay] [--dry-run]
+
+Prepare and launch a GUI Sim09 training continuation in a new run folder.
+
+options:
+  -h, --help            show this help message and exit
+  --resume RESUME       continue from checkpoint.pt and replay.npz in a prior
+                        session folder
+  --gbl-pool-transfer   use the approved GBL mixed catalog, a seed-matched
+                        bootstrap world, and fresh online replay
+  --acknowledge-unverified
+                        after inspecting unverified episodes, resume from the
+                        last saved checkpoint
+  --gbl-bank-transfer   use the frozen expert bank including the new GBL
+                        demonstrations with fresh online replay
+  --fresh-laser-replay  explicitly use only fresh online replay instead of the
+                        verified reward handoff
+  --dry-run             check inputs and CUDA without starting training
+```
+
+**`scripts/sim09_checkpoint_compatibility.py --help`**
+
+```text
+usage: sim09_checkpoint_compatibility.py [-h]
+                                         [--history-length HISTORY_LENGTH]
+                                         [--linear-speed-mps LINEAR_SPEED_MPS]
+                                         [--angular-speed-radps ANGULAR_SPEED_RADPS]
+                                         [--allow-untrained]
+                                         [--allow-actor-angular-saturation]
+                                         checkpoint
+
+positional arguments:
+  checkpoint
+
+options:
+  -h, --help            show this help message and exit
+  --history-length HISTORY_LENGTH
+  --linear-speed-mps LINEAR_SPEED_MPS
+  --angular-speed-radps ANGULAR_SPEED_RADPS
+  --allow-untrained
+  --allow-actor-angular-saturation
+                        preserve a narrower trained actor turn range inside
+                        the Sim09 range
+```
+
+**`scripts/sim09_compound_collision_regression.py --help`**
+
+```text
+usage: sim09_compound_collision_regression.py [-h] [--root ROOT]
+                                              [--output OUTPUT]
+
+options:
+  -h, --help       show this help message and exit
+  --root ROOT
+  --output OUTPUT
+```
+
+**`scripts/sim09_handler_trace_regression.py --help`**
+
+```text
+usage: sim09_handler_trace_regression.py [-h] [--root ROOT]
+                                         --scenario-instance-id
+                                         SCENARIO_INSTANCE_ID
+                                         [--output OUTPUT]
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT
+  --scenario-instance-id SCENARIO_INSTANCE_ID
+  --output OUTPUT
+```
+
+**`scripts/sim09_validation_preflight.py --help`**
+
+```text
+usage: sim09_validation_preflight.py [-h] --protocol PROTOCOL --panel
+                                     {quick,full_validation,final_test}
+                                     --scenario-instance-id
+                                     SCENARIO_INSTANCE_ID
+                                     [--materialization-index MATERIALIZATION_INDEX]
+                                     [--handoff-index HANDOFF_INDEX]
+                                     --checkpoint CHECKPOINT [--world WORLD]
+                                     [--allow-final-test] [--skip-checkpoint]
+
+options:
+  -h, --help            show this help message and exit
+  --protocol PROTOCOL
+  --panel {quick,full_validation,final_test}
+  --scenario-instance-id SCENARIO_INSTANCE_ID
+  --materialization-index MATERIALIZATION_INDEX
+  --handoff-index HANDOFF_INDEX
+  --checkpoint CHECKPOINT
+  --world WORLD
+  --allow-final-test
+  --skip-checkpoint
+```
+
+**`scripts/teleop_mapping_validate.py --help`**
+
+```text
+usage: teleop_mapping_validate.py [-h] --ledger LEDGER [--output OUTPUT]
+
+Certify the installed Gazebo Teleop mapping from immutable observer evidence.
+This is an offline reader. It never sends commands, starts Gazebo, or creates
+replay entries. It deliberately reports the mapping it observed instead of
+hard-coding a presumed keyboard layout.
+
+options:
+  -h, --help       show this help message and exit
+  --ledger LEDGER
+  --output OUTPUT
+```
+
+**`scripts/teleop_preflight_validate.py --help`**
+
+```text
+usage: teleop_preflight_validate.py [-h] --ledger LEDGER [--output OUTPUT]
+
+Validate a TM2 manual teleop preflight evidence ledger without replay use.
+
+options:
+  -h, --help       show this help message and exit
+  --ledger LEDGER
+  --output OUTPUT
+```
+
+**`scripts/tld3_dashboard_sim09.py --help`**
+
+```text
+usage: tld3_dashboard_sim09.py [-h] [--data-dir DATA_DIR] [--host HOST]
+                               [--port PORT] [--refresh-ms REFRESH_MS]
+
+options:
+  -h, --help            show this help message and exit
+  --data-dir DATA_DIR
+  --host HOST
+  --port PORT
+  --refresh-ms REFRESH_MS
+```
+
+**`scripts/tld3_plot_analysis_sim09.py --help`**
+
+```text
+usage: tld3_plot_analysis_sim09.py [-h] [--data-dir DATA_DIR]
+                                   [--rolling-window ROLLING_WINDOW]
+                                   [--trajectory-episode TRAJECTORY_EPISODE]
+
+options:
+  -h, --help            show this help message and exit
+  --data-dir DATA_DIR   Directory containing simulation_09 CSV files.
+  --rolling-window ROLLING_WINDOW
+  --trajectory-episode TRAJECTORY_EPISODE
+                        Training episode id to draw, or 'last'.
+```
+
+**`scripts/tld3_training_observer.py --help`**
+
+```text
+usage: tld3_training_observer.py [-h] [--data-dir DATA_DIR]
+                                 [--refresh-seconds REFRESH_SECONDS]
+                                 [--window WINDOW] [--max-rows MAX_ROWS]
+                                 [--family FAMILY] [--once] [--headless]
+                                 [--save SAVE]
+                                 [--gui-backend {auto,TkAgg,QtAgg}]
+
+Read-only live Matplotlib dashboard for native Sim09 TLD3 metrics. This
+process only tails CSV files. It does not import ROS, PyTorch, Gazebo, or any
+controller code, and cannot mutate replay, training, or robot commands.
+
+options:
+  -h, --help            show this help message and exit
+  --data-dir DATA_DIR
+  --refresh-seconds REFRESH_SECONDS
+  --window WINDOW
+  --max-rows MAX_ROWS
+  --family FAMILY
+  --once
+  --headless
+  --save SAVE
+  --gui-backend {auto,TkAgg,QtAgg}
+```
+
+**`scripts/training_manager_preflight.py --help`**
+
+```text
+usage: training_manager_preflight.py [-h] --output OUTPUT
+
+Create the TM0 source-binding and baseline-regression evidence bundle. This
+tool is deliberately read-only with respect to the production trainer. It
+records what is present in this checkout and runs a small deterministic H9 TD3
+fixture; it does not start ROS, Gazebo, collection, or training.
+
+options:
+  -h, --help       show this help message and exit
+  --output OUTPUT
+```
+
+**`scripts/unified_capture_finalize.py --help`**
+
+```text
+usage: unified_capture_finalize.py [-h] --ledger LEDGER --observations
+                                   OBSERVATIONS --out OUT
+
+Finalize exact Level-A/raw-depth links
+
+options:
+  -h, --help            show this help message and exit
+  --ledger LEDGER
+  --observations OBSERVATIONS
+  --out OUT
+```
+
+**`scripts/unified_collection_dry_run.py --help`**
+
+```text
+usage: unified_collection_dry_run.py [-h] --output OUTPUT
+
+Run synthetic unified collection walkthrough
+
+options:
+  -h, --help       show this help message and exit
+  --output OUTPUT
+```
+
+**`scripts/unified_traceability_links.py --help`**
+
+```text
+usage: unified_traceability_links.py [-h] --ledger LEDGER --observations
+                                     OBSERVATIONS --output OUTPUT
+
+options:
+  -h, --help            show this help message and exit
+  --ledger LEDGER
+  --observations OBSERVATIONS
+  --output OUTPUT
+```
+
+**`scripts/validation_checklist_tracker.py --help`**
+
+```text
+usage: validation_checklist_tracker.py [-h] --checklist CHECKLIST
+                                       [--state STATE]
+                                       {init,show,set} ...
+
+Track evidence-backed progress for a Markdown validation checklist. The
+checklist is treated as read-only input. Runtime state is written to a
+separate JSON file so checking an item never silently edits the approved text.
+
+positional arguments:
+  {init,show,set}
+    init                Create or synchronize the tracker
+    show                Synchronize and display current state
+    set                 Update one item by ordinal or stable ID
+
+options:
+  -h, --help            show this help message and exit
+  --checklist CHECKLIST
+                        Read-only Markdown checklist
+  --state STATE         Separate JSON tracker file
+```
