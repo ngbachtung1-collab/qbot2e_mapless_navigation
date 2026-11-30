@@ -59,7 +59,7 @@ from frozen_c6_h9_replay import (
     natural_frozen_sampler_config,
 )
 from core.training import TrainingManager
-from fixed_replay_mix import sample_fixed_mix
+from core.replay_buffer import sample_fixed_mix
 from core.scenario_manager import ApprovedPoolSampler
 from core.episode_manager import EpisodeQuarantine
 from core.episode_manager import save_unverified_episode
