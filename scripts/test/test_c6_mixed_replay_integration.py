@@ -13,7 +13,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from core.replay_buffer import sample_fixed_mix
-from frozen_c6_h9_replay import FrozenC6H9Replay
+from core.replay_buffer import FrozenC6H9Replay
 from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent

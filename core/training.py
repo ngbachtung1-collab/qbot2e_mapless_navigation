@@ -914,7 +914,7 @@ def prepare_threshold_laser(args: argparse.Namespace, config: dict) -> None:
     inclusion = THRESHOLD_LASER_HANDOFF / "exact_inclusion.jsonl"
     rewards = THRESHOLD_LASER_HANDOFF / "reward_relabel.jsonl"
     if use_frozen:
-        from frozen_c6_h9_replay import FrozenC6H9Replay
+        from core.replay_buffer import FrozenC6H9Replay
         replay = FrozenC6H9Replay.from_handoff(
             project_root=ROOT, exact_inclusion_path=inclusion, derived_reward_path=rewards,
             history_length=int(settings["history_length"]), reward_version=str(settings["reward_mode"]))

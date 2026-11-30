@@ -54,7 +54,7 @@ from core.scenario_manager import (
     require_binding,
 )
 from sim09_checkpoint_compatibility import inspect_checkpoint
-from frozen_c6_h9_replay import (
+from core.replay_buffer import (
     FrozenC6H9Replay,
     natural_frozen_sampler_config,
 )

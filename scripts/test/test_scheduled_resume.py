@@ -169,7 +169,7 @@ Trainer._save_training_state(n)
 
 def test_fresh_launcher_targets_mixed_pool_without_starting_process(tmp_path, monkeypatch):
     import yaml
-    from frozen_c6_h9_replay import FrozenC6H9Replay
+    from core.replay_buffer import FrozenC6H9Replay
     config = yaml.safe_load((launcher.ROOT/'params/qbot2e_sim09_training.yaml').read_text())
     args = SimpleNamespace(resume=None, gbl_bank_transfer=False, gbl_pool_transfer=False,
         fresh_laser_replay=False, acknowledge_unverified=False, dry_run=False)

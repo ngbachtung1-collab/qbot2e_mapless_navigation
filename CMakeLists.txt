@@ -128,7 +128,6 @@ install(
     scripts/sim09_checkpoint_compatibility.py
     scripts/autonomous_collection_host.py
     scripts/sim09_step_evaluator.py
-    scripts/frozen_c6_h9_replay.py
     scripts/sim09_handler_binding.py
     scripts/sim09_handler_trace_regression.py
     scripts/sim09_compound_collision_regression.py
