@@ -89,11 +89,9 @@ install(
     scripts/tld3_training_observer.py
     scripts/training_manager_preflight.py
     scripts/teleop_preflight_recorder.py
-    scripts/validation_checklist_tracker.py
     scripts/sim09_validation_preflight.py
     scripts/fixed_s8_transition_pilot_validate.py
     scripts/collection_handoff.py
-    scripts/unified_collection_dry_run.py
     scripts/expert_transition_recorder.py
     scripts/handler_readiness_smoke.py
     scripts/handler_zero_action_smoke.py
@@ -140,6 +138,9 @@ install(
 
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_preflight_validate.py)
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_mapping_validate.py)
+
+install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME validation_checklist_tracker.py)
+install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_collection_dry_run.py)
 
 ament_python_install_package(core)
 ament_get_python_install_dir(QBOT_PYTHON_INSTALL_DIR)

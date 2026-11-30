@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Offline dataset walkthrough and checklist inspection commands."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+CHECKBOX = re.compile('^\\s*-\\s*\\[([ xX])\\]\\s+(.+?)\\s*$')
+
+HEADING = re.compile('^(#{1,6})\\s+(.+?)\\s*$')
+
+STATUSES = ('NOT_STARTED', 'READY', 'RUNNING', 'PASS', 'BLOCKED', 'FAIL', 'NOT_APPLICABLE')
+
+def now_utc() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+def item_id(section: str, text: str) -> str:
+    digest = hashlib.sha256(f'{section}\n{text}'.encode('utf-8')).hexdigest()[:12]
+    return f'check-{digest}'
+
+def parse_checklist(path: Path) -> tuple[str, list[dict[str, Any]]]:
+    raw = path.read_bytes()
+    section = 'Unsectioned'
+    items: list[dict[str, Any]] = []
+    for line_number, line in enumerate(raw.decode('utf-8').splitlines(), start=1):
+        heading = HEADING.match(line)
+        if heading:
+            section = heading.group(2)
+            continue
+        checkbox = CHECKBOX.match(line)
+        if not checkbox:
+            continue
+        text = checkbox.group(2)
+        items.append({'id': item_id(section, text), 'ordinal': len(items) + 1, 'section': section, 'text': text, 'source_line': line_number, 'source_checked': checkbox.group(1).lower() == 'x'})
+    if not items:
+        raise ValueError(f'no Markdown checklist items found in {path}')
+    return (sha256_bytes(raw), items)
+
+def load_state(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    value = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(value, dict) or value.get('schema_version') != 'validation-checklist-tracker-v1':
+        raise ValueError(f'unsupported or invalid state file: {path}')
+    return value
+
+def synchronize(checklist: Path, state_path: Path) -> dict[str, Any]:
+    source_hash, parsed = parse_checklist(checklist)
+    previous = load_state(state_path)
+    previous_items = {item['id']: item for item in previous.get('items', [])}
+    synchronized = []
+    for source in parsed:
+        old = previous_items.get(source['id'], {})
+        synchronized.append({**source, 'status': old.get('status', 'NOT_STARTED'), 'notes': list(old.get('notes', [])), 'evidence': list(old.get('evidence', [])), 'operator': old.get('operator'), 'updated_at': old.get('updated_at')})
+    return {'schema_version': 'validation-checklist-tracker-v1', 'checklist_path': str(checklist.resolve()), 'checklist_sha256': source_hash, 'synchronized_at': now_utc(), 'items': synchronized}
+
+def atomic_write(path: Path, value: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(value, indent=2, sort_keys=True) + '\n'
+    descriptor, temporary = tempfile.mkstemp(prefix=f'.{path.name}.', dir=path.parent)
+    try:
+        with os.fdopen(descriptor, 'w', encoding='utf-8') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+
+def resolve_item(state: dict[str, Any], selector: str) -> dict[str, Any]:
+    for item in state['items']:
+        if selector == item['id'] or (selector.isdigit() and int(selector) == item['ordinal']):
+            return item
+    raise ValueError(f'unknown checklist item: {selector}')
+
+def print_summary(state: dict[str, Any], as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(state, indent=2, sort_keys=True))
+        return
+    counts = {status: 0 for status in STATUSES}
+    for item in state['items']:
+        counts[item['status']] += 1
+        evidence_count = len(item['evidence'])
+        print(f'{item['ordinal']:>2}  {item['status']:<14}  {item['section']} :: {item['text']}  [evidence={evidence_count}]')
+    print('\nSummary: ' + ', '.join((f'{name}={count}' for name, count in counts.items() if count)))
+    print(f'Checklist SHA-256: {state['checklist_sha256']}')
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--checklist', type=Path, required=True, help='Read-only Markdown checklist')
+    parser.add_argument('--state', type=Path, default=Path('validation_artifacts/validation_checklist_state.json'), help='Separate JSON tracker file')
+    subparsers = parser.add_subparsers(dest='command', required=True)
+    subparsers.add_parser('init', help='Create or synchronize the tracker')
+    show = subparsers.add_parser('show', help='Synchronize and display current state')
+    show.add_argument('--json', action='store_true')
+    update = subparsers.add_parser('set', help='Update one item by ordinal or stable ID')
+    update.add_argument('--item', required=True)
+    update.add_argument('--status', choices=STATUSES, required=True)
+    update.add_argument('--note', action='append', default=[])
+    update.add_argument('--evidence', action='append', default=[])
+    update.add_argument('--operator')
+    return parser
+
+def checklist_main() -> None:
+    args = build_parser().parse_args()
+    state = synchronize(args.checklist, args.state)
+    if args.command == 'set':
+        item = resolve_item(state, args.item)
+        item['status'] = args.status
+        item['notes'].extend(args.note)
+        item['evidence'].extend(args.evidence)
+        if args.operator is not None:
+            item['operator'] = args.operator
+        item['updated_at'] = now_utc()
+    atomic_write(args.state, state)
+    print_summary(state, getattr(args, 'json', False))
+
+SCENARIO = {'scenario_instance_id': 'SYNTHETIC_DRY_RUN_ONLY', 'scenario_source_id': 'SYNTHETIC_S001', 'scenario_family_id': 'SYNTHETIC_OPEN_GOAL', 'configuration_hash': '0' * 64, 'source_epoch_id': 'default'}
+
+NO_ACTOR = {'actor_output_status': 'ACTOR_NOT_AVAILABLE', 'actor_pre_noise_proposal': None, 'actor_missing_reason': 'SYNTHETIC_DRY_RUN_NO_CHECKPOINT'}
+
+def _event(sequence: int, kind: str, key: str, timestamp_ns: int) -> dict[str, Any]:
+    return {'event_seq': sequence, 'event': kind, 'key': key, 'clock_domain': 'STEADY_MONOTONIC_NS', 'timestamp_ns': timestamp_ns}
+
+def _capture(store: RawDepthStore, stamp: int, value: float) -> str:
+    payload = bytes([stamp % 251]) * 8
+    frame = store.add_frame(stamp_ns=stamp, encoding='32FC1', height=2, width=1, step_bytes=4, frame_id_text='synthetic_depth', payload=payload)
+    store.add_observation(stamp_ns=stamp, vector=[value] * 22, frame_id_text='base_footprint')
+    return frame['raw_depth_frame_id']
+
+def _autonomous_row(*, step: int, episode: int, t: int, tp1: int, state: float, next_state: float, action: list[float], reward: float, collision: bool=False) -> dict[str, Any]:
+    return {'schema_version': 'unified-level-a-1.0', 'ledger_row_id': f'synthetic-auto:{episode}:{step}', 'run_id': 'synthetic-auto', 'episode_id': episode, 'step_id': step, **SCENARIO, 'collection_phase': 'AUTONOMOUS_EXPLORATION', 'command_source': 'SYNTHETIC_FIXTURE', 'control_mode': 'SYNTHETIC_RANDOM', 'control_tick_start_ns': 1000 + t * 10, 'control_tick_end_ns': 1005 + t * 10, 'observation_t': [state] * 22, 'observation_tp1': [next_state] * 22, 'observation_t_source_stamp_ns': t, 'observation_tp1_source_stamp_ns': tp1, 'history_source_observation_stamps_ns': list(range(max(10, t - 2), t + 1)), 'normalized_action_executed': action, 'command_v_mps': action[0] * 0.5, 'command_omega_radps': action[1] * 1.57, 'measured_v_mps': action[0] * 0.4, 'measured_omega_radps': action[1] * 1.2, 'reward_total': reward, 'reward_components': {'synthetic_total': reward}, 'terminated': collision, 'truncated': False, 'terminal_reason': 'COLLISION' if collision else 'NONE', 'keyboard_pressed': False, 'key_event_id': None, 'action_interrupted': False, 'actor_output_status': 'ACTOR_NOT_AVAILABLE', 'actor_missing_reason': 'SYNTHETIC_DRY_RUN_NO_CHECKPOINT'}
+
+def run_dry_run(output_directory: Path) -> dict[str, Any]:
+    from core.dataset import build_handoff, RawDepthStore, finalize, UnifiedCollectionStore, read_jsonl
+    from core.expert_collection import ExpertTransitionCore
+    root = output_directory.expanduser().resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    capture_root, collection_root = (root / 'capture', root / 'collection')
+    depth, collection = (RawDepthStore(capture_root), UnifiedCollectionStore(collection_root))
+    depth_ids = {stamp: _capture(depth, stamp, value) for stamp, value in ((10, 0.0), (11, 0.1), (12, 0.1), (13, 0.1), (14, 0.4), (15, 0.8), (16, 0.0))}
+    expert = ExpertTransitionCore(maximum_history_length=18)
+    first = expert.add_observation(timestamp_ns=10, vector=[0.0] * 22, raw_depth_frame_id=depth_ids[10])
+    del first
+    expert.apply_key_event(_event(1, 'KEYDOWN', 'W', 100))
+    identity = {'run_id': 'synthetic-expert', 'episode_id': 1, 'step_id': 0, **SCENARIO}
+    assert expert.open_action(tick_start_ns=101, identity=identity, normalized_action=[1.0, 0.0], command_v_mps=0.5, command_omega_radps=0.0, actor_evidence=NO_ACTOR).accepted
+    consequence = expert.add_observation(timestamp_ns=11, vector=[0.1] * 22, raw_depth_frame_id=depth_ids[11])
+    collection.append(expert.close_action(tick_end_ns=102, consequence=consequence, measured_v_mps=0.4, measured_omega_radps=0.0, reward_total=0.1, reward_components={'synthetic_progress': 0.1}, terminated=False, truncated=False, terminal_reason='NONE'))
+    identity['step_id'] = 1
+    assert expert.open_action(tick_start_ns=103, identity=identity, normalized_action=[1.0, 0.0], command_v_mps=0.5, command_omega_radps=0.0, actor_evidence=NO_ACTOR).accepted
+    expert.apply_key_event(_event(2, 'KEYUP', 'W', 104))
+    consequence = expert.add_observation(timestamp_ns=12, vector=[0.1] * 22, raw_depth_frame_id=depth_ids[12])
+    collection.append(expert.close_action(tick_end_ns=105, consequence=consequence, measured_v_mps=0.2, measured_omega_radps=0.0, reward_total=0.0, reward_components={'synthetic_progress': 0.0}, terminated=False, truncated=False, terminal_reason='NONE'))
+    rejected_after_release = expert.open_action(tick_start_ns=106, identity={**identity, 'step_id': 2}, normalized_action=[0.0, 0.0], command_v_mps=0.0, command_omega_radps=0.0, actor_evidence=NO_ACTOR)
+    collection.append(_autonomous_row(step=0, episode=1, t=12, tp1=13, state=0.1, next_state=0.1, action=[0.2, 0.0], reward=0.0))
+    collection.append(_autonomous_row(step=1, episode=1, t=13, tp1=14, state=0.1, next_state=0.4, action=[0.2, 0.8], reward=0.3))
+    collection.append(_autonomous_row(step=2, episode=1, t=14, tp1=15, state=0.4, next_state=0.8, action=[0.2, -0.8], reward=-20.0, collision=True))
+    collection.append(_autonomous_row(step=0, episode=2, t=15, tp1=16, state=0.8, next_state=0.0, action=[0.1, 0.0], reward=0.0))
+    finalization = finalize(collection_root / 'level_a.jsonl', capture_root / 'observations.jsonl', root / 'finalized')
+    handoff = build_handoff(collection_root=collection_root, depth_links_path=Path(finalization['links_path']), output_directory=root / 'handoff')
+    level_a, level_b = (read_jsonl(collection_root / 'level_a.jsonl'), read_jsonl(collection_root / 'level_b.jsonl'))
+    report = {'schema_version': 'unified-collection-dry-run-1.0', 'status': 'PASS_SYNTHETIC_C0_C7_WALKTHROUGH', 'production_collection': False, 'level_a_rows': len(level_a), 'level_b_rows': len(level_b), 'expert_rows': sum((row['collection_phase'] == 'EXPERT_KEYBOARD' for row in level_a)), 'autonomous_rows': sum((row['collection_phase'] == 'AUTONOMOUS_EXPLORATION' for row in level_a)), 'post_release_open_rejected': not rejected_after_release.accepted, 'release_completed_prior_action': bool(level_a[1]['action_interrupted']), 'collision_rows': sum((row['terminal_reason'] == 'COLLISION' for row in level_a)), 'episode_ids': sorted({(row['run_id'], row['episode_id']) for row in level_a}), 'depth_links': finalization['transition_depth_link_count'], 'handoff_status': handoff['status'], 'quota_status': 'NOT_MET_SYNTHETIC_FIXTURE_ONLY', 'cases': ['KEYDOWN', 'HELD', 'KEYUP', 'REPEATED_STATE', 'STEERING_CHANGE', 'COLLISION', 'EPISODE_RESET']}
+    (root / 'dry_run_report.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    return report
+
+def dry_run_main() -> None:
+    parser = argparse.ArgumentParser(description='Run synthetic unified collection walkthrough')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(run_dry_run(args.output), indent=2, sort_keys=True))
+
+if __name__ == "__main__":
+    name = Path(sys.argv[0]).name
+    if name == "validation_checklist_tracker.py":
+        checklist_main()
+    elif name == "unified_collection_dry_run.py":
+        dry_run_main()
+    elif len(sys.argv) > 1 and sys.argv[1] in {"checklist", "dry-run"}:
+        command = sys.argv.pop(1)
+        {"checklist": checklist_main, "dry-run": dry_run_main}[command]()
+    else:
+        raise SystemExit("Usage: dataset_inspection.py {checklist,dry-run} [options]")

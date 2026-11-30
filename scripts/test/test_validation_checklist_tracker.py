@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validation_checklist_tracker import parse_checklist, resolve_item, synchronize
+from tools.dataset_inspection import parse_checklist, resolve_item, synchronize
 
 
 class ValidationChecklistTrackerTests(unittest.TestCase):
