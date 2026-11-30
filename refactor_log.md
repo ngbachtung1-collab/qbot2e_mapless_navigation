@@ -4239,3 +4239,5 @@ Source expressions for argparse definitions preserve declared defaults, types, r
 - line 160: `update.add_argument('--evidence', action='append', default=[])`
 - line 161: `update.add_argument('--operator')`
 
+
+A04 contract baseline status: the source-derived node, topic, QoS, message, reset, terminal, reward, scenario, replay, checkpoint, metrics, CLI and installation references above establish the comparison contract for subsystem work. The 34 CLI help outputs and declared argument expressions and 21 package launch argument interfaces are recorded; retained source is the authority for conditional/dynamic details. This is a baseline freeze, not proof that every live terminal race, every historical serialized object, every external command consumer, or the full interactive expert gate has been exercised. Those limits remain explicit and relevant subsystem changes must verify their own callers before retirement.
