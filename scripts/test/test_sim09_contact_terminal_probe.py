@@ -30,7 +30,7 @@ def test_probe_builds_a_single_pose_vector_transaction():
 
 
 def test_probe_uses_sensor_qos_for_best_effort_gazebo_contacts():
-    source = (ROOT / "scripts" / "sim09_contact_terminal_probe.py").read_text(encoding="utf-8")
+    source = (ROOT / "scripts/test" / "sim09_contact_terminal_probe.py").read_text(encoding="utf-8")
     assert "qos_profile_sensor_data" in source
     assert 'self._finish("FAIL_NONCONTACT_TERMINAL")' in source
     assert 'f"/world/{self._world}/pose/info"' in source

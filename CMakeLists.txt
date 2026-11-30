@@ -94,8 +94,8 @@ install(
     scripts/collection_handoff.py
     scripts/expert_transition_recorder.py
     scripts/handler_readiness_smoke.py
-    scripts/handler_zero_action_smoke.py
-    scripts/sim09_contact_terminal_probe.py
+    scripts/test/handler_zero_action_smoke.py
+    scripts/test/sim09_contact_terminal_probe.py
     scripts/sim09_expert_step_authority_node.py
     scripts/expert_episode_lifecycle_node.py
     scripts/expert_collection_host.py

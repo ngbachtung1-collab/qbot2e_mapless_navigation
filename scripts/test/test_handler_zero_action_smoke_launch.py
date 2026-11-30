@@ -15,7 +15,7 @@ def test_zero_action_launch_is_explicitly_armed_and_uses_existing_gui_observer()
 
 
 def test_zero_action_probe_is_one_zero_command_and_never_commits_transition():
-    text = (ROOT / "scripts/handler_zero_action_smoke.py").read_text()
+    text = (ROOT / "scripts/test/handler_zero_action_smoke.py").read_text()
     assert 'create_publisher(Twist, "/cmd_vel"' in text
     assert '"/qbot2e/teleop_observed_commands"' in text
     assert "self._command_pub.publish(command)" in text
