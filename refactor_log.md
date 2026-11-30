@@ -51,6 +51,14 @@ Raw-depth reference check: for all 7,296 selected rows, the `raw_depth_frame_id_
 
 History-frame follow-up: all 129,252 `history_source_observation_stamps_ns` entries in those selected rows resolved through exact epoch/timestamp observation bindings to depth-frame records. Their 29,567 unique stored payloads were present and matched `stored_payload_sha256`. The check detects conflicting frame mappings and payload hashes. It checks the compressed payloads only, not decompressed image content or unrelated recordings.
 
+### Local rollback archive
+
+`backups/refactor_baseline_20261130/reference_assets.tar` contains the entire current `dataset/` and `training_runs/sim09_laser_training_1gmu3w75/`. The uncompressed archive is 3.8 GiB; its SHA-256 is `f6edc6d8cc92ce40ac0efc9c099caefc811764d1a0f595660b17d111d1d1ab26`. `tar --compare --file backups/refactor_baseline_20261130/reference_assets.tar` passed against the source files immediately after creation. The archive is ignored by Git and is on the same disk as the originals; it is a local rollback copy, not protection against disk loss. Other `training_runs/` directories, checkpoints and runtime artifacts are not included. A full runtime restore has not been tested. Absolute paths embedded in indexes and captures mean restoring to a different project path requires additional work and verification.
+
+Partial restore check: extracted the reference checkpoint, replay, reviewed-pool manifest and materialization index to `/tmp/qbot_refactor_restore_probe` and compared each byte-for-byte with its original; all four matched. This does not exercise a full runtime restore or validate path portability.
+
+Collection commands identified from the wrappers: `scripts/run_expert_collection.sh` invokes `expert_collection_operator.py`, which defaults to the v11 scrambled-start expert manifest/index and `dataset/collection_runs/expert_extension_v2`; `scripts/run_autonomous_collection.sh` invokes `autonomous_collection_operator.py`, which defaults to the autonomous remaining-98 manifest and `dataset/collection_runs/autonomous_exploration_v1`. The latter provides `status` through the shell wrapper. Both can create or update collection artifacts when launched and must use explicitly disposable roots for tests.
+
 ### CMake-installed scenario asset inventory
 
 SHA-256 and relative path, captured without modifying the assets:
