@@ -892,7 +892,7 @@ def validate_threshold_resume(source: Path, settings: dict, frozen: object,
 def prepare_threshold_laser(args: argparse.Namespace, config: dict) -> None:
     """Launch a fresh run using the reviewed pool and compatible laser rewards."""
     global THRESHOLD_LASER_HANDOFF
-    from filter_validation_replay import materialize as filter_validation_replay
+    from core.dataset import materialize_training_replay_view as filter_validation_replay
     THRESHOLD_LASER_HANDOFF = filter_validation_replay(THRESHOLD_LASER_HANDOFF)
     if args.gbl_bank_transfer:
         raise ValueError("legacy bank transfer has incompatible reward semantics")
