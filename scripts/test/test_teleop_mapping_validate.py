@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from teleop_mapping_validate import validate
+from tools.teleop_validation import validate_mapping as validate
 from core.dataset import canonical_sha256
 
 

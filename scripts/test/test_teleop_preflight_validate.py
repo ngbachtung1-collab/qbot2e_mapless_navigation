@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from teleop_preflight_validate import validate
+from tools.teleop_validation import validate_preflight as validate
 
 
 def event(seq: int, name: str) -> dict[str, object]:
