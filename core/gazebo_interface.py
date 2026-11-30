@@ -10,8 +10,8 @@ from typing import Any, Callable, TYPE_CHECKING
 POSE_SOURCES = frozenset({"ODOMETRY", "GAZEBO_WORLD", "LEGACY_UNSPECIFIED"})
 
 if TYPE_CHECKING:
-    from scenario_handler_runtime import ScenarioRequest
-    from training_manager_scenario import ScenarioManager
+    from core.scenario_manager import ScenarioRequest
+    from core.scenario_manager import ScenarioManager
 
 
 class GazeboMaterializedSceneBackend:
@@ -24,7 +24,7 @@ class GazeboMaterializedSceneBackend:
 
     def prepare(self, record: dict[str, Any], reset_generation: int,
                 clock_epoch_id: str, request: ScenarioRequest) -> dict[str, Any]:
-        from scenario_handler_runtime import ScenarioHandlerError
+        from core.scenario_manager import ScenarioHandlerError
 
         scenario_id = str(record.get("scenario_instance_id", ""))
         if not scenario_id:

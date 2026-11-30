@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 import run_sim09_training as launcher
-from s8_runtime_scenario import ApprovedPoolSampler
+from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent
 from tld3_training_core import Transition

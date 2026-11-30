@@ -11,7 +11,7 @@ from collection_session_manager import CollectionSessionManager
 from collection_session_runtime import CollectionRuntimeError, CollectionSessionRuntime
 from episode_handler_runtime import EpisodeHandler
 from expert_collection_host import ExpertCollectionHostError, SubprocessExpertSceneBackend
-from scenario_handler_runtime import CatalogAdapter, ScenarioHandler, ScenarioHandlerError
+from core.scenario_manager import CatalogAdapter, ScenarioHandler, ScenarioHandlerError
 
 
 ROOT = Path(__file__).resolve().parents[1]

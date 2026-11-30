@@ -21,7 +21,7 @@ from typing import Any
 import numpy as np
 import yaml
 
-from sim09_handler_binding import load_binding
+from core.scenario_manager import load_binding
 from core.reward import RewardConfig, compute_reward, static_proximity_reward
 
 

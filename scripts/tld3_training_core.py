@@ -13,59 +13,16 @@ import numpy as np
 import yaml
 
 from core.replay_buffer import ACTION_DIM, OBSERVATION_DIM, Transition
+from core.scenario_manager import BoxFootprint, ObstaclePose, DynamicPath, ScenarioSpec
 from core.reward import (RewardConfig, RewardResult, static_proximity_reward, goal_component, collision_component, progress_component, compute_reward)
 
 
-@dataclass(frozen=True)
-class BoxFootprint:
-    """One obstacle-local oriented box used by production collision checks."""
-
-    x: float
-    y: float
-    yaw: float
-    size_x: float
-    size_y: float
 
 
-@dataclass(frozen=True)
-class ObstaclePose:
-    name: str
-    x: float
-    y: float
-    yaw: float = 0.0
-    footprint: tuple[BoxFootprint, ...] = ()
 
 
-@dataclass(frozen=True)
-class DynamicPath:
-    obstacle: str
-    start_x: float
-    start_y: float
-    end_x: float
-    end_y: float
-    speed_mps: float
-
-    @property
-    def length_m(self) -> float:
-        return math.hypot(self.end_x - self.start_x, self.end_y - self.start_y)
 
 
-@dataclass(frozen=True)
-class ScenarioSpec:
-    scenario_id: str
-    category: str
-    split: str
-    goal_x: float
-    goal_y: float
-    obstacles: tuple[ObstaclePose, ...]
-    dynamic: Optional[DynamicPath] = None
-    initial_yaw: float = 0.0
-    starting_clearance_class: str = "unspecified"
-    starting_clearance_m: float = math.inf
-    variant: str = "default"
-    curriculum_level: int = 0
-    start_x: float = 0.0
-    start_y: float = 0.0
 
 
 

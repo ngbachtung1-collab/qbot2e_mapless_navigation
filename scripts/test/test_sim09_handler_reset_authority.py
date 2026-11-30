@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from sim09_handler_binding import load_binding
+from core.scenario_manager import load_binding
 from sim09_handler_reset_authority import (
     Sim09HandlerAuthorityError,
     Sim09HandlerResetAuthority,

@@ -14,7 +14,7 @@ from expert_recorder_publishers import (
     ExpertEpisodeRecorderBridge,
 )
 from episode_handler_runtime import EpisodeHandler, KeyGate, ObservationEvidence
-from scenario_handler_runtime import ScenarioReady
+from core.scenario_manager import ScenarioReady
 from expert_transition_recorder import parse_step_result
 
 

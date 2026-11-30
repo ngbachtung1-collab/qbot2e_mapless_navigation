@@ -14,7 +14,7 @@ import math
 from pathlib import Path
 from typing import Any
 
-from s8_runtime_scenario import load_s8_runtime_scenario
+from core.scenario_manager import load_s8_runtime_scenario
 from core.dataset import read_depth_payload
 from core.dataset import canonical_sha256
 from core.dataset import build_transition_links

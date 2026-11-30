@@ -6,11 +6,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from training_manager_curriculum import CurriculumManager
+from core.scenario_manager import CurriculumManager
 from training_manager_experiment import ExperimentRegistry
 from training_manager_exploration import ExpertEligibilityGate
 from core.replay_buffer import SourceAwareReplay
-from training_manager_scenario import ScenarioManager
+from core.scenario_manager import ScenarioManager
 
 
 @dataclass

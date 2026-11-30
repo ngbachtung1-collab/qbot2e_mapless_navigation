@@ -48,7 +48,7 @@ from tld3_training_core import (
 )
 from sim09_step_evaluator import evaluate_sim09_step
 from core.dataset import AppendOnlyLedger
-from scenario_manifest_binding import (
+from core.scenario_manager import (
     ScenarioManifestBindingError,
     load_source_scenario_bindings,
     require_binding,
@@ -60,7 +60,7 @@ from frozen_c6_h9_replay import (
 )
 from training_manager_training import TrainingManager
 from fixed_replay_mix import sample_fixed_mix
-from s8_runtime_scenario import ApprovedPoolSampler
+from core.scenario_manager import ApprovedPoolSampler
 from terminal_episode_quarantine import EpisodeQuarantine
 from terminal_inspection import save_unverified_episode
 from terminal_trainer_client import TerminalTrainerClient
@@ -412,7 +412,7 @@ class TLD3Simulation09TrainingNode(TerminalRosHandshakeMixin, TLD3EpisodeManager
             1, int(self.get_parameter("metrics_csv_every_updates").value)
         )
         self._curriculum_enabled = bool(self.get_parameter("curriculum_enabled").value)
-        from s8_runtime_scenario import ApprovedPoolSampler
+        from core.scenario_manager import ApprovedPoolSampler
         if self._curriculum_enabled and isinstance(self._scenario_sampler, ApprovedPoolSampler):
             raise ValueError("APPROVED_POOL_CURRICULUM_BLOCKED: no validated difficulty mapping. "
                              "Use curriculum_enabled=false only for an explicit unranked rotation test.")
@@ -690,7 +690,7 @@ class TLD3Simulation09TrainingNode(TerminalRosHandshakeMixin, TLD3EpisodeManager
         return len(self._curriculum_boundaries)
 
     def _curriculum_stage(self) -> str:
-        from s8_runtime_scenario import ApprovedPoolSampler
+        from core.scenario_manager import ApprovedPoolSampler
         if isinstance(self._scenario_sampler, ApprovedPoolSampler):
             if self._scenario_sampler.obstacle_schedule_enabled:
                 stage = self._scenario_sampler.obstacle_schedule_stage(self._total_environment_steps)
@@ -700,7 +700,7 @@ class TLD3Simulation09TrainingNode(TerminalRosHandshakeMixin, TLD3EpisodeManager
         return f"level-{level}-inclusive"
 
     def _sample_training_scenario(self) -> ScenarioSpec:
-        from s8_runtime_scenario import ApprovedPoolSampler
+        from core.scenario_manager import ApprovedPoolSampler
         if isinstance(self._scenario_sampler, ApprovedPoolSampler):
             if self._curriculum_enabled:
                 raise ValueError("Approved pool has no validated difficulty mapping; promotion is blocked. "
@@ -1633,7 +1633,7 @@ class TLD3Simulation09TrainingNode(TerminalRosHandshakeMixin, TLD3EpisodeManager
 
     def _validate_mixed_draws(self, sampled_draws: tuple[dict, ...]) -> list[dict]:
         """Bind each live draw to its approved episode; retain frozen provenance."""
-        from s8_runtime_scenario import ApprovedPoolSampler
+        from core.scenario_manager import ApprovedPoolSampler
         result = []
         for original in sampled_draws:
             draw = dict(original)

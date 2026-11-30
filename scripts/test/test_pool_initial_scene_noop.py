@@ -7,7 +7,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from s8_runtime_scenario import ApprovedPoolSampler
+from core.scenario_manager import ApprovedPoolSampler
 from tld3_episode_manager import TLD3EpisodeManager
 
 
@@ -46,7 +46,7 @@ def test_pool_pose_verification_waits_for_matching_post_reset_snapshot(tmp_path,
     import json
     from types import SimpleNamespace as NS
     import tld3_episode_manager as module
-    from s8_runtime_scenario import ApprovedPoolSampler
+    from core.scenario_manager import ApprovedPoolSampler
     manifest = tmp_path/'materialization.json'
     manifest.write_text(json.dumps({}))
     class Condition:

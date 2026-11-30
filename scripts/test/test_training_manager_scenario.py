@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from training_manager_scenario import LiveResetBinding, LiveResetBindingError, ScenarioManager
+from core.scenario_manager import LiveResetBinding, LiveResetBindingError, ScenarioManager
 
 
 ROOT = Path(__file__).resolve().parents[2]

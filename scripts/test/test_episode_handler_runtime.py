@@ -11,7 +11,7 @@ from episode_handler_runtime import (EpisodeHandler, EpisodeHandlerError, Episod
                                      ObservationEvidence, ObservedCommandEvidence)
 from episode_terminal_contract import TerminalEvidence
 from core.dataset import EpisodeArtifactError, reconstruct_history, verify_episode_artifacts
-from scenario_handler_runtime import ScenarioReady
+from core.scenario_manager import ScenarioReady
 
 
 def ready():

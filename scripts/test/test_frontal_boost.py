@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from s8_runtime_scenario import ApprovedPoolSampler
+from core.scenario_manager import ApprovedPoolSampler
 
 
 class FrontalBoostTest(unittest.TestCase):

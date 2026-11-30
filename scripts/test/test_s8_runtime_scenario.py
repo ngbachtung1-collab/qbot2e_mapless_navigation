@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from s8_runtime_scenario import FixedScenarioSampler, S8RuntimeScenarioError, load_s8_runtime_scenario
+from core.scenario_manager import FixedScenarioSampler, S8RuntimeScenarioError, load_s8_runtime_scenario
 
 
 ROOT = Path(__file__).resolve().parents[2]

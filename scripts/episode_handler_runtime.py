@@ -18,7 +18,7 @@ import time
 from typing import Any
 import uuid
 
-from scenario_handler_runtime import ScenarioReady
+from core.scenario_manager import ScenarioReady
 from episode_terminal_contract import TerminalEvidence, classify_terminal
 
 

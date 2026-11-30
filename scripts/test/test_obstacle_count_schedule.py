@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from s8_runtime_scenario import ApprovedPoolSampler, S8RuntimeScenarioError
+from core.scenario_manager import ApprovedPoolSampler, S8RuntimeScenarioError
 
 
 @pytest.fixture
@@ -37,7 +37,7 @@ def test_exact_boundaries_and_eligible_counts(catalog):
     sampler = ApprovedPoolSampler(manifest, index, 17, obstacle_schedule_enabled=True)
     fake = lambda **kw: SimpleNamespace(scenario_instance_id=kw["scenario_instance_id"],
         spec=SimpleNamespace(obstacle_count=counts[kw["scenario_instance_id"]]))
-    with patch("s8_runtime_scenario.load_s8_runtime_scenario", side_effect=fake):
+    with patch("core.scenario_manager.load_s8_runtime_scenario", side_effect=fake):
         for step, allowed in ((0, {1}), (2999, {1}), (3000, {1, 2}),
                               (22999, {1, 2}), (23000, {1, 2, 3, 4})):
             found = {sampler.sample_training(environment_steps=step).obstacle_count for _ in range(16)}
@@ -54,7 +54,7 @@ def test_checkpoint_restores_exact_random_sequence_and_rejects_policy_mismatch(c
     right = ApprovedPoolSampler(manifest, index, 9, obstacle_schedule_enabled=True)
     fake = lambda **kw: SimpleNamespace(scenario_instance_id=kw["scenario_instance_id"],
         spec=SimpleNamespace(obstacle_count=counts[kw["scenario_instance_id"]]))
-    with patch("s8_runtime_scenario.load_s8_runtime_scenario", side_effect=fake):
+    with patch("core.scenario_manager.load_s8_runtime_scenario", side_effect=fake):
         for _ in range(5): left.sample_training(environment_steps=3000)
         state = json.loads(json.dumps(left.checkpoint_state()))
         checkpoint = io.BytesIO()
@@ -86,7 +86,7 @@ def test_scheduled_pool_does_not_boost_frontal_labels(catalog):
     sampler = ApprovedPoolSampler(manifest, index, 17, obstacle_schedule_enabled=True)
     fake = lambda **kw: SimpleNamespace(scenario_instance_id=kw["scenario_instance_id"],
         spec=SimpleNamespace(obstacle_count=counts[kw["scenario_instance_id"]]))
-    with patch("s8_runtime_scenario.load_s8_runtime_scenario", side_effect=fake):
+    with patch("core.scenario_manager.load_s8_runtime_scenario", side_effect=fake):
         selected = []
         for _ in range(4):
             sampler.sample_training(environment_steps=3000)

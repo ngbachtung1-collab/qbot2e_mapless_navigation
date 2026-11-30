@@ -11,8 +11,8 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Any, Callable
 
-from scenario_handler_runtime import ScenarioReady, ScenarioRequest
-from sim09_handler_binding import Sim09HandlerBinding
+from core.scenario_manager import ScenarioReady, ScenarioRequest
+from core.scenario_manager import Sim09HandlerBinding
 
 
 class Sim09HandlerAuthorityError(RuntimeError):

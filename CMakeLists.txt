@@ -87,7 +87,6 @@ install(
     scripts/tld3_dashboard_sim09.py
     scripts/tld3_training_observer.py
     scripts/training_manager_preflight.py
-    scripts/training_manager_scenario.py
     scripts/teleop_preflight_recorder.py
     scripts/teleop_preflight_validate.py
     scripts/teleop_mapping_validate.py
@@ -154,16 +153,11 @@ install(
     scripts/fixed_replay_mix.py
     scripts/training_manager_experiment.py
     scripts/training_manager_training.py
-    scripts/training_manager_curriculum.py
     scripts/training_manager_status.py
     scripts/training_observer_telemetry.py
     scripts/training_manager_facade.py
-    scripts/s8_runtime_scenario.py
-    scripts/scenario_manifest_binding.py
-    scripts/scenario_handler_runtime.py
     scripts/episode_handler_runtime.py
     scripts/episode_readiness_gate.py
-    scripts/scenario_ready_evidence.py
     scripts/handler_session_coordinator.py
     scripts/observed_command_evidence.py
     scripts/episode_expert_gate.py

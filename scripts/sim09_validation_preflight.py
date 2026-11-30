@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-from sim09_handler_binding import load_binding
+from core.scenario_manager import load_binding
 from sim09_validation_protocol import load_validation_protocol, select_validation_case
 
 

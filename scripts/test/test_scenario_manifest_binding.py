@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scenario_manifest_binding import ScenarioManifestBindingError, load_source_scenario_bindings, require_binding
+from core.scenario_manager import ScenarioManifestBindingError, load_source_scenario_bindings, require_binding
 
 
 class ScenarioManifestBindingTests(unittest.TestCase):

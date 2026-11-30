@@ -24,7 +24,7 @@ from collection_session_manager import (
 )
 from collection_session_runtime import CollectionSessionRuntime
 from episode_handler_runtime import EpisodeHandler
-from scenario_handler_runtime import CatalogAdapter, ScenarioHandler, ScenarioHandlerError
+from core.scenario_manager import CatalogAdapter, ScenarioHandler, ScenarioHandlerError
 
 
 class ExpertCollectionHostError(RuntimeError):

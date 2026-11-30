@@ -5,8 +5,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from training_manager_curriculum import CurriculumError, CurriculumManager
-from training_manager_scenario import ScenarioManager
+from core.scenario_manager import CurriculumError, CurriculumManager
+from core.scenario_manager import ScenarioManager
 
 
 ROOT = Path(__file__).resolve().parents[2]

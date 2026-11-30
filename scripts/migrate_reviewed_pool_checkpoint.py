@@ -4,7 +4,7 @@ import copy, hashlib, json, shutil
 from pathlib import Path
 import numpy as np
 import torch
-from s8_runtime_scenario import ApprovedPoolSampler
+from core.scenario_manager import ApprovedPoolSampler
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'training_runs/sim09_laser_training_8jn2se7q'

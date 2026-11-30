@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from dynamic_obstacle_evidence import validate_dynamic_scene
-from s8_runtime_scenario import load_s8_runtime_scenario, pool_environment_signature
+from core.scenario_manager import load_s8_runtime_scenario, pool_environment_signature
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWED = ROOT / 'dataset/scenario_design/reviewed_training_pool_20261105'

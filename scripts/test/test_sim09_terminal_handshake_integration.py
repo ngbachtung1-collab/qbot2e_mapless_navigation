@@ -10,7 +10,7 @@ import pytest
 from terminal_authority_protocol import TerminalAuthorityProtocol
 from terminal_episode_quarantine import EpisodeQuarantine
 from terminal_trainer_client import TerminalTrainerClient
-from s8_runtime_scenario import ApprovedPoolSampler
+from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.reward import RewardConfig
 from tld3_training_core import Transition

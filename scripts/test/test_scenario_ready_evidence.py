@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scenario_ready_evidence import (ScenarioReadyEvidenceError, ScenarioReadyEvidenceStore,
+from core.scenario_manager import (ScenarioReadyEvidenceError, ScenarioReadyEvidenceStore,
                                      combine_readiness_evidence)
 
 

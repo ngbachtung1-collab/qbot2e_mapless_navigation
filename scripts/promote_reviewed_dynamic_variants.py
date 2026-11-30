@@ -3,7 +3,7 @@
 import hashlib,json
 from pathlib import Path
 from dynamic_obstacle_evidence import validate_dynamic_scene
-from s8_runtime_scenario import load_s8_runtime_scenario
+from core.scenario_manager import load_s8_runtime_scenario
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'dataset/scenario_design/dynamic_box_approach/reviewed_dynamic_additions_20261116';OUT=BASE/'handoff'; names=('far1m_left','far1m_right','lateral_030','lateral_020','lateral_040_farther','diagonal_030','diagonal_020','diagonal_040')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():

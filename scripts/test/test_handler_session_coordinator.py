@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from episode_handler_runtime import EpisodeHandler, EpisodeState
 from handler_session_coordinator import HandlerSessionCoordinator, HandlerSessionError
-from scenario_handler_runtime import CatalogAdapter, ScenarioHandler, ScenarioRequest
+from core.scenario_manager import CatalogAdapter, ScenarioHandler, ScenarioRequest
 
 
 class Backend:

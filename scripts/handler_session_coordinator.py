@@ -12,7 +12,7 @@ from dataclasses import asdict
 from typing import Any
 
 from episode_handler_runtime import EpisodeHandler, EpisodeState
-from scenario_handler_runtime import ScenarioHandler, ScenarioRequest
+from core.scenario_manager import ScenarioHandler, ScenarioRequest
 
 
 class HandlerSessionError(RuntimeError):

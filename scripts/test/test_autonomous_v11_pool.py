@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scenario_handler_runtime import CatalogAdapter
+from core.scenario_manager import CatalogAdapter
 
 
 ROOT = Path(__file__).resolve().parents[2]

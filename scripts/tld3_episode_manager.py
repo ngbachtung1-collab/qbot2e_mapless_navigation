@@ -75,9 +75,9 @@ from episode_readiness_gate import (
 )
 from core.gazebo_interface import ScenePoseVerificationError, verify_materialized_pose_info
 from planner_timing import TrialEvent, encode_trial_event
-from s8_runtime_scenario import ApprovedPoolSampler, FixedScenarioSampler, load_s8_runtime_scenario, pool_environment_signature
-from training_manager_scenario import ScenarioManager, ScenarioContractError
-from sim09_handler_binding import load_binding
+from core.scenario_manager import ApprovedPoolSampler, FixedScenarioSampler, load_s8_runtime_scenario, pool_environment_signature
+from core.scenario_manager import ScenarioManager, ScenarioContractError
+from core.scenario_manager import load_binding
 from sim09_handler_reset_authority import Sim09HandlerResetAuthority
 from sim09_exploration_policy import HeldRandomExplorationPolicy
 from core.reward import RewardConfig, compute_reward

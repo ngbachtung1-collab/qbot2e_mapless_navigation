@@ -7,7 +7,7 @@ ACTIVE=ROOT/'dataset/scenario_design/reviewed_mixed_training_pool_staged'
 SPLIT=ROOT/'dataset/scenario_design/four_obstacle_validation_test'
 VAL=SPLIT/'validation_pool'; TOTAL=ROOT/'dataset/scenario_design/user_selected_scenario_pools/total_pool'; STATE=TOTAL.parent/'selection_state.json';PREVIEW=TOTAL.parent/'preview_state.json';GUIDED=TOTAL.parent/'guided_review_state.json'
 sys.path.insert(0,str(ROOT/'scripts'))
-from s8_runtime_scenario import load_s8_runtime_scenario,ApprovedPoolSampler
+from core.scenario_manager import load_s8_runtime_scenario,ApprovedPoolSampler
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def rows(p):return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]

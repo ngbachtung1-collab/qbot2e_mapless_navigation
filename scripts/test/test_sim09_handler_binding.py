@@ -8,8 +8,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from sim09_handler_binding import Sim09HandlerBindingError, load_binding
-from s8_runtime_scenario import (
+from core.scenario_manager import Sim09HandlerBindingError, load_binding
+from core.scenario_manager import (
     S8RuntimeScenarioError,
     require_contact_system_before_sensors,
 )

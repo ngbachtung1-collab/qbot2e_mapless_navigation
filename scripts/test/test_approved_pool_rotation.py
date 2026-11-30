@@ -5,7 +5,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from s8_runtime_scenario import ApprovedPoolSampler, S8RuntimeScenarioError, pool_environment_signature
+from core.scenario_manager import ApprovedPoolSampler, S8RuntimeScenarioError, pool_environment_signature
 
 
 def sampler():
