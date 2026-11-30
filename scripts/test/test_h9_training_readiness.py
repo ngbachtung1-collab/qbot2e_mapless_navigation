@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from h9_training_readiness import evaluate_readiness
+from tools.dataset_inspection import evaluate_readiness
 
 
 def state(status: str = "PASS_REAL"):
