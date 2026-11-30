@@ -1628,3 +1628,11 @@ AST inspection of 33 launch files under `launch/`, `real_test/launch/` and `data
 - `tld3_train_node_sim09.py`: **EXECUTABLE**; `launch/lab_qbot2e_sim09_train.launch.py:170`.
 
 Nonliteral executable values for a literal qbot2e_sim package: none found.
+
+## A02 source tracking and command-chain check
+
+A comparison of the Git index with the inventoried `.py`, `.sh`, `.c`, `.cc`, and `.qml` files under `scripts/`, `dataset/`, `real_test/`, `launch/`, and `src/` found **zero untracked source files**, excluding caches and `real_test/results`. This is a tracked-source check, not a claim that Git contains the dataset, scenario assets or all configuration-dependent runtime files.
+
+The shell command chain has several distinct public behaviors. `run_sim09_training.sh` invokes `run_sim09_training.py`; `run_autonomous_collection.sh` invokes the autonomous operator and translates `status` into `--status`; `run_expert_collection.sh` checks the installed expert session launch before invoking the expert operator. The reconciliation and five-layout wrappers select separate progress/pool parameters, while the dynamic expert and GBL wrappers bind different pools and progress contracts. `run_validation_metrics.sh` calls `dataset/scenario_design/apf_selected_validation_20261116/run_trial.sh` and `scripts/metric_aggregator.py`. The three interactive review/selection wrappers call different scenario operators and expose different command loops. These are references observed in source, not proof of successful live runs or absence of external callers. Preserve parameters, output destinations and command behavior when reviewing E02/E05.
+
+There are at least 89 static imports of runtime-family modules in Python sources under `dataset/` and `real_test/`; many use explicit `sys.path` adjustments and experiment-local modules. Inventory table entries identify individual known references, but these downstream workflows require direct compatibility checks when their imports change.
