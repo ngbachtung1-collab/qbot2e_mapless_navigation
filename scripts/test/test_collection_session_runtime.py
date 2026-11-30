@@ -5,8 +5,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from collection_session_manager import EpisodeReview
-from collection_session_runtime import CollectionRuntimeError, CollectionSessionRuntime
+from core.episode_manager import EpisodeReview
+from core.episode_manager import CollectionRuntimeError, CollectionSessionRuntime
 from test_collection_session_manager import candidate, manager
 
 

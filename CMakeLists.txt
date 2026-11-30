@@ -74,6 +74,7 @@ install(
     scripts/metric_aggregator.py
     scripts/metric_collector.py
     scripts/qbot_observation.py
+    scripts/autonomous_exploration_controller.py
     scripts/raw_depth_capture.py
     scripts/unified_traceability_links.py
     scripts/tld3_actor_node.py
@@ -116,6 +117,7 @@ install(
 
 install(
   FILES
+    scripts/autonomous_collection.py
     scripts/expert_collection.py
     scripts/actor_mat_recorder.py
     scripts/tld3_training_core.py
@@ -127,14 +129,8 @@ install(
     scripts/expert_tick_contract.py
     scripts/sim09_checkpoint_compatibility.py
     scripts/sim09_shadow_actor.py
-    scripts/autonomous_action_contract.py
-    scripts/autonomous_exploration_controller.py
     scripts/autonomous_collection_host.py
-    scripts/sim09_exploration_policy.py
     scripts/sim09_step_evaluator.py
-    scripts/collection_session_manager.py
-    scripts/collection_session_runtime.py
-    scripts/training_manager_exploration.py
     scripts/frozen_c6_h9_replay.py
     scripts/fixed_replay_mix.py
     scripts/training_manager_experiment.py
@@ -154,7 +150,7 @@ install(
 
 ament_python_install_package(core)
 ament_get_python_install_dir(QBOT_PYTHON_INSTALL_DIR)
-install(FILES scripts/planner_timing.py scripts/sim09_exploration_policy.py scripts/tld3_training_core.py scripts/sim09_step_evaluator.py scripts/autonomous_action_contract.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
+install(FILES scripts/planner_timing.py scripts/tld3_training_core.py scripts/sim09_step_evaluator.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
 
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

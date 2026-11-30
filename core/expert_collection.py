@@ -1308,7 +1308,7 @@ import site
 import threading
 import time
 import numpy as np
-from autonomous_action_contract import AUTONOMOUS_ACTION_TOPIC, AUTONOMOUS_REQUEST_TOPIC, encode_request, parse_action
+from core.autonomous_collection import AUTONOMOUS_ACTION_TOPIC, AUTONOMOUS_REQUEST_TOPIC, encode_request, parse_action
 if rclpy is not None:
     from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
     from sensor_msgs.msg import Image, LaserScan

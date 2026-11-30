@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from training_manager_exploration import ExpertEligibilityGate
+from core.autonomous_collection import ExpertEligibilityGate
 
 
 def event(seq: int, kind: str, key: str, stamp: int) -> dict[str, object]:

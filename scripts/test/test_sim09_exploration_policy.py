@@ -3,7 +3,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sim09_exploration_policy import HeldRandomExplorationPolicy
+from core.autonomous_collection import HeldRandomExplorationPolicy
 
 
 def test_policy_holds_one_draw_for_five_steps_and_is_reproducible():

@@ -653,7 +653,7 @@ class SubprocessExpertSceneBackend:
         raise ExpertCollectionHostError("EXPERT_SESSION_TERMINAL_RECEIPT_TIMEOUT")
 
     def read_review(self, active: ActiveCollectionEpisode) -> EpisodeReview:
-        from collection_session_manager import EpisodeReview
+        from core.episode_manager import EpisodeReview
         self._require_active(active)
         ready = active.coordinator.episode_handler.ready
         assert ready is not None
@@ -763,8 +763,8 @@ class SubprocessExpertSceneBackend:
 
 
 def host_main() -> None:
-    from collection_session_manager import CollectionSessionManager
-    from collection_session_runtime import CollectionSessionRuntime
+    from core.episode_manager import CollectionSessionManager
+    from core.episode_manager import CollectionSessionRuntime
     from core.episode_manager import EpisodeHandler
     parser = argparse.ArgumentParser(description="Run a bounded serial expert collection host.")
     parser.add_argument("--scenario-manifest", required=True)

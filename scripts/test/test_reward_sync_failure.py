@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from std_msgs.msg import String
 from core.expert_collection import Sim09ExpertStepAuthorityNode
-from autonomous_exploration_controller import AutonomousExplorationController
+from autonomous_collection import AutonomousExplorationController
 from core.expert_collection import ExpertEpisodeLifecycleNode
 
 

@@ -4,7 +4,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from autonomous_action_contract import (encode_action, encode_request,
+from core.autonomous_collection import (encode_action, encode_request,
                                         parse_action, parse_request)
 
 

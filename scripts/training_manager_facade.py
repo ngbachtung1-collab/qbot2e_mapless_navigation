@@ -8,7 +8,7 @@ from typing import Any
 
 from core.scenario_manager import CurriculumManager
 from training_manager_experiment import ExperimentRegistry
-from training_manager_exploration import ExpertEligibilityGate
+from core.autonomous_collection import ExpertEligibilityGate
 from core.replay_buffer import SourceAwareReplay
 from core.scenario_manager import ScenarioManager
 

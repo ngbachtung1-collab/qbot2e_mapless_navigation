@@ -15,14 +15,14 @@ def test_autonomous_session_reuses_handler_and_has_no_trainer():
 
 
 def test_autonomous_host_uses_existing_collection_session_manager():
-    host = (ROOT / "scripts/autonomous_collection_host.py").read_text()
+    host = (ROOT / "scripts/autonomous_collection.py").read_text()
     assert "CollectionSessionManager" in host
     assert 'purpose="FREE_EXPLORE"' in host
     assert "selector_config_id=args.selector_config_id" in host
 
 
 def test_autonomous_controller_uses_shared_sim09_policy():
-    controller = (ROOT / "scripts/autonomous_exploration_controller.py").read_text()
+    controller = (ROOT / "scripts/autonomous_collection.py").read_text()
     assert "HeldRandomExplorationPolicy" in controller
     assert "create_publisher(Twist, \"/cmd_vel\"" in controller
     assert "torch" not in controller
