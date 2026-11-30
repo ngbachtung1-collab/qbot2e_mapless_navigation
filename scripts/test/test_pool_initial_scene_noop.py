@@ -45,7 +45,7 @@ if __name__ == "__main__":
 def test_pool_pose_verification_waits_for_matching_post_reset_snapshot(tmp_path, monkeypatch):
     import json
     from types import SimpleNamespace as NS
-    import tld3_episode_manager as module
+    import core.episode_manager as module
     from core.scenario_manager import ApprovedPoolSampler
     manifest = tmp_path/'materialization.json'
     manifest.write_text(json.dumps({}))

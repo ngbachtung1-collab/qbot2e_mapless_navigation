@@ -321,6 +321,8 @@ def read_rows(path):
 
 
 def build_reviewed_pool():
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     from core.gazebo_interface import validate_dynamic_scene
     from core.scenario_manager import load_s8_runtime_scenario, pool_environment_signature
     excluded = set(json.loads(EXCLUSIONS.read_text()).get('scenario_instance_ids', [])) if EXCLUSIONS.exists() else set()

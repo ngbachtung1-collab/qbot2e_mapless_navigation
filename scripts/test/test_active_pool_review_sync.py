@@ -54,3 +54,22 @@ def test_skipped_scene_is_archived_and_removed_from_current_total(tmp_path,monke
     assert [r['scenario_instance_id'] for r in editor.old.rows(total/'scenario_manifest.jsonl')]==['b','v']
     archived=next((pools/'history').glob('*/scenario_manifest.jsonl'))
     assert [r['scenario_instance_id'] for r in editor.old.rows(archived)]==['a','b','v']
+
+
+def test_review_commit_invokes_consolidated_pool_builder(tmp_path, monkeypatch):
+    active = tmp_path / "active"
+    total = tmp_path / "total"
+    config = tmp_path / "config.json"
+    config.write_text("{}\n")
+    for name, value in [("ROOT", tmp_path), ("ACTIVE", active),
+                        ("SPLIT", tmp_path / "split.json"), ("TOTAL", total),
+                        ("SELECTION", tmp_path / "selection.json"),
+                        ("GUIDED", tmp_path / "guided.json")]:
+        monkeypatch.setattr(editor, name, value)
+    calls = []
+    monkeypatch.setattr(editor.subprocess, "run", lambda *args, **kwargs: calls.append((args, kwargs)))
+    monkeypatch.setattr(editor, "mark_split_changed", lambda: None)
+    monkeypatch.setattr(editor, "sync_total", lambda *args: None)
+    editor.commit_change(config, {"approved": True}, "before", "after")
+    assert calls[0][0][0][1:] == [str(tmp_path / "tools/scenario_design.py"), "build-reviewed-pool"]
+    assert calls[0][1]["check"] is True

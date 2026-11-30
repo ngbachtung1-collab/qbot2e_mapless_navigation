@@ -95,7 +95,7 @@ def commit_change(config_path, data, previous_id, replacement_id=None):
  before={p:p.read_bytes() if p.exists() else None for p in paths}
  try:
   write(config_path,data)
-  subprocess.run([sys.executable,str(ROOT/'scripts/build_reviewed_mixed_training_pool.py')],check=True,env={**os.environ,'PYTHONPATH':str(ROOT/'scripts')})
+  subprocess.run([sys.executable,str(ROOT/'tools/scenario_design.py'),'build-reviewed-pool'],check=True,env={**os.environ,'PYTHONPATH':str(ROOT/'scripts')})
   mark_split_changed();sync_total(previous_id,replacement_id)
  except BaseException:
   for path,content in before.items():
