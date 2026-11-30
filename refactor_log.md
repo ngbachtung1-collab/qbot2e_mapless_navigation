@@ -1383,3 +1383,218 @@ All are provisionally `MOVE_TEST`, subject to verifying that production code doe
 - `scripts/test/test_unified_traceability.py`
 - `scripts/test/test_validation_checklist_tracker.py`
 - `scripts/test/xtest_key_sender.c`
+
+## A02 source outside scripts: provisional dispositions
+
+This inventory lists executable and test source outside `scripts/`; assets and data are preserved separately. Entries are conservative ownership candidates, not proof of caller verification. Dataset paths include historical experiments that may still be invoked externally; none is approved for retirement. The 19 dataset shell scripts were omitted from the first Git baseline and are added in this inventory commit.
+
+- `dataset/dataset_inspection/actor_evidence_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/aggregation_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/behavior_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/c6_autonomous_depth_histogram.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/c6_autonomous_inspection.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/c6_frozen_figures.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/compression_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/coverage_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/depth_alignment_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/depth_capture_binding_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/depth_render.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/depth_stage_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/free_roaming_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/inspect_dataset.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/outcome_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/pilot_depth_inspection.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/reward_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/run_report_contract.py` — MOVE_TOOL / ownership review; dataset inspection.
+- `dataset/dataset_inspection/tests/test_actor_evidence_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_aggregation_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_behavior_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_c6_autonomous_inspection.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_compression_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_coverage_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_depth_alignment_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_depth_capture_binding_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_depth_render.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_depth_stage_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_free_roaming_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_inspect_dataset.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_outcome_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_pilot_depth_inspection.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_reward_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_inspection/tests/test_run_report_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_pipeline_unified/implementation_readiness.py` — KEEP / ownership review; dataset workflow.
+- `dataset/dataset_pipeline_unified/live_binding_gate.py` — KEEP / ownership review; dataset workflow.
+- `dataset/dataset_pipeline_unified/reward_laser_verification_20261102/expert_authority_ros_check.py` — KEEP / ownership review; dataset workflow.
+- `dataset/dataset_pipeline_unified/tests/test_implementation_readiness.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/dataset_pipeline_unified/tests/test_live_binding_gate.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/history_extension/history_contract.py` — KEEP / ownership review; history data contracts.
+- `dataset/history_extension/history_reference.py` — KEEP / ownership review; history data contracts.
+- `dataset/history_extension/interface_contract.py` — KEEP / ownership review; history data contracts.
+- `dataset/history_extension/sim09_history_audit.py` — KEEP / ownership review; history data contracts.
+- `dataset/history_extension/tests/test_history_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/history_extension/tests/test_history_reference.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/history_extension/tests/test_interface_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/active_pool_review_operator.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_all_training_pool_20261112/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_all_training_pool_20261112/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_all_training_pool_20261112/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_all_training_pool_20261112/run_all_actor.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_all_training_pool_20261112/run_all_apf.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_all_training_pool_20261112/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_all_training_pool_20261112/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_selected_validation_20261116/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_selected_validation_20261116/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_selected_validation_20261116/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_selected_validation_20261116/run_all.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_selected_validation_20261116/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/apf_selected_validation_20261116/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/build_gbl_lower_start_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/catalog_migration.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/certify_staged_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/coverage_activation.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/coverage_obligations.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/coverage_proposal.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/dynamic_box_approach/certify_collection_motion.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/dynamic_box_approach/prepare_collection_scenes.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/dynamic_box_approach/prepare_integration_handoff.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/dynamic_box_approach/publish_expert_pool.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/dynamic_box_approach/run_scene.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_extra_hard_20261028/experimental_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_20261028/finalize_experiment.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_20261028/l_corner_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_20261028/l_corner_experiment.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_20261028/run_l_corner_comparison.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/finalize_experiment.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/l_corner_experiment.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/experimental_l_corner_goal_right_20261028/run_l_corner_comparison.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/family_review_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/feasibility_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/run_failed.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_failed_replay_20261116/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_20261116/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_20261116/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_20261116/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_20261116/run_all.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_20261116/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_20261116/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/run_all.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode1080/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode540/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode540/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode540/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode540/run_all.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode540/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode540/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode800/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode800/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode800/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode800/run_all.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode800/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/frozen_actor_validation_episode800/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/gazebo_smoke_scene.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/gbl_depth_visibility_probe.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/gbl_detour_feasibility_probe.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/gbl_goal_observation_probe.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/geometry_classifier.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/geometry_feasibility.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/goal_behind_obstacle_candidates.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/live_feasibility_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/partition_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/promote_scrambled_start_goal_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/refine_goal_behind_obstacle.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/review_training_pool_operator.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/route_evidence_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/scenario_design.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/scenario_freeze_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/scenario_handoff.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/scenario_materializer.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/scenario_review_freeze.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/scramble_start_goal_catalog.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/tests/test_catalog_migration.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_certify_staged_catalog.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_coverage_activation.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_coverage_obligations.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_coverage_proposal.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_family_review_catalog.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_feasibility_catalog.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_gazebo_smoke_scene.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_geometry_classifier.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_geometry_feasibility.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_live_feasibility_catalog.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_partition_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_route_evidence_catalog.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_scenario_design.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_scenario_freeze_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_scenario_handoff.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_scenario_materializer.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_scenario_review_freeze.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/tests/test_visibility_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/scenario_design/train_pool_comparison_20261112/comparison.launch.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/train_pool_comparison_20261112/comparison_eval_node.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/train_pool_comparison_20261112/prepare_trial.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/train_pool_comparison_20261112/run_remaining_apf.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/train_pool_comparison_20261112/run_trial.sh` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/train_pool_comparison_20261112/train_pool_eval_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/scenario_design/visibility_contract.py` — KEEP / tool review; scenario design or experiment workflow.
+- `dataset/transition_collection/command_chain_contract.py` — KEEP / ownership review; transition data contracts.
+- `dataset/transition_collection/filter_contract.py` — KEEP / ownership review; transition data contracts.
+- `dataset/transition_collection/history_reference_contract.py` — KEEP / ownership review; transition data contracts.
+- `dataset/transition_collection/ledger_contract.py` — KEEP / ownership review; transition data contracts.
+- `dataset/transition_collection/quota_contract.py` — KEEP / ownership review; transition data contracts.
+- `dataset/transition_collection/storage_separation_contract.py` — KEEP / ownership review; transition data contracts.
+- `dataset/transition_collection/teleop_binding_contract.py` — KEEP / ownership review; transition data contracts.
+- `dataset/transition_collection/tests/test_command_chain_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/transition_collection/tests/test_filter_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/transition_collection/tests/test_ledger_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/transition_collection/tests/test_quota_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/transition_collection/tests/test_storage_separation_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/transition_collection/tests/test_teleop_binding_contract.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/transition_collection/tests/test_teleop_evidence.py` — MOVE_TEST / preserve coverage; regression test.
+- `dataset/validate_integration.py` — KEEP / ownership review; dataset workflow.
+- `launch/lab_and_box.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_autonomous_session.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_depth.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_drive.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_expert_recorder.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_expert_session.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_fixed_s8_pilot.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_handler_readiness_smoke.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_handler_zero_action_smoke.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_mat_recording.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_observation.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_sim07_data.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_sim08_train.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_sim09_actor.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_sim09_eval.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_sim09_train.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_teleop.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_qbot2e_tld3_actor.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/lab_three_obstacles.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/qbot2e_APF.launch.py` — KEEP; ROS launch / process boundary.
+- `launch/qbot2e_DWA.launch.py` — KEEP; ROS launch / process boundary.
+- `real_test/launch/real_test.launch.py` — KEEP; real-world test workflow.
+- `real_test/tests/test_clearance.py` — MOVE_TEST / preserve coverage; regression test.
+- `real_test/tests/test_run_batch.py` — MOVE_TEST / preserve coverage; regression test.
+- `real_test/tests/test_run_capture.py` — MOVE_TEST / preserve coverage; regression test.
+- `real_test/tests/test_runtime_safety.py` — MOVE_TEST / preserve coverage; regression test.
+- `real_test/tests/test_summarize_results.py` — MOVE_TEST / preserve coverage; regression test.
+- `real_test/tools/generate_scenarios.py` — KEEP; real-world test workflow.
+- `real_test/tools/plot_results.py` — KEEP; real-world test workflow.
+- `real_test/tools/run_batch.py` — KEEP; real-world test workflow.
+- `real_test/tools/run_capture.py` — KEEP; real-world test workflow.
+- `real_test/tools/runtime_isolation.py` — KEEP; real-world test workflow.
+- `real_test/tools/summarize_results.py` — KEEP; real-world test workflow.
+- `real_test/tools/validate_scenarios.py` — KEEP; real-world test workflow.
+- `src/QbotTeleopEventObserver.qml` — KEEP; Gazebo GUI plugin.
+- `src/qbot_teleop_event_observer.cc` — KEEP; Gazebo GUI plugin.

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eo pipefail
+ROOT=/home/tung/qbot2e_path_planning/src/qbot2e_sim
+HERE="$ROOT/dataset/scenario_design/apf_all_training_pool_20261112"
+OUT="$ROOT/training_runs/apf_all_training_pool_20261112"
+for index in {1..64}; do
+  printf 'Starting frozen actor scene %s of 64\n' "$index"
+  timeout --signal=INT --kill-after=15 240 "$HERE/run_trial.sh" "$index" tld3 > "$OUT/actor_scene_${index}.log" 2>&1
+  /home/tung/.venv/bin/python - "$HERE/protocol.json" "$OUT" "$index" <<'PY'
+import csv,json,sys
+from pathlib import Path
+protocol=Path(sys.argv[1]);root=Path(sys.argv[2]);index=int(sys.argv[3]);scene=json.loads(protocol.read_text())['scenario_instance_ids'][index-1]; path=root/f'{index:02d}_{scene}'/'tld3'/'evaluation_metrics.csv'
+rows=list(csv.DictReader(path.open())) if path.exists() else []
+if len(rows)!=1 or rows[0].get('outcome') not in {'success','collision','timeout'}:raise SystemExit(f'No verified terminal result for scene {index}: {path}')
+print(f"Actor {index}/64: {rows[0]['outcome']}, {rows[0]['steps']} steps",flush=True)
+PY
+done
