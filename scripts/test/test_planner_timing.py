@@ -62,8 +62,8 @@ class PlannerTimingSurfaceTests(unittest.TestCase):
 
     def test_all_controller_nodes_use_the_shared_hook(self) -> None:
         sources = {
-            "apf": SCRIPTS / "apf_controller.py",
-            "dwa": SCRIPTS / "dwa_controller.py",
+            "apf": SCRIPTS.parent / "core" / "controllers.py",
+            "dwa": SCRIPTS.parent / "core" / "controllers.py",
             "tld3": SCRIPTS / "tld3_actor_node.py",
         }
         for controller, path in sources.items():
