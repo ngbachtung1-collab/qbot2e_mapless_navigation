@@ -63,7 +63,7 @@ def transfer(to_validation,tokens):
    if r['scenario_instance_id'] in target:valrows.append({**copy.deepcopy(r),'partition':'VALIDATION_POOL','partition_reason':'USER_SELECTED_VALIDATION_POOL','original_partition':'TRAIN_POOL'})
   cat=VAL/'scenario_manifest.jsonl';cat.write_text(''.join(json.dumps(r,sort_keys=True,separators=(',',':'))+'\n' for r in valrows));create_index(VAL/'materialization_index.json',cat,[entries[r['scenario_instance_id']] for r in valrows],'USER_SELECTED_VALIDATION_POOL')
   split['scenario_instance_ids']=[r['scenario_instance_id'] for r in allrows if r['scenario_instance_id'] in target];split['active']=True;split['pool_edited_since_split']=True;split['note']='User-selected validation scenes; total pool snapshot retains all scenes.';dump(SPLIT/'split.json',split)
-  subprocess.run([sys.executable,str(ROOT/'scripts/build_reviewed_mixed_training_pool.py')],check=True,env={**os.environ,'PYTHONPATH':str(ROOT/'scripts')})
+  subprocess.run([sys.executable,str(ROOT/'tools/scenario_design.py'),'build-reviewed-pool'],check=True,env={**os.environ,'PYTHONPATH':str(ROOT/'scripts')})
   actual=rows(ACTIVE/'scenario_manifest.jsonl');ids={r['scenario_instance_id'] for r in actual}
   if ids!=set(original)-target:raise ValueError('rebuilt training pool does not match selected membership')
   for r in valrows:load_s8_runtime_scenario(manifest_path=cat,materialization_index_path=VAL/'materialization_index.json',scenario_instance_id=r['scenario_instance_id'],require_train_pool=False,require_contact_system=True)
