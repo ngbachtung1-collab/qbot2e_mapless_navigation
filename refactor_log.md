@@ -1773,3 +1773,20 @@ Top-level module descriptions and definitions below are extracted from the curre
 - `scripts/unified_traceability.py`: Create immutable raw-depth links for append-only unified ledger rows. Definitions: `_canonical_hash`, `_observation_index`, `build_transition_links`, `_read_jsonl`, `write_transition_links`.
 - `scripts/unified_traceability_links.py`: Command-line wrapper for exact unified transition/raw-depth linking. Definitions: `main`.
 - `scripts/validation_checklist_tracker.py`: Track evidence-backed progress for a Markdown validation checklist. Definitions: `now_utc`, `sha256_bytes`, `item_id`, `parse_checklist`, `load_state`, `synchronize`, `atomic_write`, `resolve_item`, `print_summary`, `build_parser`, `main`.
+
+## A02 non-code file consumers
+
+Literal search of JSON, JSONL, YAML, Markdown and XML files up to 5 MiB under `dataset/`, `params/`, and `real_test/`; records may be historical evidence rather than active configuration. Larger, binary, dynamically constructed and external references are not covered. Preserve the original evidence and verify any active readers.
+
+- `dataset/dataset_pipeline_unified/FINAL_INTEGRATED_AUDIT_2026-10-26.md` references `collection_handoff.py`, `unified_traceability.py`.
+- `dataset/dataset_pipeline_unified/H4_PREFLIGHT_2026-10-26.json` references `h9_training_readiness.py`, `sim09_checkpoint_compatibility.py`.
+- `dataset/dataset_pipeline_unified/LIVE_EXECUTION_AUDIT.md` references `teleop_evidence.py`, `unified_traceability_links.py`.
+- `dataset/dataset_pipeline_unified/collection_capture_gap_matrix.md` references `tld3_td3.py`, `tld3_train_node_sim09.py`.
+- `dataset/dataset_pipeline_unified/collection_manifest.yaml` references `qbot_observation.py`, `tld3_episode_manager.py`, `tld3_networks.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`.
+- `dataset/dataset_pipeline_unified/history_manifest.yaml` references `tld3_actor_node.py`, `tld3_networks.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`.
+- `dataset/dataset_pipeline_unified/inspection_manifest.yaml` references `qbot_observation.py`, `tld3_eval_node_sim09.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`.
+- `dataset/dataset_pipeline_unified/integration_evidence.md` references `collection_handoff.py`, `collection_replay_adapter.py`, `collection_session_manager.py`, `collection_session_runtime.py`, `expert_collection_host.py`, `expert_episode_lifecycle_node.py`, `expert_recorder_runtime.py`, `expert_transition_core.py`, `expert_transition_recorder.py`, `fixed_s8_transition_pilot_validate.py`, `h9_training_readiness.py`, `handler_readiness_smoke.py`, `qbot_observation.py`, `raw_depth_capture.py`, `s8_runtime_scenario.py`, `scenario_manifest_binding.py`, `sim09_checkpoint_compatibility.py`, `sim09_expert_step_authority_node.py`, `sim09_step_evaluator.py`, `tld3_episode_manager.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`, `unified_collection_dry_run.py`, `unified_traceability.py`.
+- `dataset/dataset_pipeline_unified/integration_state.json` references `collection_handoff.py`, `collection_replay_adapter.py`, `expert_episode_contract.py`, `expert_episode_lifecycle_node.py`, `expert_recorder_publishers.py`, `expert_recorder_runtime.py`, `expert_tick_contract.py`, `expert_transition_core.py`, `expert_transition_recorder.py`, `fixed_s8_transition_pilot_validate.py`, `h9_training_readiness.py`, `s8_runtime_scenario.py`, `sim09_checkpoint_compatibility.py`, `sim09_expert_step_authority_node.py`, `sim09_expert_tick_authority.py`, `sim09_step_evaluator.py`, `unified_collection_dry_run.py`.
+- `dataset/dataset_pipeline_unified/scenario_bindings.json` references `qbot_observation.py`, `tld3_episode_manager.py`.
+- `real_test/interface_bindings.yaml` references `planner_timing.py`, `qbot_observation.py`, `tld3_episode_manager.py`, `tld3_eval_node_sim09.py`, `tld3_metrics.py`, `tld3_networks.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`.
+- `real_test/task.md` references `qbot_observation.py`, `tld3_episode_manager.py`, `tld3_networks.py`, `tld3_td3.py`, `tld3_train_node_sim09.py`.
