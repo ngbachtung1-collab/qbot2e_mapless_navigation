@@ -2917,3 +2917,64 @@ The trainer loaded the copies at episode 1,120 / 88,905 transitions on CUDA, ran
 ### A03 live frozen evaluation smoke
 
 Ran `lab_qbot2e_sim09_eval.launch.py` headless in ROS domain 122 and Gazebo partition `qbot_refactor_eval_20261130`, using quick holdout `CAND_b9bb1551731bb941` (source S005), one repetition, a copied reference checkpoint, and metrics under `/tmp/qbot_refactor_eval/metrics`. The evaluator reported **COMPLETE** after one timeout episode of 600 steps; it wrote one metrics row with return -11.76379859 and goal progress -0.784253 m. This is a completed workflow smoke, not a claim of successful navigation or representative model performance. The copied and original checkpoint SHA-256 remained `1b7f85c1c57c77ff89c39c44983e69d289d07ef60c60fec80b411738cc13c51b`. The launch kept the stopped system alive after completion; the 120-second outer timeout sent SIGINT and exited 124, with some nodes reporting exit -2 on shutdown. Evaluation log: `/tmp/qbot_refactor_eval/launch.log`.
+
+### A03 exact offline failure identifiers
+
+The first list is the isolated full `scripts/test` run; the second is the targeted original-workspace rerun. Full transient logs contain tracebacks; these identifiers preserve the comparison baseline.
+
+**Isolated full suite (18):**
+
+```text
+FAILED scripts/test/test_c6_mixed_replay_integration.py::MixedReplayIntegrationTest::test_real_frozen_bank_and_live_h9_reach_one_native_optimizer_update
+FAILED scripts/test/test_fixed_s8_transition_pilot_validate.py::FixedS8TransitionPilotValidateTest::test_accepts_explicit_warmup_but_reports_actor_limitation
+FAILED scripts/test/test_fixed_s8_transition_pilot_validate.py::FixedS8TransitionPilotValidateTest::test_certifies_live_actor_h9_row_and_payloads
+FAILED scripts/test/test_fixed_s8_transition_pilot_validate.py::FixedS8TransitionPilotValidateTest::test_ignores_unbound_startup_observation_not_referenced_by_transition
+FAILED scripts/test/test_fixed_s8_transition_pilot_validate.py::FixedS8TransitionPilotValidateTest::test_rejects_changed_raw_payload
+FAILED scripts/test/test_fixed_s8_transition_pilot_validate.py::FixedS8TransitionPilotValidateTest::test_rejects_live_actor_without_nine_history_references
+FAILED scripts/test/test_fixed_s8_transition_pilot_validate.py::FixedS8TransitionPilotValidateTest::test_rejects_unbound_observation_when_transition_references_it
+FAILED scripts/test/test_reward_sync_failure.py::test_missing_successor_publishes_integrity_failure_and_stops_controller
+FAILED scripts/test/test_scheduled_resume.py::test_matching_scheduled_run_is_validated
+FAILED scripts/test/test_scheduled_resume.py::test_changed_replay_is_rejected
+FAILED scripts/test/test_scheduled_resume.py::test_conflicting_selection_is_rejected
+FAILED scripts/test/test_scheduled_resume.py::test_interrupted_save_recovers_previous_replay
+FAILED scripts/test/test_scheduled_resume.py::test_backup_is_used_if_primary_is_missing
+FAILED scripts/test/test_scheduled_resume.py::test_hard_process_exit_recovers_last_complete_pair
+FAILED scripts/test/test_sim09_compound_collision_regression.py::test_l_and_v_runtime_geometry_matches_certified_materialization
+FAILED scripts/test/test_sim09_compound_collision_regression.py::test_v_arm_angles_are_not_silently_flattened
+FAILED scripts/test/test_sim09_compound_collision_regression.py::test_collision_reward_and_scale_are_unchanged
+FAILED scripts/test/test_sim09_handler_trace_regression.py::test_approved_rectangle_preserves_geometry_actions_rewards_and_terminal
+```
+
+**Original-workspace rerun (12):**
+
+```text
+FAILED scripts/test/test_c6_mixed_replay_integration.py::MixedReplayIntegrationTest::test_real_frozen_bank_and_live_h9_reach_one_native_optimizer_update
+FAILED scripts/test/test_reward_sync_failure.py::test_missing_successor_publishes_integrity_failure_and_stops_controller
+FAILED scripts/test/test_scheduled_resume.py::test_matching_scheduled_run_is_validated
+FAILED scripts/test/test_scheduled_resume.py::test_changed_replay_is_rejected
+FAILED scripts/test/test_scheduled_resume.py::test_conflicting_selection_is_rejected
+FAILED scripts/test/test_scheduled_resume.py::test_interrupted_save_recovers_previous_replay
+FAILED scripts/test/test_scheduled_resume.py::test_backup_is_used_if_primary_is_missing
+FAILED scripts/test/test_scheduled_resume.py::test_hard_process_exit_recovers_last_complete_pair
+FAILED scripts/test/test_sim09_compound_collision_regression.py::test_l_and_v_runtime_geometry_matches_certified_materialization
+FAILED scripts/test/test_sim09_compound_collision_regression.py::test_v_arm_angles_are_not_silently_flattened
+FAILED scripts/test/test_sim09_compound_collision_regression.py::test_collision_reward_and_scale_are_unchanged
+FAILED scripts/test/test_sim09_handler_trace_regression.py::test_approved_rectangle_preserves_geometry_actions_rewards_and_terminal
+```
+
+### A03 live expert readiness probe (partial)
+
+Launched `scripts/expert_collection_host.py` headless with the reviewed-pool manifest/index, scenario `CAND_ef66dff119db266d`, artifact/review roots under `/tmp/qbot_refactor_expert`, ROS domain 123 and Gazebo partition `qbot_refactor_expert_20261130`. It wrote `READY_FOR_COMMAND_PASSIVE_EXPERT_SESSION`; readiness evidence showed a fresh initial observation, verified scene/pose/goal and zero motion commands. The probe was then canceled via its temporary `--cancel-path`. The host exited 1 with an uncaught `ExpertCollectionHostError: OPERATOR_SKIP_REQUESTED`; no probe processes remained. This pre-existing cancellation behavior is documented without changing it. No human keyboard action, completed expert episode, quality review or transition finalization was exercised, so the full expert collection gate remains **BLOCKED/NOT RUN**, not passed. Evidence: `/tmp/qbot_refactor_expert/`.
+
+### A03 live smoke command arguments
+
+All commands sourced `/home/tung/.venv/bin/activate` and `/home/tung/qbot2e_path_planning/install/setup.bash`, set `PYTHONPATH=/usr/lib/python3/dist-packages:${PYTHONPATH:-}`, set `ROS_LOG_DIR` under their corresponding `/tmp/qbot_refactor_*` directory, and used a separate `ROS_DOMAIN_ID` and `GZ_PARTITION` as recorded above. The essential invoked commands were:
+
+```text
+ros2 launch qbot2e_sim lab_qbot2e_handler_readiness_smoke.launch.py readiness_smoke_enabled:=true gui:=false world:=/home/tung/qbot2e_path_planning/src/qbot2e_sim/dataset/scenario_design/active_pool_review/generated/CAND_ef66dff119db266d/world.sdf scenario_manifest:=/home/tung/qbot2e_path_planning/src/qbot2e_sim/dataset/scenario_design/reviewed_mixed_training_pool_staged/scenario_manifest.jsonl materialization_index:=/home/tung/qbot2e_path_planning/src/qbot2e_sim/dataset/scenario_design/reviewed_mixed_training_pool_staged/materialization_index.json scenario_instance_id:=CAND_ef66dff119db266d request_id:=qbot-refactor-readiness-001 run_id:=qbot-refactor-baseline output_path:=/tmp/qbot_refactor_live/readiness.json setup_timeout_s:=60.0
+python scripts/autonomous_collection_host.py --scenario-manifest dataset/scenario_design/reviewed_mixed_training_pool_staged/scenario_manifest.jsonl --materialization-index dataset/scenario_design/reviewed_mixed_training_pool_staged/materialization_index.json --artifact-root /tmp/qbot_refactor_autonomous/artifacts --session-id refactor-baseline --scenario-instance-id CAND_ef66dff119db266d --target 10000 --seed 20261023 --max-episodes 1 --startup-timeout-s 60 --completion-timeout-s 65
+python scripts/expert_collection_host.py --scenario-manifest dataset/scenario_design/reviewed_mixed_training_pool_staged/scenario_manifest.jsonl --materialization-index dataset/scenario_design/reviewed_mixed_training_pool_staged/materialization_index.json --artifact-root /tmp/qbot_refactor_expert/artifacts --review-root /tmp/qbot_refactor_expert/reviews --session-id refactor-expert-baseline --scenario-instance-id CAND_ef66dff119db266d --target 10000 --max-episodes 1 --startup-timeout-s 60 --review-timeout-s 60 --cancel-path /tmp/qbot_refactor_expert/cancel --headless
+ros2 launch qbot2e_sim lab_qbot2e_sim09_eval.launch.py gui:=false world:=/home/tung/qbot2e_path_planning/src/qbot2e_sim/dataset/scenario_design/generated_contact_v2/CAND_b9bb1551731bb941/world.sdf fixed_s8_scenario_instance_id:=CAND_b9bb1551731bb941 evaluation_panel:=quick evaluation_repetitions:=1 checkpoint_path:=/tmp/qbot_refactor_training/input/checkpoint.pt metrics_directory:=/tmp/qbot_refactor_eval/metrics clear_previous_evaluation:=false
+```
+
+The training launch included the same arguments constructed by `run_sim09_training.py` for resumed v11 training, with GUI disabled, observer disabled, input/output/metrics redirected to `/tmp/qbot_refactor_training`, and `maximum_environment_steps:=88910`. Exact launch command and all launch events are retained in `/tmp/qbot_refactor_training/launch.log` and the command invocation is recorded in the conversation; this abbreviated record is not a full self-contained training reproduction command.
