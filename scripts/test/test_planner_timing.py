@@ -11,7 +11,7 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from planner_timing import (  # noqa: E402
+from core.metrics import (  # noqa: E402
     DEADLINE_BUDGET_MS,
     PlannerTimer,
     PlannerTimingRecord,
@@ -68,13 +68,13 @@ class PlannerTimingSurfaceTests(unittest.TestCase):
         }
         for controller, path in sources.items():
             text = path.read_text(encoding="utf-8")
-            self.assertIn("from planner_timing import PlannerTimingPublisher", text)
+            self.assertIn("from core.metrics import PlannerTimingPublisher", text)
             self.assertIn(f'PlannerTimingPublisher(self, "{controller}")', text)
             self.assertIn(".measure(", text)
             self.assertIn(".publish_sample(", text)
 
     def test_timer_uses_high_resolution_monotonic_clock(self) -> None:
-        source = (SCRIPTS / "planner_timing.py").read_text(encoding="utf-8")
+        source = (SCRIPTS.parent / "core" / "metrics.py").read_text(encoding="utf-8")
         self.assertIn("time.perf_counter_ns", source)
 
 

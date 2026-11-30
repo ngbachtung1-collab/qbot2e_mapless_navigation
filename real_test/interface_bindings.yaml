@@ -120,8 +120,8 @@ episode:
   terminal_event_function: TLD3EpisodeManager._emit_episode_feedback
   event_topic: /qbot2e/trial_event
   event_message_type: std_msgs/msg/String
-  event_encoder: planner_timing.encode_trial_event
-  event_encoder_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/planner_timing.py
+  event_encoder: core.metrics.encode_trial_event
+  event_encoder_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/metrics.py
   start_event: TRIAL_START
   terminal_events:
   - SUCCESS
@@ -141,8 +141,8 @@ episode:
     reached, unless maximum_episodes is reached. Scenario pose and goal use episode-local coordinates.
 metrics:
   source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py
-  collector: TLD3Simulation09EvaluationNode._finish_episode using tld3_metrics.CsvSink
-  collector_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_metrics.py
+  collector: TLD3Simulation09EvaluationNode._finish_episode using core.metrics.CsvSink
+  collector_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/metrics.py
   result_output: /home/tung/.ros/qbot2e_tld3/simulation_09/evaluation_metrics.csv
   result_output_kind: runtime output, not a required input path; created by evaluator
   trajectory_output: /home/tung/.ros/qbot2e_tld3/simulation_09/evaluation_trajectory.csv
@@ -331,7 +331,7 @@ verification:
     existing metrics files also exist
   protected_sha256:
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/td3.py: eb02cb78cae9c810f7c47adf5d2247f611c9c433a1ddc394da127236065cbc78
-    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py: b5c21d5ec25fb9cd78300366c90027074feca0e5695028c04027a18308716278
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/evaluate.py: 990f4696c3beaa601db3c8beb8653e7ed2ccf5340fb75d9cf6d4c9384ed18896
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/observation.py: 86aae96148a8e90e3b88982bdade0fdd00959f916e5b11b4440fe647517b95be
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/train.py: 6dc4ad9690cde723d4c5262b879dd3ca20e6c13579f76e34ab2b7f588fbb0273
     /home/tung/qbot2e_path_planning/src/qbot2e_sim/core/networks.py: 0bdd60045a665d2597fbd295d6d0ecb22816a7121e96f10d71d6c65bf00ebfa2

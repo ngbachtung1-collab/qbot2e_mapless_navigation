@@ -37,7 +37,7 @@ from core.observation import LaserBuffer
 
 from qbot2e_sim.msg import QbotObservation
 from core.episode_manager import TLD3EpisodeManager
-from tld3_metrics import CsvSink, safe_mean
+from core.metrics import CsvSink, safe_mean
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
 from core.reward import static_proximity_reward

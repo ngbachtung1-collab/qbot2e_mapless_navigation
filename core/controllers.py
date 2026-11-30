@@ -23,7 +23,7 @@ from rclpy.qos import qos_profile_sensor_data
 from ros_gz_interfaces.msg import Contacts
 
 from qbot2e_sim.msg import QbotObservation
-from planner_timing import PlannerTimingPublisher
+from core.metrics import PlannerTimingPublisher
 
 
 SECTOR_COUNT = 18

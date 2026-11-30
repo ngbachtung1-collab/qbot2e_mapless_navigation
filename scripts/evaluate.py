@@ -24,10 +24,10 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 
 from qbot2e_sim.msg import QbotObservation
-from actor_mat_recorder import ActorMatRecorder
-from planner_timing import PlannerTimingPublisher
+from core.metrics import ActorMatRecorder
+from core.metrics import PlannerTimingPublisher
 from core.episode_manager import TLD3EpisodeManager
-from tld3_metrics import CsvSink
+from core.metrics import CsvSink
 from core.episode_manager import save_unverified_episode
 from core.episode_manager import TerminalRosHandshakeMixin
 from core.episode_manager import TerminalTrainerClient

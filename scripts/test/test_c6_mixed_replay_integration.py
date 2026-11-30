@@ -18,7 +18,7 @@ from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent
 from tld3_training_core import Transition
-from tld3_metrics import CsvSink
+from core.metrics import CsvSink
 from core.dataset import AppendOnlyLedger
 from train import TLD3Simulation09TrainingNode
 

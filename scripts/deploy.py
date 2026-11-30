@@ -20,7 +20,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 
 from qbot2e_sim.msg import QbotObservation
-from planner_timing import PlannerTimingPublisher
+from core.metrics import PlannerTimingPublisher
 from core.networks import OBSERVATION_DIM, TLD3Actor
 
 

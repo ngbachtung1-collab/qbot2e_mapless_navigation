@@ -10,7 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tld3_training_observer import GrowingCsv, rolling, validation_groups
-from training_observer_telemetry import append_actual_sample_counts, append_fixed_probe_summary
+from core.metrics import append_actual_sample_counts, append_fixed_probe_summary
 
 
 class TrainingObserverTest(unittest.TestCase):

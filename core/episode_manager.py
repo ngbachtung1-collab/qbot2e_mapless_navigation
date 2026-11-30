@@ -1610,7 +1610,7 @@ from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from qbot2e_sim.msg import QbotObservation
 from core.gazebo_interface import ScenePoseVerificationError, verify_materialized_pose_info
-from planner_timing import TrialEvent, encode_trial_event
+from core.metrics import TrialEvent, encode_trial_event
 from core.scenario_manager import ApprovedPoolSampler, FixedScenarioSampler, load_s8_runtime_scenario, pool_environment_signature, ScenarioManager, ScenarioContractError, load_binding
 from core.autonomous_collection import HeldRandomExplorationPolicy
 from core.reward import RewardConfig, compute_reward

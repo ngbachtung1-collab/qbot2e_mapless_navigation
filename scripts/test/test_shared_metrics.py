@@ -14,7 +14,7 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 
-from metric_aggregator import (  # noqa: E402
+from core.metrics import (  # noqa: E402
     aggregate_csv_files,
     aggregate_metrics,
     validate_comparative_metadata,
@@ -26,7 +26,7 @@ from metric_collector import (  # noqa: E402
     TRIAL_FIELDS,
     MetricCollectorCore,
 )
-from planner_timing import PlannerTimingRecord, TrialEvent  # noqa: E402
+from core.metrics import PlannerTimingRecord, TrialEvent  # noqa: E402
 
 
 def event(
@@ -279,7 +279,7 @@ class AggregatorSurfaceTests(unittest.TestCase):
         metric_files = sorted(SCRIPTS.glob("*metric*.py"))
         self.assertEqual(
             [path.name for path in metric_files],
-            ["metric_aggregator.py", "metric_collector.py", "tld3_metrics.py"],
+            ["metric_aggregator.py", "metric_collector.py"],
         )
         collector_source = (SCRIPTS / "metric_collector.py").read_text(encoding="utf-8")
         self.assertNotIn("compute_apf_command", collector_source)
