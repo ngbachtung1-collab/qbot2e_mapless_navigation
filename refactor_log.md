@@ -59,6 +59,10 @@ Partial restore check: extracted the reference checkpoint, replay, reviewed-pool
 
 Collection commands identified from the wrappers: `scripts/run_expert_collection.sh` invokes `expert_collection_operator.py`, which defaults to the v11 scrambled-start expert manifest/index and `dataset/collection_runs/expert_extension_v2`; `scripts/run_autonomous_collection.sh` invokes `autonomous_collection_operator.py`, which defaults to the autonomous remaining-98 manifest and `dataset/collection_runs/autonomous_exploration_v1`. The latter provides `status` through the shell wrapper. Both can create or update collection artifacts when launched and must use explicitly disposable roots for tests.
 
+Installed-workspace baseline: after sourcing `/home/tung/qbot2e_path_planning/install/setup.bash`, `ros2 pkg prefix qbot2e_sim` resolves to `/home/tung/qbot2e_path_planning/install/qbot2e_sim`. All 109 unique Python paths explicitly named in `CMakeLists.txt` were found under its `lib/qbot2e_sim`; all were symlinks and their bytes matched the current source at the time of inspection. The installed Sim09 trainer and launch file are also symlinks to the source tree. Therefore source edits immediately affect the existing installed system; the Git baseline and the separate asset archive are needed for rollback, and live work must use isolation. This check does not prove the package builds from a clean workspace.
+
+Other artifact roots present locally include `training_runs/` (17 GiB total), `handler_artifacts/`, `training_manager_artifacts/`, `validation_artifacts/`, and `real_test/results/`. The local archive includes only the selected run, not the other runtime roots or other training runs. Evaluation and deployment launch entry points include `launch/lab_qbot2e_sim09_eval.launch.py` and `launch/lab_qbot2e_sim09_actor.launch.py`; the actor launch defaults to motion disabled. APF and DWA have separate launch files. These are identified entry points; current experiment-specific arguments still need to be captured by live workflow tracing.
+
 ### CMake-installed scenario asset inventory
 
 SHA-256 and relative path, captured without modifying the assets:
