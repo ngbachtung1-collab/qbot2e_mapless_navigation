@@ -1952,6 +1952,8 @@ Manual resolution of eight repeated comparison workflow families: their `run_all
 
 Byte-hash comparison across the eight workflow directories found 3 distinct `comparison.launch.py` contents, 2 distinct `comparison_eval_node.py` contents, 3 distinct `train_pool_eval_contract.py` contents, and 8 distinct versions each of `prepare_trial.py` and `run_trial.sh`. Shared names therefore do not establish equivalence. Preserve the selected-validation variant and each workflow's configuration and output destinations when considering consolidation.
 
+The two `experimental_l_corner*_20261028/run_l_corner_comparison.sh` files are byte-identical. Both hardcode `experimental_l_corner_20261028`, including the script stored under `experimental_l_corner_goal_right_20261028`; that copy therefore points to the original experiment directory rather than its own sibling files. This is a pre-existing source finding, not proof of the user's intended workflow, and has not been executed or changed. Do not infer independent goal-right behavior from the script's location or silently redirect it during this refactor.
+
 - `dataset/dataset_inspection/actor_evidence_contract.py`: `dataset/dataset_inspection/tests/test_actor_evidence_contract.py`.
 - `dataset/dataset_inspection/aggregation_contract.py`: `dataset/dataset_inspection/tests/test_aggregation_contract.py`.
 - `dataset/dataset_inspection/behavior_contract.py`: `dataset/dataset_inspection/tests/test_behavior_contract.py`.
