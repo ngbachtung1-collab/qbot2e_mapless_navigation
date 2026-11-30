@@ -1,0 +1,11 @@
+schema_version: 1
+scenario_manifest: scenarios/scenarios.yaml
+scenario_manifest_checksum_algorithm: sha256
+scenario_manifest_checksum: 9a632b62cc7f713c63d8a91ad3884ea3b0dfb50d39d79b5b739d43fdd1074000
+scenario_count: 100
+geometrically_valid_count: 100
+route_valid_count: 100
+route_validator:
+  method: four_connected_bfs
+  resolution_m: 0.1
+  robot_inflation_radius_m: 0.175

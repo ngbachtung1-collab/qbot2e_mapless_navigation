@@ -1,0 +1,48 @@
+schema_version: 1
+
+# All dimensions are in metres. The 0.50 m height is inherited from the
+# production box_obstacle collision and visual geometry. Scenario generation
+# copies these records verbatim so the same size_xyz drives Gazebo collision
+# and visual geometry.
+obstacles:
+  small_box:
+    primitive: box
+    size_xyz: [0.50, 0.50, 0.50]
+
+  medium_box:
+    primitive: box
+    size_xyz: [0.80, 0.80, 0.50]
+
+  large_box:
+    primitive: box
+    size_xyz: [1.20, 1.20, 0.50]
+
+  long_bar:
+    primitive: box
+    size_xyz: [1.60, 0.35, 0.50]
+
+  # local_pose is [x_m, y_m, z_m, roll_deg, pitch_deg, yaw_deg]. The two
+  # members share a 0.30 x 0.30 m corner and meet at exactly 90 degrees.
+  l_shape:
+    primitive: composite
+    members:
+      - type: box
+        size_xyz: [1.20, 0.30, 0.50]
+        local_pose: [0.45, 0.00, 0.25, 0.0, 0.0, 0.0]
+      - type: box
+        size_xyz: [1.20, 0.30, 0.50]
+        local_pose: [0.00, 0.45, 0.25, 0.0, 0.0, 90.0]
+
+  # The arm centres put their inner ends at the local origin. Orientations
+  # are explicit because scenario/world yaw is applied outside this frame.
+  v_shape:
+    primitive: composite
+    members:
+      - type: box
+        size_xyz: [1.20, 0.30, 0.50]
+        local_pose: [0.4915, -0.3441, 0.25, 0.0, 0.0, 0.0]
+        local_yaw_deg: -35.0
+      - type: box
+        size_xyz: [1.20, 0.30, 0.50]
+        local_pose: [0.4915, 0.3441, 0.25, 0.0, 0.0, 0.0]
+        local_yaw_deg: 35.0

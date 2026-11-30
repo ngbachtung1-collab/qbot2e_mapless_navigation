@@ -1,0 +1,79 @@
+# Dimensions measured between the inner faces of production boundary walls.
+# LARGE_1P5 changes only ground size and boundary wall positions/lengths.
+instances:
+  baseline:
+    world_file: worlds/baseline.world
+    scale: 1.0
+    width_m: 5.0
+    height_m: 5.0
+  large_1p5:
+    world_file: worlds/large_1p5.world
+    scale: 1.5
+    width_m: 7.5
+    height_m: 7.5
+
+# Values below are locked to the production bindings in interface_bindings.yaml.
+# Scenario records are shared by both instances; only their world files differ.
+input_contract:
+  goal_distance_max_raw: 7.0710678118654755
+  goal_distance_clip: "clamp(goal_distance / self._max_goal_distance, 0.0, 1.0)"
+  history_length: 9
+  observation_dim: 22
+  enforce_initial_goal_distance: true
+  enforce_start_goal_pair_equivalence: true
+  alter_production_normalization: false
+
+scenario_generation:
+  default_count: 100
+  max_count: 320
+  base_seed: 3407
+  freeze_generated_layouts: true
+
+  stages:
+    - name: single_obstacle
+      first_id: 1
+      last_id: 20
+      obstacle_count: 1
+
+    - name: two_obstacles
+      first_id: 21
+      last_id: 45
+      obstacle_count: 2
+
+    - name: three_obstacles
+      first_id: 46
+      last_id: 75
+      obstacle_count: 3
+
+    - name: four_obstacles
+      first_id: 76
+      last_id: 100
+      obstacle_count: 4
+
+  optional_extension:
+    first_id: 101
+    last_id: 320
+    obstacle_count_min: 2
+    obstacle_count_max: 4
+    # The frozen S001-S140 prefix keeps its original start pose.  New
+    # extension records use independently sampled, in-bounds start and goal
+    # positions while retaining the approved 1.35--2.05 m separation range.
+    scramble_start_goal_from_id: 141
+
+# The production model declares a 0.35 m nominal footprint diameter and the
+# episode manager uses a 0.175 m robot radius. Clearances below are free space
+# measured from shape edges, including every rotated L/V member. Robot radius
+# is added to robot_clearance_m for both the start and goal checks. The legacy
+# centre-to-shape keepouts remain lower bounds, never replacements for radius.
+placement:
+  obstacle_clearance_m: 0.50
+  robot_clearance_m: 0.50
+  start_keepout_m: 0.35
+  goal_keepout_m: 0.35
+  boundary_keepout_m: 0.175
+  max_sampling_attempts_per_obstacle: 500
+
+run:
+  instance: baseline
+  scenario: S001
+  mode: inspect

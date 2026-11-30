@@ -1,0 +1,349 @@
+# Production bindings only; expressions below document existing source, not executable harness logic.
+schema_version: 1
+runtime_selection: Existing deterministic simulation_09 evaluator; uses the production observation, actor,
+  scaling and episode manager. Training references are recorded separately; do not run training to evaluate
+  a scenario.
+production:
+  main_launch_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/launch/lab_qbot2e_sim09_eval.launch.py
+  world_argument_name: world
+  scenario_argument_name: scenario_file
+  world_half_extent_argument_name: world_half_extent_m
+  default_world_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/worlds/lab_training.sdf
+  training_launch_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/launch/lab_qbot2e_sim09_train.launch.py
+  evaluation_parameters_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_eval.yaml
+  training_parameters_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_training.yaml
+  scenario_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_scenarios.yaml
+  bridge_parameters_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_bridge.yaml
+  world_argument_authorization: User authorized the world argument and Task 08 fixed-scenario interface;
+    all added production launch arguments retain the existing defaults.
+observation:
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  message_definition_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/msg/QbotObservation.msg
+  topic: /qbot2e/observation
+  message_type: qbot2e_sim/msg/QbotObservation
+  callback_or_builder: QbotObservationNode._publish_observation
+  observation_vector_field: message.vector
+  depth_sector_variable: self._latest_sectors
+  depth_sector_count: 18
+  goal_distance_variable: goal_distance
+  goal_angle_variable: goal_angle
+  linear_velocity_variable: self._linear_velocity
+  angular_velocity_variable: self._angular_velocity
+  vector_order:
+  - depth_sectors[0:18]
+  - goal_distance_normalized
+  - goal_angle_normalized
+  - linear_velocity_normalized
+  - angular_velocity_normalized
+  consumer_callback: TLD3Simulation09EvaluationNode._on_observation
+  publish_rate_hz: 15.0
+history:
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  builder_function: TLD3Simulation09EvaluationNode._on_observation
+  history_variable: self._history
+  history_length: 9
+  observation_dim: 22
+  reset_function: TLD3Simulation09EvaluationNode._activate_episode
+  sequence_builder: TLD3Simulation09EvaluationNode._choose_eval_action
+  sequence_expression: np.stack(tuple(self._history), axis=0).astype(np.float32)
+  sequence_shape:
+  - 9
+  - 22
+  actor_tensor_shape:
+  - 1
+  - 9
+  - 22
+  initialization: Repeat first valid observation history_length times; append one vector per subsequent
+    nonterminal observation. Clear on activation, initial observation, and episode finish.
+normalization:
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  goal_distance_function: 'QbotObservationNode._publish_observation: goal_distance / self._max_goal_distance'
+  goal_distance_max_raw: 7.0710678118654755
+  goal_distance_parameter: maximum_goal_distance_m
+  goal_distance_default_expression: math.sqrt(50.0)
+  goal_distance_clip: clamp(goal_distance / self._max_goal_distance, 0.0, 1.0)
+  goal_angle_function: 'QbotObservationNode._publish_observation: clamp(goal_angle / math.pi, -1.0, 1.0);
+    goal_angle = wrap_to_pi(goal_bearing - robot_yaw_local)'
+  depth_function: 'QbotObservationNode._reduce_depth_to_sectors: clearance = (distance_m - self._near)
+    / (self._far - self._near); normalized[index] = np.float32(clamp(clearance, 0.0, 1.0))'
+  velocity_function: 'QbotObservationNode._publish_observation: clamp(self._linear_velocity / self._max_linear_speed,
+    -1.0, 1.0) and clamp(self._angular_velocity / self._max_angular_speed, -1.0, 1.0)'
+  depth_near_range_m: 0.15
+  depth_far_range_m: 6.0
+  maximum_linear_speed_mps: 0.5
+  maximum_angular_speed_radps: 1.57
+  note: Near range is overridden from observation default 0.50 to 0.15 by both sim09 launches. Goal-distance
+    maximum remains the source default. These strings document source only; never implement a second normalization.
+inference:
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  agent_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
+  network_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_networks.py
+  actor_object: self._agent.actor
+  actor_call: 'TLD3Agent.action: self.actor(tensor)[0].detach().cpu().numpy().astype(np.float32)'
+  agent_call: self._agent.action(sequence, exploration=False, rng=self._rng)
+  normalized_action_variable: normalized (TLD3Agent.action), returned as action (TLD3Simulation09EvaluationNode._choose_eval_action)
+  scaling_function: 'TLD3Simulation09EvaluationNode._choose_eval_action: command.linear.x = float(action[0]
+    * self._v_max); command.angular.z = float(action[1] * self._w_max)'
+  cmd_vel_topic: /cmd_vel
+  cmd_vel_message_type: geometry_msgs/msg/Twist
+  command_publisher: self._command_publisher
+  publisher_owner: TLD3EpisodeManager.__init__
+  checkpoint_file: /home/tung/.ros/qbot2e_tld3/simulation_09/simulation_09_latest.pt
+  action_ranges:
+    linear:
+    - 0.0
+    - 1.0
+    angular:
+    - -1.0
+    - 1.0
+  training_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py
+  training_action_function: TLD3Simulation09TrainingNode._choose_training_action
+  training_note: Training uses exploration=True after replay/history warmup and otherwise uses the base
+    action selector; evaluator repeats first observation and uses exploration=False.
+episode:
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
+  terminal_predicate_source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  start_source: 'TLD3EpisodeManager._activate_episode: self._episode_active = True; self._publish_trial_event("TRIAL_START")'
+  success_source: 'TLD3Simulation09EvaluationNode._on_observation: success = current_goal_distance <=
+    self._goal_threshold and not collision'
+  collision_source: 'TLD3Simulation09EvaluationNode._on_observation: collision_reason = self._collision_reason_now();
+    collision = collision_reason is not None'
+  timeout_source: 'TLD3Simulation09EvaluationNode._on_observation: timeout = (step_index + 1) >= self._max_steps
+    and not success and not collision'
+  deadlock_source: null
+  deadlock_note: No independent deadlock condition in the selected evaluator or episode manager. Stalled
+    episodes reach the existing step timeout.
+  reset_function: TLD3EpisodeManager._begin_episode_reset
+  reset_transport_function: TLD3EpisodeManager._world_reset
+  collision_function: TLD3EpisodeManager._collision_reason_now
+  finish_function: TLD3Simulation09EvaluationNode._finish_episode
+  terminal_event_function: TLD3EpisodeManager._emit_episode_feedback
+  event_topic: /qbot2e/trial_event
+  event_message_type: std_msgs/msg/String
+  event_encoder: planner_timing.encode_trial_event
+  event_encoder_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/planner_timing.py
+  start_event: TRIAL_START
+  terminal_events:
+  - SUCCESS
+  - COLLISION
+  - TIMEOUT
+  status_topic: /qbot2e/episode_event
+  goal_threshold_m: 0.15
+  maximum_episode_steps: 600
+  control_rate_hz: 15.0
+  robot_radius_m: 0.175
+  world_half_extent_m: 2.5
+  obstacle_size_x_m: 1.0
+  obstacle_size_y_m: 0.4
+  collision_note: Geometric circle versus oriented box and world-boundary checks. No contact-topic or
+    depth-threshold terminal condition in this chain.
+  reset_note: Manager automatically samples next scenario and resets when inactive and next_episode_due
+    reached, unless maximum_episodes is reached. Scenario pose and goal use episode-local coordinates.
+metrics:
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  collector: TLD3Simulation09EvaluationNode._finish_episode using tld3_metrics.CsvSink
+  collector_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_metrics.py
+  result_output: /home/tung/.ros/qbot2e_tld3/simulation_09/evaluation_metrics.csv
+  result_output_kind: runtime output, not a required input path; created by evaluator
+  trajectory_output: /home/tung/.ros/qbot2e_tld3/simulation_09/evaluation_trajectory.csv
+  metrics_directory_parameter: metrics_directory
+  scenario_outputs: metrics_directory/scenarios/<safe category>/evaluation.csv and evaluation_trajectory.csv
+  training_result_output: /home/tung/.ros/qbot2e_tld3/simulation_09/episode_metrics.csv
+source_evidence:
+- binding: production.world_argument_name
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/launch/lab_qbot2e_sim09_eval.launch.py
+  line: 13
+  exact_source: world_file = LaunchConfiguration("world")
+- binding: observation.callback_or_builder
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 746
+  exact_source: 'def _publish_observation(self) -> None:'
+- binding: observation.topic
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 75
+  exact_source: self.declare_parameter("observation_topic", "/qbot2e/observation")
+- binding: observation.message_type
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 33
+  exact_source: from qbot2e_sim.msg import QbotObservation
+- binding: observation.observation_vector_field
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 834
+  exact_source: message.vector = vector
+- binding: observation.depth_sector_variable
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 156
+  exact_source: self._latest_sectors
+- binding: observation.depth_sector_count
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 36
+  exact_source: SECTOR_COUNT = 18
+- binding: observation.goal_distance_variable
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 787
+  exact_source: goal_distance = math.hypot(delta_x, delta_y)
+- binding: observation.goal_angle_variable
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 789
+  exact_source: goal_angle = wrap_to_pi(goal_bearing - robot_yaw_local)
+- binding: observation.linear_velocity_variable
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 828
+  exact_source: message.linear_velocity_mps = float(self._linear_velocity)
+- binding: observation.angular_velocity_variable
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 830
+  exact_source: message.angular_velocity_radps = float(self._angular_velocity)
+- binding: history.builder_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 252
+  exact_source: 'def _on_observation(self, message: QbotObservation) -> None:'
+- binding: history.history_variable
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 140
+  exact_source: 'self._history: deque[np.ndarray] = deque(maxlen=self._history_length)'
+- binding: history.history_length
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_eval.yaml
+  line: 39
+  exact_source: 'history_length: 9'
+- binding: history.observation_dim
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_networks.py
+  line: 22
+  exact_source: 'OBSERVATION_DIM: Final[int] = 22'
+- binding: history.reset_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 224
+  exact_source: "def _activate_episode(self) -> None:\n        super()._activate_episode()\n        self._history.clear()"
+- binding: history.sequence_expression
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 233
+  exact_source: sequence = np.stack(tuple(self._history), axis=0).astype(np.float32)
+- binding: history.actor_tensor_shape
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
+  line: 435
+  exact_source: tensor = torch.from_numpy(sequence).unsqueeze(0).to(self.device)
+- binding: normalization.goal_distance_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 792
+  exact_source: goal_distance / self._max_goal_distance
+- binding: normalization.goal_distance_max_raw
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 95
+  exact_source: self.declare_parameter("maximum_goal_distance_m", math.sqrt(50.0))
+- binding: normalization.goal_distance_clip
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 791
+  exact_source: "goal_distance_normalized = clamp(\n            goal_distance / self._max_goal_distance,\n\
+    \            0.0,\n            1.0,\n        )"
+- binding: normalization.goal_angle_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 796
+  exact_source: goal_angle_normalized = clamp(goal_angle / math.pi, -1.0, 1.0)
+- binding: normalization.depth_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 443
+  exact_source: clearance = (distance_m - self._near) / (self._far - self._near)
+- binding: normalization.velocity_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 797
+  exact_source: "linear_velocity_normalized = clamp(\n            self._linear_velocity / self._max_linear_speed,\n\
+    \            -1.0,\n            1.0,\n        )"
+- binding: normalization.velocity_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py
+  line: 802
+  exact_source: "angular_velocity_normalized = clamp(\n            self._angular_velocity / self._max_angular_speed,\n\
+    \            -1.0,\n            1.0,\n        )"
+- binding: normalization.depth_near_range_m
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/launch/lab_qbot2e_sim09_eval.launch.py
+  line: 45
+  exact_source: '"near_range_m": 0.15'
+- binding: inference.actor_object
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
+  line: 409
+  exact_source: self.actor = TLD3Actor(**actor_kwargs).to(self.device)
+- binding: inference.actor_call
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
+  line: 436
+  exact_source: normalized = self.actor(tensor)[0].detach().cpu().numpy().astype(np.float32)
+- binding: inference.agent_call
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 237
+  exact_source: "self._agent.action(\n                sequence, exploration=False, rng=self._rng\n   \
+    \         )"
+- binding: inference.normalized_action_variable
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py
+  line: 445
+  exact_source: return normalized
+- binding: inference.scaling_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 245
+  exact_source: "command.linear.x = float(action[0] * self._v_max)\n        command.angular.z = float(action[1]\
+    \ * self._w_max)\n        self._command_publisher.publish(command)"
+- binding: inference.cmd_vel_topic
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_eval.yaml
+  line: 7
+  exact_source: 'command_topic: /cmd_vel'
+- binding: inference.publisher_owner
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
+  line: 306
+  exact_source: self._command_publisher = self.create_publisher(Twist, self._command_topic, 10)
+- binding: episode.start_source
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
+  line: 1032
+  exact_source: self._publish_trial_event("TRIAL_START")
+- binding: episode.success_source
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 285
+  exact_source: success = current_goal_distance <= self._goal_threshold and not collision
+- binding: episode.collision_source
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 282
+  exact_source: "collision_reason = self._collision_reason_now()\n        collision = collision_reason\
+    \ is not None"
+- binding: episode.timeout_source
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 286
+  exact_source: timeout = (step_index + 1) >= self._max_steps and not success and not collision
+- binding: episode.reset_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
+  line: 865
+  exact_source: 'def _begin_episode_reset(self) -> None:'
+- binding: episode.terminal_event_function
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
+  line: 1144
+  exact_source: self._publish_trial_event(outcome.upper())
+- binding: episode.event_topic
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py
+  line: 115
+  exact_source: self.declare_parameter("trial_event_topic", "/qbot2e/trial_event")
+- binding: metrics.collector
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 402
+  exact_source: self._eval_sink.write(payload)
+- binding: metrics.result_output
+  source_file: /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py
+  line: 166
+  exact_source: self._eval_sink = CsvSink(metrics_dir / "evaluation_metrics.csv", EVAL_FIELDS)
+verification:
+  task: '00'
+  acceptance: PASS with explicitly user-authorized world launch argument exception
+  source_check: 42 source excerpts and 10 qualified methods validated; 17 required input files exist;
+    existing metrics files also exist
+  protected_sha256:
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_td3.py: 58c3b5429c9ed76327030f9da3fefcf55cc79716b7b5b1e8b96fecdbedaf8223
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_eval_node_sim09.py: d5f49e950e3a3650aef266796fb7c8a5ea8171898e7fba24d61877afb7b2043a
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/qbot_observation.py: d7269fe9d36c650f1de08a126716c37d24f136254e030ac7d328401ea0c931b1
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_train_node_sim09.py: fbee61b73b0726de01a2bc612ea1336300416297fb97ab670f8e171938a5ab5d
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_networks.py: 0bdd60045a665d2597fbd295d6d0ecb22816a7121e96f10d71d6c65bf00ebfa2
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/tld3_episode_manager.py: a83324944b36dc4a0f686e8d0b7c4fac25b4bf506f28276a32bba7452b3846db
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/scripts/test/test_tld3_td3.py: 199a7fbe7f2ea32b5cf300eeba6f6986376c6d210c3041501d8d30f8e1de69c4
+    /home/tung/qbot2e_path_planning/src/qbot2e_sim/params/qbot2e_sim09_training.yaml: c9cffd351b11d893ac474aadff0404ee03de9c92c0c537c0d0632e2910e5e286
+    /home/tung/.ros/qbot2e_tld3/simulation_09/simulation_09_latest.pt: 7027b6453b02a48a70400c53799b3d49337c2c4da9b54b54f10b257b52147f99
+  launch_smoke: 'Five-second normal evaluation launch: Gazebo and bridges started, observation received
+    depth and odometry and published 22-D vector. Intentionally stopped before evaluator eight-second
+    timer. No episode inference or terminal event claimed.'
+  launch_shutdown_note: SIGINT teardown emitted ros_gz_image invalid Publisher FATAL and -2 process exits;
+    no startup error. This test does not establish clean teardown.
+  publisher_check: 'Structural: no executable harness additions or production command-publisher changes.'
+  test_script: /tmp/validate_task00.py
+  smoke_log: /tmp/task00_launch_smoke.log

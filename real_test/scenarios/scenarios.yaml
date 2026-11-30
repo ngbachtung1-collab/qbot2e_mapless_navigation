@@ -1,0 +1,2309 @@
+schema_version: 1
+base_seed: 3407
+scenario_count: 100
+common_scenario_region:
+  min_x: -2.325
+  max_x: 2.325
+  min_y: -2.325
+  max_y: 2.325
+scenarios:
+- scenario_id: S001
+  seed: 3408
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.208647475
+  goal:
+    x: -0.602301721
+    y: -1.555129253
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 1.432698972
+    y: 0.076504564
+    yaw: 0.805386894
+- scenario_id: S002
+  seed: 3409
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.932648344
+  goal:
+    x: 0.523955838
+    y: 1.636826629
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 1.734425977
+    y: 0.855885014
+    yaw: -1.305926757
+- scenario_id: S003
+  seed: 3410
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.586392738
+  goal:
+    x: -0.387334338
+    y: 1.334690814
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: 1.194881378
+    y: -1.659913637
+    yaw: 1.440286699
+- scenario_id: S004
+  seed: 3411
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.798433724
+  goal:
+    x: -1.371006753
+    y: -0.731275326
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -2.023328889
+    y: 1.764567106
+    yaw: 1.603497898
+- scenario_id: S005
+  seed: 3412
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.295352429
+  goal:
+    x: -1.75172302
+    y: -0.381491054
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 0.652947886
+    y: 1.316005728
+    yaw: 0.582282252
+- scenario_id: S006
+  seed: 3413
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.195869013
+  goal:
+    x: -0.915293448
+    y: 1.722650299
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: -1.755961576
+    y: -1.48429779
+    yaw: 0.374241805
+- scenario_id: S007
+  seed: 3414
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.010943588
+  goal:
+    x: -1.791895344
+    y: -0.728322485
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 0.580028483
+    y: 1.278724465
+    yaw: 0.067312
+- scenario_id: S008
+  seed: 3415
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.089948359
+  goal:
+    x: 1.136096064
+    y: -1.464993674
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: -0.863729106
+    y: -0.394261012
+    yaw: -2.36379457
+- scenario_id: S009
+  seed: 3416
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.642411564
+  goal:
+    x: -1.195776917
+    y: 1.30449492
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: 0.34568896
+    y: 1.591658727
+    yaw: -0.884074076
+- scenario_id: S010
+  seed: 3417
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.901287193
+  goal:
+    x: -1.621982321
+    y: 0.719749094
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.643249969
+    y: -1.426119546
+    yaw: 1.278957613
+- scenario_id: S011
+  seed: 3418
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.180901273
+  goal:
+    x: -0.994737686
+    y: 1.036814291
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -1.747470122
+    y: 0.185717843
+    yaw: -2.090891084
+- scenario_id: S012
+  seed: 3419
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.676050953
+  goal:
+    x: -1.397893893
+    y: 0.423474743
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -1.6251461
+    y: -1.467360802
+    yaw: -1.305263105
+- scenario_id: S013
+  seed: 3420
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.645685441
+  goal:
+    x: 1.244199825
+    y: 1.226276927
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: 0.653169622
+    y: -1.554205205
+    yaw: 2.211061389
+- scenario_id: S014
+  seed: 3421
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.291888351
+  goal:
+    x: 0.926983631
+    y: -1.658467815
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: -1.153644484
+    y: -0.581387772
+    yaw: 2.143918694
+- scenario_id: S015
+  seed: 3422
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.104294804
+  goal:
+    x: -1.23644025
+    y: 0.732878693
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.088859457
+    y: -0.800220031
+    yaw: -0.783355343
+- scenario_id: S016
+  seed: 3423
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.560202423
+  goal:
+    x: 1.167273397
+    y: 1.27823669
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.691833399
+    y: 1.684216651
+    yaw: 0.293853772
+- scenario_id: S017
+  seed: 3424
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.855177196
+  goal:
+    x: 1.90392911
+    y: -0.262740699
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: -1.471652286
+    y: 0.652721229
+    yaw: 0.412554051
+- scenario_id: S018
+  seed: 3425
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.196265782
+  goal:
+    x: 0.63203777
+    y: -1.413889591
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 0.289752386
+    y: 1.191078207
+    yaw: -2.844012146
+- scenario_id: S019
+  seed: 3426
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.485388288
+  goal:
+    x: -1.006199426
+    y: -1.774230715
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: 1.055020577
+    y: -1.033941102
+    yaw: -1.934964703
+- scenario_id: S020
+  seed: 3427
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.753206503
+  goal:
+    x: 1.588164303
+    y: -0.056586226
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 1.644434965
+    y: -1.565767494
+    yaw: -2.541060521
+- scenario_id: S021
+  seed: 3428
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.782346705
+  goal:
+    x: -1.863068995
+    y: 0.258284769
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.64154476
+    y: -1.211298902
+    yaw: 2.67696252
+  - obstacle_id: O02
+    library_key: l_shape
+    x: 0.534857241
+    y: -1.294230618
+    yaw: -0.296858536
+- scenario_id: S022
+  seed: 3429
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.238275487
+  goal:
+    x: -1.683200753
+    y: 0.910345173
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: -0.216996771
+    y: 1.131222094
+    yaw: 0.15829145
+  - obstacle_id: O02
+    library_key: small_box
+    x: -1.681552395
+    y: -0.69903108
+    yaw: -2.632343894
+- scenario_id: S023
+  seed: 3430
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.539059501
+  goal:
+    x: 1.339008538
+    y: 0.523641656
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.558850859
+    y: -1.235008674
+    yaw: 0.860204964
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -0.657049609
+    y: 1.773054504
+    yaw: 3.096363048
+- scenario_id: S024
+  seed: 3431
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.213007786
+  goal:
+    x: 1.295815316
+    y: 1.024533861
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: -1.345804027
+    y: 0.682378982
+    yaw: 2.99569707
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 1.200490932
+    y: -1.236466045
+    yaw: -1.441188582
+- scenario_id: S025
+  seed: 3432
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -3.042278072
+  goal:
+    x: -1.940986611
+    y: 0.107160916
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: 0.402175527
+    y: -0.953756899
+    yaw: -0.434303151
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -0.726335807
+    y: -1.415838588
+    yaw: -0.242617863
+- scenario_id: S026
+  seed: 3433
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.290302584
+  goal:
+    x: -1.034935789
+    y: 0.873359943
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.199465183
+    y: 1.884810705
+    yaw: -0.310328145
+  - obstacle_id: O02
+    library_key: small_box
+    x: -1.144781539
+    y: -0.153698373
+    yaw: 1.304114693
+- scenario_id: S027
+  seed: 3434
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.492272707
+  goal:
+    x: -0.133340348
+    y: 1.632472414
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.716036479
+    y: -0.125569816
+    yaw: 1.503131396
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 0.330396657
+    y: -1.171353648
+    yaw: -2.539665784
+- scenario_id: S028
+  seed: 3435
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -3.104204922
+  goal:
+    x: -1.702961366
+    y: 0.631827731
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -0.280703836
+    y: -1.347772873
+    yaw: 2.922739544
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.666903412
+    y: 0.801025887
+    yaw: -1.475407403
+- scenario_id: S029
+  seed: 3436
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.021882031
+  goal:
+    x: 1.480169845
+    y: 1.28704262
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.349180036
+    y: -0.58093208
+    yaw: -1.541645315
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.316597121
+    y: -0.436686158
+    yaw: -1.879075313
+- scenario_id: S030
+  seed: 3437
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.328391522
+  goal:
+    x: -0.99878438
+    y: -1.673726064
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.157000107
+    y: -0.160886485
+    yaw: -2.129453903
+  - obstacle_id: O02
+    library_key: l_shape
+    x: 1.219326659
+    y: 1.15246303
+    yaw: -2.873190578
+- scenario_id: S031
+  seed: 3438
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.760549222
+  goal:
+    x: -1.42299978
+    y: 1.1894834
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.17173543
+    y: -0.795743307
+    yaw: -2.747403478
+  - obstacle_id: O02
+    library_key: small_box
+    x: -1.170387856
+    y: -1.975976356
+    yaw: 1.914009089
+- scenario_id: S032
+  seed: 3439
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.304808481
+  goal:
+    x: -1.949278114
+    y: 0.616613262
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: 1.15271179
+    y: 1.008516635
+    yaw: 0.528641279
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.527523283
+    y: -0.895399193
+    yaw: -1.545914628
+- scenario_id: S033
+  seed: 3440
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.654589556
+  goal:
+    x: -0.850223752
+    y: -1.055301206
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -1.415418525
+    y: 0.443090772
+    yaw: 1.754522832
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.499812548
+    y: -1.431324449
+    yaw: -0.943793843
+- scenario_id: S034
+  seed: 3441
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.279572285
+  goal:
+    x: -1.383153864
+    y: -1.196387762
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: 1.843634471
+    y: -1.521944922
+    yaw: -1.681317089
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.213899996
+    y: -1.626856802
+    yaw: -0.884809795
+- scenario_id: S035
+  seed: 3442
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.284877847
+  goal:
+    x: -0.883366248
+    y: -1.510830778
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 0.822879732
+    y: 0.653257558
+    yaw: -0.629210046
+  - obstacle_id: O02
+    library_key: v_shape
+    x: 1.354767149
+    y: -1.09418243
+    yaw: -1.689655338
+- scenario_id: S036
+  seed: 3443
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.563174385
+  goal:
+    x: -1.505160839
+    y: 1.323328726
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: 1.598150616
+    y: -1.030867593
+    yaw: 2.328064386
+  - obstacle_id: O02
+    library_key: v_shape
+    x: -1.318445701
+    y: -1.436927883
+    yaw: 0.350128958
+- scenario_id: S037
+  seed: 3444
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 3.039257723
+  goal:
+    x: 1.175414677
+    y: -1.057664499
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -1.315562399
+    y: 0.115111794
+    yaw: 1.136142409
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.366216251
+    y: 1.628856083
+    yaw: -0.514669759
+- scenario_id: S038
+  seed: 3445
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.698435541
+  goal:
+    x: -1.708975281
+    y: 0.428642391
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 1.94497632
+    y: 0.152083997
+    yaw: -1.476238568
+  - obstacle_id: O02
+    library_key: large_box
+    x: -0.836181617
+    y: -1.254815078
+    yaw: 1.188381136
+- scenario_id: S039
+  seed: 3446
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.483154056
+  goal:
+    x: -0.958419778
+    y: -1.11976983
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -1.137886274
+    y: 1.528741848
+    yaw: -1.639183823
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 0.643223164
+    y: -1.328861741
+    yaw: 1.131728075
+- scenario_id: S040
+  seed: 3447
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.419623514
+  goal:
+    x: -1.464800196
+    y: -0.827099355
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 1.879035759
+    y: 1.724623707
+    yaw: 2.677349436
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -1.378208808
+    y: 1.184527829
+    yaw: 1.469534937
+- scenario_id: S041
+  seed: 3448
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.339516783
+  goal:
+    x: -0.980150488
+    y: 1.475340923
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: 1.472562767
+    y: -1.249503492
+    yaw: 0.109260488
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.661546089
+    y: 0.537654379
+    yaw: 2.968537872
+- scenario_id: S042
+  seed: 3449
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.87171257
+  goal:
+    x: -2.004502264
+    y: -0.323169343
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -0.946165184
+    y: 1.779941156
+    yaw: -0.478614482
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.628415629
+    y: 1.226914045
+    yaw: -0.807592902
+- scenario_id: S043
+  seed: 3450
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.729152623
+  goal:
+    x: -0.744473814
+    y: -1.244698504
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: -1.379868867
+    y: 0.338769308
+    yaw: 0.094754312
+  - obstacle_id: O02
+    library_key: large_box
+    x: 1.519347464
+    y: -0.460279455
+    yaw: 0.215200542
+- scenario_id: S044
+  seed: 3451
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -3.092025478
+  goal:
+    x: 1.424529372
+    y: -0.99116021
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.800997862
+    y: 0.279023493
+    yaw: 1.410160853
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 0.661935985
+    y: 1.304264896
+    yaw: 1.966220795
+- scenario_id: S045
+  seed: 3452
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.146926023
+  goal:
+    x: 0.135651093
+    y: -1.418130591
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: -1.482644331
+    y: -0.604899926
+    yaw: 3.131552203
+  - obstacle_id: O02
+    library_key: long_bar
+    x: 1.114707559
+    y: 1.494264129
+    yaw: 1.840883139
+- scenario_id: S046
+  seed: 3453
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.774658386
+  goal:
+    x: 0.833055313
+    y: 1.267798389
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: 0.960425602
+    y: -2.141800589
+    yaw: 1.759118995
+  - obstacle_id: O02
+    library_key: long_bar
+    x: -1.202079701
+    y: 0.03093521
+    yaw: -0.911266964
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.55048955
+    y: -1.768402864
+    yaw: -2.608908286
+- scenario_id: S047
+  seed: 3454
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.581447351
+  goal:
+    x: 2.007501843
+    y: -0.2819173
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -0.598951105
+    y: 1.281100987
+    yaw: -2.823933026
+  - obstacle_id: O02
+    library_key: l_shape
+    x: -1.188959977
+    y: -1.31047402
+    yaw: -0.408295255
+  - obstacle_id: O03
+    library_key: small_box
+    x: 0.769607236
+    y: -1.737249017
+    yaw: 2.105358699
+- scenario_id: S048
+  seed: 3455
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.692693303
+  goal:
+    x: -0.872694051
+    y: 1.034441611
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.756453105
+    y: -0.0560291
+    yaw: -1.969005575
+  - obstacle_id: O02
+    library_key: long_bar
+    x: -0.321660042
+    y: -1.708364102
+    yaw: -2.793697438
+  - obstacle_id: O03
+    library_key: small_box
+    x: 1.849842073
+    y: 1.159742811
+    yaw: 2.358550004
+- scenario_id: S049
+  seed: 3456
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.850313156
+  goal:
+    x: -0.415824774
+    y: 1.563333261
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: -1.284249478
+    y: -1.092075332
+    yaw: -0.884575487
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 1.165688811
+    y: 1.168265538
+    yaw: -2.316446722
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 1.279146854
+    y: -1.830942374
+    yaw: -1.65908589
+- scenario_id: S050
+  seed: 3457
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.354442555
+  goal:
+    x: -1.010131319
+    y: 1.217438421
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 1.357142819
+    y: 0.887919095
+    yaw: -1.512846258
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.227879284
+    y: -0.944472183
+    yaw: -1.925028868
+  - obstacle_id: O03
+    library_key: long_bar
+    x: -1.845774629
+    y: -1.202270033
+    yaw: 1.188408309
+- scenario_id: S051
+  seed: 3458
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.609941732
+  goal:
+    x: 1.325762295
+    y: -0.570760889
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.798309161
+    y: -1.817920006
+    yaw: 2.249051723
+  - obstacle_id: O02
+    library_key: large_box
+    x: -1.423873715
+    y: 0.513122888
+    yaw: 1.647442253
+  - obstacle_id: O03
+    library_key: long_bar
+    x: 0.83367718
+    y: 1.156578994
+    yaw: 2.990955139
+- scenario_id: S052
+  seed: 3459
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.986123616
+  goal:
+    x: 0.586272059
+    y: 1.746938128
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: -0.944643339
+    y: -1.28612199
+    yaw: -2.476391235
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -1.365798972
+    y: -0.05912534
+    yaw: -2.944656869
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.373607374
+    y: 1.207409192
+    yaw: -0.493591425
+- scenario_id: S053
+  seed: 3460
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.977392915
+  goal:
+    x: 1.414634
+    y: -0.328565949
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: -1.238181162
+    y: 0.250352792
+    yaw: 2.2370812
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.524822466
+    y: 1.482356026
+    yaw: -2.843027667
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.890441887
+    y: -1.626126954
+    yaw: 2.854250748
+- scenario_id: S054
+  seed: 3461
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.387399446
+  goal:
+    x: 1.875488944
+    y: -0.346734195
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.631741294
+    y: 0.067023107
+    yaw: -0.184455971
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.624145582
+    y: 1.2243961
+    yaw: -2.673931585
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.475111857
+    y: -1.308407346
+    yaw: -1.619318481
+- scenario_id: S055
+  seed: 3462
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.438620261
+  goal:
+    x: 1.760463932
+    y: -0.145015182
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.708346112
+    y: -0.7521687
+    yaw: -2.189197802
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.13074362
+    y: -1.375364103
+    yaw: 0.547333933
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.776731344
+    y: 0.685813566
+    yaw: -0.597284948
+- scenario_id: S056
+  seed: 3463
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.838651592
+  goal:
+    x: 0.169237286
+    y: -1.649774381
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 1.481503306
+    y: 0.438941602
+    yaw: 1.25483889
+  - obstacle_id: O02
+    library_key: small_box
+    x: -1.005423187
+    y: 1.502108461
+    yaw: 0.817280886
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.711998794
+    y: 0.051598196
+    yaw: -1.607754473
+- scenario_id: S057
+  seed: 3464
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.195388532
+  goal:
+    x: 0.905122174
+    y: -1.415795159
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: 1.822609793
+    y: 1.737411256
+    yaw: -1.449898817
+  - obstacle_id: O02
+    library_key: v_shape
+    x: -1.707141963
+    y: 1.325486956
+    yaw: -0.077690631
+  - obstacle_id: O03
+    library_key: l_shape
+    x: -1.353440235
+    y: -1.425722604
+    yaw: -0.491992291
+- scenario_id: S058
+  seed: 3465
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.945624173
+  goal:
+    x: 1.655671953
+    y: -0.054937345
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -1.118571538
+    y: 0.877881887
+    yaw: -0.417149163
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.646211856
+    y: -1.722599735
+    yaw: 2.488946689
+  - obstacle_id: O03
+    library_key: small_box
+    x: 1.802232503
+    y: 1.329097734
+    yaw: -2.735868107
+- scenario_id: S059
+  seed: 3466
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.749253307
+  goal:
+    x: 1.452265735
+    y: 0.638707753
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.733947137
+    y: 1.805310354
+    yaw: 3.107285913
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 0.689376581
+    y: -0.97869102
+    yaw: -2.125061372
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.666860825
+    y: -1.813459673
+    yaw: 1.310679414
+- scenario_id: S060
+  seed: 3467
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.437668585
+  goal:
+    x: -0.527565971
+    y: -1.936164166
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: 0.72946891
+    y: -0.613016029
+    yaw: -0.262014459
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -0.576161871
+    y: 1.397784875
+    yaw: -0.044885154
+  - obstacle_id: O03
+    library_key: small_box
+    x: 0.885503118
+    y: -1.924458855
+    yaw: 0.154415864
+- scenario_id: S061
+  seed: 3468
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.005267661
+  goal:
+    x: -0.991132577
+    y: -1.661788453
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: 0.743044489
+    y: 0.83546177
+    yaw: -2.493712391
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 1.758441813
+    y: -1.657813997
+    yaw: 2.826185926
+  - obstacle_id: O03
+    library_key: small_box
+    x: 1.910793016
+    y: -0.015036561
+    yaw: 2.63600118
+- scenario_id: S062
+  seed: 3469
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.89958748
+  goal:
+    x: 1.374893122
+    y: 0.637158049
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.585661477
+    y: -0.075157085
+    yaw: -3.060378045
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 1.715999379
+    y: -0.813541608
+    yaw: 2.119684122
+  - obstacle_id: O03
+    library_key: medium_box
+    x: -0.231625654
+    y: -1.559317086
+    yaw: -0.260493878
+- scenario_id: S063
+  seed: 3470
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.452371735
+  goal:
+    x: -0.618308333
+    y: -1.226986139
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: 1.647152527
+    y: 0.315212557
+    yaw: 1.506065231
+  - obstacle_id: O02
+    library_key: l_shape
+    x: -1.962294956
+    y: 0.988026153
+    yaw: -0.185839951
+  - obstacle_id: O03
+    library_key: v_shape
+    x: -2.015374926
+    y: 0.099804588
+    yaw: -0.80579629
+- scenario_id: S064
+  seed: 3471
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.016651197
+  goal:
+    x: -0.995697179
+    y: 1.005327218
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: 2.03934257
+    y: -0.367632713
+    yaw: 2.706425322
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -1.335233415
+    y: -0.949276669
+    yaw: -0.330661094
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.172475591
+    y: -1.450517785
+    yaw: -0.830624444
+- scenario_id: S065
+  seed: 3472
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.908276694
+  goal:
+    x: 0.957786604
+    y: 1.375567888
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.044428083
+    y: -0.5585167
+    yaw: 1.512588868
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.490398213
+    y: 1.078674409
+    yaw: 2.666940341
+  - obstacle_id: O03
+    library_key: large_box
+    x: 0.883060782
+    y: -1.036423981
+    yaw: 2.448455549
+- scenario_id: S066
+  seed: 3473
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.234604212
+  goal:
+    x: 1.030265379
+    y: -1.375142821
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: -1.246676368
+    y: 1.100898397
+    yaw: 0.705320974
+  - obstacle_id: O02
+    library_key: v_shape
+    x: 0.78902375
+    y: 0.394505661
+    yaw: 1.115154339
+  - obstacle_id: O03
+    library_key: v_shape
+    x: -1.286261152
+    y: -1.567249242
+    yaw: 0.139386668
+- scenario_id: S067
+  seed: 3474
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.606120072
+  goal:
+    x: -0.295220676
+    y: 1.479425616
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: -0.835614684
+    y: -1.075656933
+    yaw: 2.920700655
+  - obstacle_id: O02
+    library_key: l_shape
+    x: 0.909255807
+    y: 0.765278179
+    yaw: -1.121864692
+  - obstacle_id: O03
+    library_key: small_box
+    x: 0.77090935
+    y: 2.009416381
+    yaw: -1.684763239
+- scenario_id: S068
+  seed: 3475
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.237708373
+  goal:
+    x: -1.481908886
+    y: 0.050424116
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: 0.753383689
+    y: -1.640509528
+    yaw: -2.229017226
+  - obstacle_id: O02
+    library_key: long_bar
+    x: 0.813351479
+    y: 1.217089765
+    yaw: 2.462142182
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.525297509
+    y: 0.919077605
+    yaw: 2.577254444
+- scenario_id: S069
+  seed: 3476
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.176474689
+  goal:
+    x: 1.894053497
+    y: -0.077054462
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.885942843
+    y: 1.179473343
+    yaw: -2.377262326
+  - obstacle_id: O02
+    library_key: long_bar
+    x: 0.323725257
+    y: -1.676549411
+    yaw: 2.57437189
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 0.809238488
+    y: 1.767851814
+    yaw: -1.487057812
+- scenario_id: S070
+  seed: 3477
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.440306708
+  goal:
+    x: 1.185332564
+    y: 1.334899604
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 1.905520918
+    y: -1.048171518
+    yaw: -1.552325856
+  - obstacle_id: O02
+    library_key: long_bar
+    x: -0.348310073
+    y: 1.779913183
+    yaw: 0.418882435
+  - obstacle_id: O03
+    library_key: medium_box
+    x: -1.420083969
+    y: -0.059942651
+    yaw: -0.612826749
+- scenario_id: S071
+  seed: 3478
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.032059335
+  goal:
+    x: -0.76886167
+    y: -1.744237861
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.972503616
+    y: 0.890703965
+    yaw: 0.020542987
+  - obstacle_id: O02
+    library_key: small_box
+    x: -1.798829623
+    y: 1.833965876
+    yaw: -0.66783775
+  - obstacle_id: O03
+    library_key: medium_box
+    x: -1.567248716
+    y: -0.555720465
+    yaw: -0.92578975
+- scenario_id: S072
+  seed: 3479
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.74868335
+  goal:
+    x: 1.787085214
+    y: 0.109676016
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.078958608
+    y: -1.784233947
+    yaw: -0.576066691
+  - obstacle_id: O02
+    library_key: v_shape
+    x: -1.01027088
+    y: 0.49639191
+    yaw: 1.65507677
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.372276255
+    y: -0.440057854
+    yaw: -1.789677368
+- scenario_id: S073
+  seed: 3480
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.460778394
+  goal:
+    x: -0.853557654
+    y: -1.082910532
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.976925962
+    y: 1.632092288
+    yaw: -1.941189709
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.637983185
+    y: 1.04971663
+    yaw: -0.416511482
+  - obstacle_id: O03
+    library_key: long_bar
+    x: 1.261836367
+    y: 0.770067063
+    yaw: -0.784091764
+- scenario_id: S074
+  seed: 3481
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.415127635
+  goal:
+    x: 1.330176789
+    y: -1.535101872
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.091048428
+    y: 1.486190587
+    yaw: 2.843129204
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.384658316
+    y: 0.603611161
+    yaw: -2.774209659
+  - obstacle_id: O03
+    library_key: medium_box
+    x: -1.215837143
+    y: -0.254493784
+    yaw: 0.043331756
+- scenario_id: S075
+  seed: 3482
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.147822634
+  goal:
+    x: 0.597102494
+    y: 1.774957633
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: 1.420784469
+    y: -1.564291581
+    yaw: -1.821909293
+  - obstacle_id: O02
+    library_key: long_bar
+    x: -1.282091731
+    y: 0.797112544
+    yaw: 3.037394587
+  - obstacle_id: O03
+    library_key: medium_box
+    x: -1.026485123
+    y: -0.47788008
+    yaw: -1.377955992
+- scenario_id: S076
+  seed: 3483
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.237382032
+  goal:
+    x: 0.416973676
+    y: -1.848072002
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 1.556333941
+    y: 0.33691965
+    yaw: -1.229762362
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.22416904
+    y: 1.544264234
+    yaw: -0.327278021
+  - obstacle_id: O03
+    library_key: medium_box
+    x: -1.705138277
+    y: -0.08073019
+    yaw: 1.157021512
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.295248473
+    y: 1.57364931
+    yaw: -0.410760244
+- scenario_id: S077
+  seed: 3484
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.061988063
+  goal:
+    x: 1.491820463
+    y: -1.346671079
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -0.919151485
+    y: 1.196440732
+    yaw: 1.690014088
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.497813084
+    y: -0.145098885
+    yaw: -1.340443168
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 0.134760672
+    y: -1.501942394
+    yaw: 0.711958487
+  - obstacle_id: O04
+    library_key: small_box
+    x: -1.446197096
+    y: -1.311317608
+    yaw: -3.039821928
+- scenario_id: S078
+  seed: 3485
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -3.09631723
+  goal:
+    x: 0.453143341
+    y: -1.412997471
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 0.581104
+    y: 1.648148812
+    yaw: 0.809134977
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 1.611552679
+    y: 0.725393719
+    yaw: 1.442276636
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.564571457
+    y: 0.016633991
+    yaw: 1.728547984
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.251225209
+    y: -2.063700577
+    yaw: -3.131448536
+- scenario_id: S079
+  seed: 3486
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.911560196
+  goal:
+    x: 0.211645152
+    y: 1.98114268
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: 0.611080558
+    y: -1.756513415
+    yaw: -0.837470467
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 1.830031744
+    y: 0.009927815
+    yaw: -1.321141795
+  - obstacle_id: O03
+    library_key: medium_box
+    x: -1.331534553
+    y: -1.045952868
+    yaw: -0.845430015
+  - obstacle_id: O04
+    library_key: small_box
+    x: -1.721779219
+    y: 0.71385684
+    yaw: -2.827156521
+- scenario_id: S080
+  seed: 3487
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.415553828
+  goal:
+    x: -0.011603902
+    y: 1.776222975
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.082894078
+    y: 0.200243406
+    yaw: 1.003618408
+  - obstacle_id: O02
+    library_key: l_shape
+    x: 1.025160784
+    y: -1.386253726
+    yaw: -0.751817212
+  - obstacle_id: O03
+    library_key: small_box
+    x: 1.536378217
+    y: 0.366087024
+    yaw: 0.45152951
+  - obstacle_id: O04
+    library_key: medium_box
+    x: -0.405928063
+    y: -1.815720474
+    yaw: -0.218661062
+- scenario_id: S081
+  seed: 3488
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.950208363
+  goal:
+    x: -0.815703627
+    y: -1.475640185
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: 1.181215596
+    y: -0.253810934
+    yaw: 0.240406384
+  - obstacle_id: O02
+    library_key: long_bar
+    x: -1.295478583
+    y: 1.155117157
+    yaw: -2.983086849
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 1.29872334
+    y: 1.450343657
+    yaw: -3.038307133
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.712607102
+    y: -1.776905802
+    yaw: -1.245981683
+- scenario_id: S082
+  seed: 3489
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -3.094814058
+  goal:
+    x: -0.832309293
+    y: 1.288768511
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.890233254
+    y: -0.850161358
+    yaw: 1.404370583
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 0.7629296
+    y: -1.088074605
+    yaw: -0.629999691
+  - obstacle_id: O03
+    library_key: l_shape
+    x: 1.619896133
+    y: 0.85955044
+    yaw: 2.376407446
+  - obstacle_id: O04
+    library_key: small_box
+    x: -0.6317531
+    y: -0.819692857
+    yaw: -1.236591635
+- scenario_id: S083
+  seed: 3490
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.047837334
+  goal:
+    x: -0.008059467
+    y: 1.476163459
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: 1.067116963
+    y: -0.589719187
+    yaw: -1.329091023
+  - obstacle_id: O02
+    library_key: long_bar
+    x: -1.492969134
+    y: -0.917618294
+    yaw: 0.620813669
+  - obstacle_id: O03
+    library_key: l_shape
+    x: -1.24345726
+    y: 1.253047446
+    yaw: 1.361680566
+  - obstacle_id: O04
+    library_key: small_box
+    x: -1.932310522
+    y: 0.213150251
+    yaw: 0.721783511
+- scenario_id: S084
+  seed: 3491
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.538373862
+  goal:
+    x: 1.345853939
+    y: 0.918650175
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.829098285
+    y: 1.909881457
+    yaw: 1.063559558
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -1.323851789
+    y: -1.549744109
+    yaw: 2.26928646
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 0.716848351
+    y: -1.062225728
+    yaw: -0.216763463
+  - obstacle_id: O04
+    library_key: medium_box
+    x: -1.190032822
+    y: 0.535925913
+    yaw: -0.648896104
+- scenario_id: S085
+  seed: 3492
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.659169743
+  goal:
+    x: 1.282271709
+    y: 0.753011783
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.618879564
+    y: 1.968372631
+    yaw: 2.069219082
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.915688921
+    y: -0.556931015
+    yaw: 2.397189729
+  - obstacle_id: O03
+    library_key: l_shape
+    x: -1.150401115
+    y: -1.68175688
+    yaw: 1.60681669
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.278589085
+    y: -1.954238145
+    yaw: -3.123424536
+- scenario_id: S086
+  seed: 3493
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -3.043043201
+  goal:
+    x: 1.214741434
+    y: -0.889610133
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -0.901149659
+    y: 0.885189505
+    yaw: 0.512665243
+  - obstacle_id: O02
+    library_key: l_shape
+    x: -1.054045071
+    y: -1.584047765
+    yaw: 0.035291608
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 1.290658177
+    y: 1.43279606
+    yaw: 1.57419057
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.887454126
+    y: 0.07141712
+    yaw: -1.650463973
+- scenario_id: S087
+  seed: 3494
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.080512616
+  goal:
+    x: 0.043441525
+    y: -1.991015439
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 0.00847862
+    y: 1.160960393
+    yaw: -2.87323526
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.461634689
+    y: -1.028166831
+    yaw: -0.156513072
+  - obstacle_id: O03
+    library_key: v_shape
+    x: 0.629109094
+    y: -1.00577252
+    yaw: 0.093269781
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.763471626
+    y: 0.778219904
+    yaw: -2.289985776
+- scenario_id: S088
+  seed: 3495
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.704440229
+  goal:
+    x: -0.273399312
+    y: -1.518888199
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: 1.204527626
+    y: 1.456345593
+    yaw: 1.445540962
+  - obstacle_id: O02
+    library_key: small_box
+    x: -0.750656819
+    y: 1.870772477
+    yaw: 2.403396926
+  - obstacle_id: O03
+    library_key: v_shape
+    x: 0.909698408
+    y: -0.839962249
+    yaw: -0.341089725
+  - obstacle_id: O04
+    library_key: small_box
+    x: -1.939596695
+    y: 0.066995305
+    yaw: 2.123725998
+- scenario_id: S089
+  seed: 3496
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.444048403
+  goal:
+    x: 1.426898097
+    y: -0.322010205
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.938616434
+    y: -0.842711106
+    yaw: 0.891286781
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -0.164189249
+    y: -1.115256731
+    yaw: -3.043940608
+  - obstacle_id: O03
+    library_key: small_box
+    x: 1.434908914
+    y: 1.071192146
+    yaw: 1.35886622
+  - obstacle_id: O04
+    library_key: v_shape
+    x: -1.34374679
+    y: 0.953948951
+    yaw: 0.943743976
+- scenario_id: S090
+  seed: 3497
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 1.015271627
+  goal:
+    x: 1.213701804
+    y: 1.586374123
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: 0.185484407
+    y: -1.265814816
+    yaw: 0.321522662
+  - obstacle_id: O02
+    library_key: small_box
+    x: -1.881500434
+    y: -1.690494808
+    yaw: 0.537899902
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.78775573
+    y: 1.681499087
+    yaw: -2.23851501
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.998764817
+    y: -0.643656555
+    yaw: -1.340878295
+- scenario_id: S091
+  seed: 3498
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.362860643
+  goal:
+    x: -1.351373994
+    y: -1.354867198
+  obstacles:
+  - obstacle_id: O01
+    library_key: medium_box
+    x: -0.548013376
+    y: 1.530067033
+    yaw: 2.875191835
+  - obstacle_id: O02
+    library_key: long_bar
+    x: 1.252541463
+    y: -1.690377233
+    yaw: 3.0916995
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 1.720205087
+    y: 0.616073258
+    yaw: -3.064802667
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.757270327
+    y: 1.950810169
+    yaw: -1.565979288
+- scenario_id: S092
+  seed: 3499
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.67694106
+  goal:
+    x: -0.553905332
+    y: -1.533446514
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 1.167489487
+    y: -1.365369746
+    yaw: -0.28481761
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.051790236
+    y: 1.412995929
+    yaw: -2.110355293
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.944029458
+    y: 1.952132138
+    yaw: 2.742036265
+  - obstacle_id: O04
+    library_key: medium_box
+    x: -1.345170242
+    y: -0.228022799
+    yaw: 0.675687814
+- scenario_id: S093
+  seed: 3500
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.610174398
+  goal:
+    x: 1.899843912
+    y: 0.0814952
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -1.505534804
+    y: -0.403509763
+    yaw: -1.331124773
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 0.074789228
+    y: 1.352417982
+    yaw: 0.686659539
+  - obstacle_id: O03
+    library_key: l_shape
+    x: 2.004828602
+    y: -1.038335335
+    yaw: 3.091230804
+  - obstacle_id: O04
+    library_key: small_box
+    x: -0.219870544
+    y: -1.921783529
+    yaw: 2.784697787
+- scenario_id: S094
+  seed: 3501
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.898385397
+  goal:
+    x: -0.594513269
+    y: -1.454104422
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: 1.588545003
+    y: -1.026349078
+    yaw: 0.893972914
+  - obstacle_id: O02
+    library_key: large_box
+    x: 1.374146929
+    y: 1.276709192
+    yaw: -1.724018177
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.94703597
+    y: 0.124564961
+    yaw: -1.982583443
+  - obstacle_id: O04
+    library_key: small_box
+    x: -1.650972868
+    y: -1.779767933
+    yaw: 0.992393098
+- scenario_id: S095
+  seed: 3502
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -1.350847771
+  goal:
+    x: 0.58384637
+    y: -1.596910828
+  obstacles:
+  - obstacle_id: O01
+    library_key: l_shape
+    x: 1.525222348
+    y: 1.784921939
+    yaw: -2.525558687
+  - obstacle_id: O02
+    library_key: long_bar
+    x: 1.692522389
+    y: -1.542706596
+    yaw: 0.940795223
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.400580221
+    y: -0.165064482
+    yaw: 0.525550915
+  - obstacle_id: O04
+    library_key: long_bar
+    x: -0.583730039
+    y: 1.338933925
+    yaw: -1.948427855
+- scenario_id: S096
+  seed: 3503
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 2.991667586
+  goal:
+    x: 1.781193625
+    y: -0.228442778
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.787101554
+    y: -0.050194614
+    yaw: -1.18767252
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.313569827
+    y: -1.031687857
+    yaw: 1.503804082
+  - obstacle_id: O03
+    library_key: medium_box
+    x: 0.191859924
+    y: 1.169885565
+    yaw: -0.042533493
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.880034012
+    y: -1.802215942
+    yaw: -1.320802425
+- scenario_id: S097
+  seed: 3504
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 3.084788435
+  goal:
+    x: -1.643062208
+    y: -1.198788116
+  obstacles:
+  - obstacle_id: O01
+    library_key: small_box
+    x: -0.990201534
+    y: 1.545240841
+    yaw: -1.117382414
+  - obstacle_id: O02
+    library_key: medium_box
+    x: 1.112059552
+    y: 0.583727391
+    yaw: -1.24506178
+  - obstacle_id: O03
+    library_key: small_box
+    x: -0.376476906
+    y: -1.749145892
+    yaw: -1.81974659
+  - obstacle_id: O04
+    library_key: small_box
+    x: 1.889694028
+    y: -1.909155067
+    yaw: -2.458706302
+- scenario_id: S098
+  seed: 3505
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.442019008
+  goal:
+    x: -1.574496831
+    y: 0.366725664
+  obstacles:
+  - obstacle_id: O01
+    library_key: v_shape
+    x: 0.851532444
+    y: -1.942367612
+    yaw: 0.73280899
+  - obstacle_id: O02
+    library_key: small_box
+    x: 0.934547669
+    y: 1.156498858
+    yaw: 1.712272351
+  - obstacle_id: O03
+    library_key: l_shape
+    x: -0.975383217
+    y: -1.246724577
+    yaw: -2.665536578
+  - obstacle_id: O04
+    library_key: medium_box
+    x: -0.409276063
+    y: 1.627393311
+    yaw: -1.536119413
+- scenario_id: S099
+  seed: 3506
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -0.026718168
+  goal:
+    x: -1.339632953
+    y: -0.774600419
+  obstacles:
+  - obstacle_id: O01
+    library_key: large_box
+    x: 1.15858435
+    y: 1.322929504
+    yaw: -2.499595031
+  - obstacle_id: O02
+    library_key: small_box
+    x: 1.60621876
+    y: -1.654326391
+    yaw: -0.350449878
+  - obstacle_id: O03
+    library_key: small_box
+    x: -1.295427513
+    y: 0.180344565
+    yaw: 3.010653016
+  - obstacle_id: O04
+    library_key: small_box
+    x: 0.073252488
+    y: -1.730853728
+    yaw: -0.781372578
+- scenario_id: S100
+  seed: 3507
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: -2.153202826
+  goal:
+    x: -0.613256279
+    y: 1.314202644
+  obstacles:
+  - obstacle_id: O01
+    library_key: long_bar
+    x: -1.229517304
+    y: -1.185629321
+    yaw: 2.947222602
+  - obstacle_id: O02
+    library_key: medium_box
+    x: -1.906355759
+    y: 0.185450477
+    yaw: 1.570707521
+  - obstacle_id: O03
+    library_key: small_box
+    x: 1.066195513
+    y: -0.352855073
+    yaw: -1.700196269
+  - obstacle_id: O04
+    library_key: long_bar
+    x: 1.207270978
+    y: 1.671590676
+    yaw: -2.457236041

@@ -1,0 +1,436 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="lab">
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+
+    <gravity>0 0 -9.81</gravity>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- The physical floor covers exactly 5 m x 5 m. -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>5 5</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>5 5</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.78 0.78 0.78 1</ambient>
+            <diffuse>0.82 0.82 0.82 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Visual-only 0.5 m grid. It has no collision geometry. -->
+    <model name="visual_grid">
+      <static>true</static>
+      <link name="grid_link">
+        <visual name="grid_vertical_m25">
+          <pose>-2.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_m20">
+          <pose>-2.0 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_m15">
+          <pose>-1.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_m10">
+          <pose>-1.0 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_m05">
+          <pose>-0.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_p00">
+          <pose>0.0 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_p05">
+          <pose>0.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_p10">
+          <pose>1.0 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_p15">
+          <pose>1.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_p20">
+          <pose>2.0 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_vertical_p25">
+          <pose>2.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>0.008 5.0 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_m25">
+          <pose>0 -2.5 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_m20">
+          <pose>0 -2.0 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_m15">
+          <pose>0 -1.5 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_m10">
+          <pose>0 -1.0 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_m05">
+          <pose>0 -0.5 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_p00">
+          <pose>0 0.0 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_p05">
+          <pose>0 0.5 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_p10">
+          <pose>0 1.0 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_p15">
+          <pose>0 1.5 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_p20">
+          <pose>0 2.0 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+        <visual name="grid_horizontal_p25">
+          <pose>0 2.5 0.003 0 0 0</pose>
+          <geometry><box><size>5.0 0.008 0.004</size></box></geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.18 0.18 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Four physical walls. Their inner faces lie at x/y = +/-2.5 m. -->
+    <model name="boundary_walls">
+      <static>true</static>
+      <link name="boundary_link">
+        <collision name="north_collision">
+          <pose>0 2.55 0.25 0 0 0</pose>
+          <geometry><box><size>5.2 0.1 0.5</size></box></geometry>
+        </collision>
+        <visual name="north_visual">
+          <pose>0 2.55 0.25 0 0 0</pose>
+          <geometry><box><size>5.2 0.1 0.5</size></box></geometry>
+          <material>
+            <ambient>0.22 0.24 0.28 1</ambient>
+            <diffuse>0.30 0.33 0.38 1</diffuse>
+          </material>
+        </visual>
+        <collision name="south_collision">
+          <pose>0 -2.55 0.25 0 0 0</pose>
+          <geometry><box><size>5.2 0.1 0.5</size></box></geometry>
+        </collision>
+        <visual name="south_visual">
+          <pose>0 -2.55 0.25 0 0 0</pose>
+          <geometry><box><size>5.2 0.1 0.5</size></box></geometry>
+          <material>
+            <ambient>0.22 0.24 0.28 1</ambient>
+            <diffuse>0.30 0.33 0.38 1</diffuse>
+          </material>
+        </visual>
+        <collision name="east_collision">
+          <pose>2.55 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.1 5.0 0.5</size></box></geometry>
+        </collision>
+        <visual name="east_visual">
+          <pose>2.55 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.1 5.0 0.5</size></box></geometry>
+          <material>
+            <ambient>0.22 0.24 0.28 1</ambient>
+            <diffuse>0.30 0.33 0.38 1</diffuse>
+          </material>
+        </visual>
+        <collision name="west_collision">
+          <pose>-2.55 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.1 5.0 0.5</size></box></geometry>
+        </collision>
+        <visual name="west_visual">
+          <pose>-2.55 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.1 5.0 0.5</size></box></geometry>
+          <material>
+            <ambient>0.22 0.24 0.28 1</ambient>
+            <diffuse>0.30 0.33 0.38 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  
+    <!-- simulation_09 visual-only goal marker. It is moved to each scenario
+         goal by the episode manager and has no collision geometry. -->
+    <model name="goal_marker">
+      <static>false</static>
+      <pose>1.8 0 0.045 0 0 0</pose>
+      <link name="goal_link">
+        <gravity>false</gravity>
+        <!-- Outer disk is the legacy 0.50 m goal region. Simulation_09
+             training and evaluation both succeed when the robot center
+             reaches the inner 0.15 m disk. -->
+        <visual name="goal_region_visual">
+          <pose>0 0 -0.035 0 0 0</pose>
+          <geometry>
+            <cylinder><radius>0.50</radius><length>0.02</length></cylinder>
+          </geometry>
+          <material>
+            <ambient>0.10 0.55 0.15 0.28</ambient>
+            <diffuse>0.10 0.65 0.20 0.28</diffuse>
+          </material>
+        </visual>
+        <visual name="goal_success_visual">
+          <geometry>
+            <cylinder><radius>0.15</radius><length>0.08</length></cylinder>
+          </geometry>
+          <material>
+            <ambient>0.05 0.85 0.10 1</ambient>
+            <diffuse>0.05 1.00 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Outcome markers start below the floor. The episode manager moves one
+         to the robot's terminal pose so collisions and episode boundaries are
+         unmistakable even against a similarly colored wall. -->
+    <model name="success_event_marker">
+      <static>false</static>
+      <pose>0 0 -2 0 0 0</pose>
+      <link name="success_event_link">
+        <gravity>false</gravity>
+        <visual name="success_disk_visual">
+          <geometry><cylinder><radius>0.24</radius><length>0.07</length></cylinder></geometry>
+          <material>
+            <ambient>0.00 0.85 0.10 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.65 0.08 1</emissive>
+          </material>
+        </visual>
+        <visual name="success_beacon_visual">
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><cylinder><radius>0.035</radius><length>0.50</length></cylinder></geometry>
+          <material>
+            <ambient>0.00 1.00 0.15 0.8</ambient>
+            <diffuse>0.00 1.00 0.15 0.8</diffuse>
+            <emissive>0.00 0.80 0.10 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="collision_event_marker">
+      <static>false</static>
+      <pose>0 0 -2 0 0 0</pose>
+      <link name="collision_event_link">
+        <gravity>false</gravity>
+        <visual name="collision_x_one_visual">
+          <pose>0 0 0 0 0 0.7853981634</pose>
+          <geometry><box><size>0.58 0.065 0.065</size></box></geometry>
+          <material>
+            <ambient>1.00 0.00 0.00 1</ambient>
+            <diffuse>1.00 0.02 0.02 1</diffuse>
+            <emissive>0.85 0.00 0.00 1</emissive>
+          </material>
+        </visual>
+        <visual name="collision_x_two_visual">
+          <pose>0 0 0 0 0 -0.7853981634</pose>
+          <geometry><box><size>0.58 0.065 0.065</size></box></geometry>
+          <material>
+            <ambient>1.00 0.00 0.00 1</ambient>
+            <diffuse>1.00 0.02 0.02 1</diffuse>
+            <emissive>0.85 0.00 0.00 1</emissive>
+          </material>
+        </visual>
+        <visual name="collision_beacon_visual">
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><cylinder><radius>0.035</radius><length>0.50</length></cylinder></geometry>
+          <material>
+            <ambient>1.00 0.00 0.00 0.8</ambient>
+            <diffuse>1.00 0.02 0.02 0.8</diffuse>
+            <emissive>0.85 0.00 0.00 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="timeout_event_marker">
+      <static>false</static>
+      <pose>0 0 -2 0 0 0</pose>
+      <link name="timeout_event_link">
+        <gravity>false</gravity>
+        <visual name="timeout_disk_visual">
+          <geometry><cylinder><radius>0.24</radius><length>0.07</length></cylinder></geometry>
+          <material>
+            <ambient>1.00 0.75 0.00 1</ambient>
+            <diffuse>1.00 0.85 0.00 1</diffuse>
+            <emissive>0.80 0.55 0.00 1</emissive>
+          </material>
+        </visual>
+        <visual name="timeout_beacon_visual">
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><cylinder><radius>0.035</radius><length>0.50</length></cylinder></geometry>
+          <material>
+            <ambient>1.00 0.80 0.00 0.8</ambient>
+            <diffuse>1.00 0.90 0.00 0.8</diffuse>
+            <emissive>0.80 0.55 0.00 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- simulation_07 keeps training entities inside the world so a Gazebo
+         reset restores both physics and the robot/obstacle initial state. -->
+    <include>
+      <uri>model://qbot2e_approx</uri>
+      <name>qbot2e</name>
+      <pose>0 0 0.01 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_obstacle</uri>
+      <name>obstacle_1</name>
+      <pose>-1.75 1.75 0.25 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_obstacle</uri>
+      <name>obstacle_2</name>
+      <pose>-1.75 -1.75 0.25 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://box_obstacle</uri>
+      <name>obstacle_3</name>
+      <pose>1.75 1.75 0.25 0 0 0</pose>
+    </include>
+</world>
+</sdf>
