@@ -39,3 +39,21 @@ def test_duplicate_and_invalid_samples_do_not_produce_false_motion():
     assert sync.match(1_000_000_000, now=1.1, maximum_age_s=.5).x == 0
     with pytest.raises(ValueError):
         sync.add(1_100_000_000, float('nan'), 0, 0, 1.1)
+
+
+def test_live_depth_viewer_decodes_padded_millimetres_and_ignores_bad_frames():
+    import threading
+    from types import SimpleNamespace
+    import numpy as np
+    from depth_diagnostic import Viewer
+
+    viewer = SimpleNamespace(lock=threading.Lock(), latest=None, frames=0)
+    image = SimpleNamespace(encoding='16UC1', is_bigendian=True, width=2, height=1,
+                            step=6, data=b'\x03\xe8\x00\x00\x00\x00')
+    Viewer.receive(viewer, image)
+    assert viewer.frames == 1
+    assert viewer.latest[0, 0] == pytest.approx(1.0)
+    assert np.isnan(viewer.latest[0, 1])
+    image.step = 2
+    Viewer.receive(viewer, image)
+    assert viewer.frames == 1
