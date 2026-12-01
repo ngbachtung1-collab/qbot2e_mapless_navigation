@@ -99,14 +99,9 @@ install(
   DESTINATION lib/${PROJECT_NAME}
 )
 
-# Kept separate from the legacy bulk node list so these opt-in expert
-# authority entry points are always installed as ROS executables.
-install(
-  PROGRAMS
-    scripts/sim09_expert_step_authority_node.py
-    scripts/expert_episode_lifecycle_node.py
-  DESTINATION lib/${PROJECT_NAME}
-)
+# Keep separate ROS executable names while sharing the source entry point.
+install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
+install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)
 
 install(
   FILES

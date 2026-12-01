@@ -8,7 +8,7 @@ from expert_tick_contract import encode_accepted_tick
 from expert_transition_recorder import parse_step_result
 root='/home/tung/qbot2e_path_planning/src/qbot2e_sim';prefix='/qbot_expert_reward_check'
 params={'record_enabled':'true','static_scene_verified':'true','scenario_manifest':root+'/dataset/scenario_design/goal_behind_obstacle_v1/handoff_ready_v1_20261029/scenario_manifest.jsonl','materialization_index':root+'/dataset/scenario_design/goal_behind_obstacle_v1/handoff_ready_v1_20261029/materialization_index.json','scenario_instance_id':'CAND_235cea54a10f3b6d','world_path':root+'/dataset/scenario_design/generated_contact_v2/CAND_235cea54a10f3b6d/world.sdf','accepted_tick_topic':prefix+'/tick','result_topic':prefix+'/result','safety_event_topic':prefix+'/safety','episode_event_topic':prefix+'/episode','contact_topic':prefix+'/contact','observation_topic':prefix+'/observation','reward_scan_topic':prefix+'/scan','gazebo_pose_topic':'/world/nonexistent_expert_check/pose/info','successor_evaluation_delay_s':'0.05'}
-args=[sys.executable,root+'/scripts/sim09_expert_step_authority_node.py','--ros-args']
+args=[sys.executable,root+'/scripts/expert_transition_recorder.py','--authority','--ros-args']
 for k,v in params.items():args.extend(['-p',f'{k}:={v}'])
 log=open('/tmp/qbot_expert_authority_check.log','w');proc=subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT)
 rclpy.init();node=rclpy.create_node('expert_reward_test_driver')

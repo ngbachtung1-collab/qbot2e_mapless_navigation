@@ -38,3 +38,28 @@ class ExpertRecorderLaunchTests(unittest.TestCase):
 
 
 if __name__ == "__main__": unittest.main()
+
+
+def test_shared_expert_entry_dispatches_all_nodes(monkeypatch, tmp_path):
+    import runpy
+    import sys
+    from core import expert_collection
+
+    calls = []
+    for name in ("recorder", "lifecycle", "authority"):
+        monkeypatch.setattr(expert_collection, f"{name}_main", lambda name=name: calls.append(name))
+    source = ROOT / "scripts" / "expert_transition_recorder.py"
+    cases = [
+        ("expert_transition_recorder.py", [], "recorder"),
+        ("expert_episode_lifecycle_node.py", [], "lifecycle"),
+        ("sim09_expert_step_authority_node.py", [], "authority"),
+        ("expert_transition_recorder.py", ["--lifecycle"], "lifecycle"),
+        ("expert_transition_recorder.py", ["--authority"], "authority"),
+    ]
+    for program, options, expected in cases:
+        monkeypatch.setattr(sys, "argv", [program, *options, "--ros-args"])
+        installed = tmp_path / program
+        installed.write_text(source.read_text())
+        runpy.run_path(str(installed), run_name="__main__")
+        assert calls.pop() == expected
+        assert sys.argv == [program, "--ros-args"]
