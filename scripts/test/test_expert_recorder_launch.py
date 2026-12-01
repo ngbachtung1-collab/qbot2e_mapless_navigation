@@ -55,11 +55,16 @@ def test_shared_expert_entry_dispatches_all_nodes(monkeypatch, tmp_path):
         ("sim09_expert_step_authority_node.py", [], "authority"),
         ("expert_transition_recorder.py", ["--lifecycle"], "lifecycle"),
         ("expert_transition_recorder.py", ["--authority"], "authority"),
+        ("teleop_evidence.py", [], None),
+        ("expert_tick_contract.py", [], None),
     ]
     for program, options, expected in cases:
         monkeypatch.setattr(sys, "argv", [program, *options, "--ros-args"])
         installed = tmp_path / program
         installed.write_text(source.read_text())
         runpy.run_path(str(installed), run_name="__main__")
-        assert calls.pop() == expected
+        if expected is None:
+            assert not calls
+        else:
+            assert calls.pop() == expected
         assert sys.argv == [program, "--ros-args"]

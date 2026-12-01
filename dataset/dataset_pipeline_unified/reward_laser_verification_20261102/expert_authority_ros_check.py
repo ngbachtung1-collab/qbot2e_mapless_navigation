@@ -4,7 +4,7 @@ from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy, Du
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
 from qbot2e_sim.msg import QbotObservation
-from expert_tick_contract import encode_accepted_tick
+from core.expert_collection import encode_accepted_tick
 from expert_transition_recorder import parse_step_result
 root='/home/tung/qbot2e_path_planning/src/qbot2e_sim';prefix='/qbot_expert_reward_check'
 params={'record_enabled':'true','static_scene_verified':'true','scenario_manifest':root+'/dataset/scenario_design/goal_behind_obstacle_v1/handoff_ready_v1_20261029/scenario_manifest.jsonl','materialization_index':root+'/dataset/scenario_design/goal_behind_obstacle_v1/handoff_ready_v1_20261029/materialization_index.json','scenario_instance_id':'CAND_235cea54a10f3b6d','world_path':root+'/dataset/scenario_design/generated_contact_v2/CAND_235cea54a10f3b6d/world.sdf','accepted_tick_topic':prefix+'/tick','result_topic':prefix+'/result','safety_event_topic':prefix+'/safety','episode_event_topic':prefix+'/episode','contact_topic':prefix+'/contact','observation_topic':prefix+'/observation','reward_scan_topic':prefix+'/scan','gazebo_pose_topic':'/world/nonexistent_expert_check/pose/info','successor_evaluation_delay_s':'0.05'}

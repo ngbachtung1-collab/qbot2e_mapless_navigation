@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-from teleop_evidence import TeleopEvidenceError, TeleopEvidenceGate, decide_expert_step
+from core.expert_collection import TeleopEvidenceError, TeleopEvidenceGate, decide_expert_step
 
 
 def event(kind, key, timestamp):

@@ -112,9 +112,7 @@ install(
     scripts/expert_collection.py
     scripts/tld3_training_core.py
     scripts/unified_capture_finalize.py
-    scripts/teleop_evidence.py
     scripts/dynamic_obstacle_evidence.py
-    scripts/expert_tick_contract.py
     scripts/sim09_checkpoint_compatibility.py
     scripts/autonomous_collection_host.py
     scripts/sim09_step_evaluator.py
@@ -123,6 +121,9 @@ install(
     scripts/scenario_handler_runtime.py
   DESTINATION lib/${PROJECT_NAME}
 )
+
+install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_evidence.py)
+install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_tick_contract.py)
 
 install(PROGRAMS scripts/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_collection_host.py)
 
