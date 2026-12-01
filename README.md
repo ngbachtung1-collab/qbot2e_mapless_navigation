@@ -30,7 +30,7 @@ export PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}"
 python -m pytest -q scripts/test/test_sim09_checkpoint_compatibility.py scripts/test/test_tld3_td3.py
 ```
 
-The full offline suite was last compared against the captured baseline: 414 passed and the same 18 baseline failures remained. See `refactor_log.md` for the failure identifiers, exact environment, and limits of the live checks.
+The full offline suite was last compared against the captured baseline: 446 passed and the same 18 baseline failures remained (including the transition-collection tests in this run). See `refactor_log.md` for the failure identifiers, exact environment, and limits of the live checks.
 
 ## Workflows and scene selection
 
