@@ -20,6 +20,8 @@ colcon build --symlink-install --packages-select qbot2e_sim
 source install/setup.bash
 ```
 
+For the installed training launcher and validation-replay filter, set `QBOT_PROJECT_ROOT` to the source project directory containing `dataset/`, `params/`, and `scripts/` before starting Python. This selects the existing project assets; it does not bundle them in the ROS installation. Source-tree use without that variable retains the previous default.
+
 The current virtual environment provides PyTorch, and system Python provides pytest. One tested combination for the checkpoint and TD3 tests is:
 
 ```bash
@@ -30,7 +32,7 @@ export PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}"
 python -m pytest -q scripts/test/test_sim09_checkpoint_compatibility.py scripts/test/test_tld3_td3.py
 ```
 
-The full offline suite was last compared against the captured baseline: 446 passed and the same 18 baseline failures remained (including the transition-collection tests in this run). A synthetic CPU/GPU checkpoint comparison passed for actor and critic outputs but exceeded the provisional tolerance for six gradient tensors with cuDNN enabled. The original and consolidated network code produced exactly matching outputs and gradients on each device for that sample; the cross-device difference remains open. See `refactor_log.md` for failure identifiers, exact environments, and limits of the live checks.
+The full offline suite was last compared against the captured baseline: 448 passed and the same 18 baseline failures remained (including the transition-collection tests in this run). A synthetic CPU/GPU checkpoint comparison passed for actor and critic outputs but exceeded the provisional tolerance for six gradient tensors with cuDNN enabled. The original and consolidated network code produced exactly matching outputs and gradients on each device for that sample; the cross-device difference remains open. See `refactor_log.md` for failure identifiers, exact environments, and limits of the live checks.
 
 ## Workflows and scene selection
 
@@ -42,6 +44,6 @@ The full offline suite was last compared against the captured baseline: 446 pass
 
 ## Refactor status and recovery
 
-The source baseline at commit `175c5af` had 126 tracked top-level Python files in `scripts/` (29,826 lines); the current tree has 49 there and 15 top-level `core/` Python files (25,667 lines combined). The separate `tools/` directory has 6 Python files; `scripts/test/` has 115 Python files, up from 110 as probes moved there. Using the documented classification of CMake-listed runtime/shared scripts plus `core/` implementations, the count is 86 before and 48 now; offline tools and test probes are counted separately. These counts measure files, not execution cost or complexity. `refactor_log.md` records the detailed moves, retained compatibility entry points, and verification evidence.
+The source baseline at commit `175c5af` had 126 tracked top-level Python files in `scripts/` (29,826 lines); the current tree has 49 there and 15 top-level `core/` Python files (25,667 lines combined). The separate `tools/` directory has 6 Python files; `scripts/test/` has 116 Python files, up from 110 as probes moved there. Using the documented classification of CMake-listed runtime/shared scripts plus `core/` implementations, the count is 86 before and 48 now; offline tools and test probes are counted separately. These counts measure files, not execution cost or complexity. `refactor_log.md` records the detailed moves, retained compatibility entry points, and verification evidence.
 
 A local reference archive was created at `backups/refactor_baseline_20261130/reference_assets.tar`, containing the dataset and the selected reference run. It is on the same disk as the originals, is not tracked by Git, and is not an off-device backup; other training runs are not included. A temporary restore verified all 51,058 archived regular files against the archive. The archive contains one absolute `ros_logs/latest` symlink pointing back to the original run, so skip or recreate that link when restoring elsewhere. A dry-run resume using the restored checkpoint and replay passed after acknowledging the previously inspected unverified episode; it used the current installed environment and existing external dataset paths, so it does not establish a standalone restore. Preserve the recordings, checkpoints, replay files, and scenario assets separately from the Git source branch.

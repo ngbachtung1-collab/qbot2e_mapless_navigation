@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from core import project_root
 import platform
 import random
 import shutil
@@ -187,7 +188,7 @@ class ExperimentRegistry:
         return json.loads(path.read_text(encoding="utf-8"))
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = project_root(__file__)
 
 
 BASELINE_FILES = (

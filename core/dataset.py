@@ -11,6 +11,7 @@ import sys
 import os
 import zlib
 from pathlib import Path
+from core import project_root
 from typing import Any, Iterable
 
 from dataclasses import dataclass
@@ -846,7 +847,7 @@ def finalize(ledger_path: Path, observations_path: Path, output_directory: Path)
     return summary
 
 
-FILTER_REPLAY_ROOT = Path(__file__).resolve().parents[1]
+FILTER_REPLAY_ROOT = project_root(__file__)
 
 FILTER_REPLAY_VALIDATION = FILTER_REPLAY_ROOT / 'dataset/scenario_design/four_obstacle_validation_test/validation_pool/scenario_manifest.jsonl'
 
