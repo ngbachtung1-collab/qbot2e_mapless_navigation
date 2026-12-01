@@ -1292,3 +1292,9 @@ def select_validation_case(
         catalog_sha256=str(protocol["catalog_sha256"]),
         allow_model_selection=bool(panel_spec["allow_model_selection"]),
     )
+
+
+if __name__ == "sim09_handler_binding":
+    from core.scenario_manager import Sim09HandlerBinding, Sim09HandlerBindingError, load_binding
+elif __name__ == "scenario_handler_runtime":
+    from core.scenario_manager import PRIMARY_FAMILIES

@@ -483,3 +483,10 @@ def validate_transition_evidence(evidence: Any, observation_t_stamp_ns: int,
                                   box_size_x=float(dimensions[0]), box_size_y=float(dimensions[1]))
         if not math.isclose(clearance, float(sample["footprint_clearance_m"]), rel_tol=1e-9, abs_tol=1e-9):
             raise ValueError(f"{name} clearance does not match its source geometry")
+
+
+if __name__ == "dynamic_obstacle_evidence":
+    from core.gazebo_interface import (
+        publish_dynamic_velocity, box_clearance, validate_dynamic_scene,
+        DynamicPoseBuffer, validate_transition_evidence,
+    )

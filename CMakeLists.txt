@@ -104,17 +104,17 @@ install(
     scripts/autonomous_collection.py
     scripts/expert_collection.py
     scripts/tld3_training_core.py
-    scripts/dynamic_obstacle_evidence.py
     scripts/sim09_checkpoint_compatibility.py
     scripts/sim09_step_evaluator.py
-    scripts/sim09_handler_binding.py
     scripts/sim09_validation_protocol.py
-    scripts/scenario_handler_runtime.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
 install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_evidence.py)
 install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_tick_contract.py)
+install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_handler_binding.py)
+install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME scenario_handler_runtime.py)
+install(FILES core/gazebo_interface.py DESTINATION lib/${PROJECT_NAME} RENAME dynamic_obstacle_evidence.py)
 
 install(FILES scripts/autonomous_collection.py DESTINATION lib/${PROJECT_NAME} RENAME autonomous_collection_host.py)
 install(PROGRAMS scripts/autonomous_collection.py DESTINATION lib/${PROJECT_NAME} RENAME autonomous_exploration_controller.py)

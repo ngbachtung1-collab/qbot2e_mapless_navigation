@@ -70,9 +70,17 @@ def test_selector_is_seed_repeatable(tmp_path):
 
 
 def test_recorded_comparison_family_extension_reaches_scenario_owner():
-    import scenario_handler_runtime as legacy
+    import importlib.util
+    from pathlib import Path
+    from unittest.mock import patch
+    import sys
     from core import scenario_manager
 
+    source = Path(__file__).resolve().parents[2] / "core" / "scenario_manager.py"
+    spec = importlib.util.spec_from_file_location("scenario_handler_runtime", source)
+    legacy = importlib.util.module_from_spec(spec)
+    with patch.dict(sys.modules, {spec.name: legacy}):
+        spec.loader.exec_module(legacy)
     marker = "TEST_COMPATIBILITY_FAMILY"
     assert legacy.PRIMARY_FAMILIES is scenario_manager.PRIMARY_FAMILIES
     try:
