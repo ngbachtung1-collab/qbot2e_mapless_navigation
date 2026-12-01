@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -14,6 +16,17 @@ from core.scenario_manager import (
 
 ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = ROOT / "params/qbot2e_sim09_validation_protocol.json"
+
+
+def test_preflight_command_rejects_missing_checkpoint():
+    protocol = load_validation_protocol(PROTOCOL)
+    scenario = protocol["panels"]["quick"]["scenario_instance_ids"][0]
+    command = [sys.executable, str(ROOT / "scripts/sim09_validation_protocol.py"),
+               "--protocol", str(PROTOCOL), "--panel", "quick",
+               "--scenario-instance-id", scenario, "--checkpoint", "/nonexistent/qbot-checkpoint.pt"]
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "PYTORCH_CHECKPOINT_NOT_FOUND" in result.stderr
 
 
 def test_frozen_protocol_matches_approved_catalog_and_partitions():
