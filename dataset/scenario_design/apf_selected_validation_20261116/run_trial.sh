@@ -39,4 +39,4 @@ if ps -eo args | grep -Eq '^[[:space:]]*gz sim (server|gui)'; then
   echo 'Another Gazebo session is running; close it before starting this trial.' >&2
   exit 1
 fi
-ros2 launch "$HERE/comparison.launch.py" "controller:=${fields[0]}" "scenario_id:=${fields[1]}" "world:=${fields[2]}" "params_file:=${fields[3]}" "metrics_directory:=${fields[4]}" "checkpoint_path:=${fields[5]}"
+ros2 launch "$HERE/comparison.launch.py" "controller:=${fields[0]}" "scenario_id:=${fields[1]}" "world:=${fields[2]}" "params_file:=${fields[3]}" "metrics_directory:=${fields[4]}" "checkpoint_path:=${fields[5]}" "near_range_m:=${QBOT_VALIDATION_NEAR_RANGE:-0.50}"

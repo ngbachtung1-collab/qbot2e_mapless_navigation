@@ -22,6 +22,7 @@ from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import FindExecutable, IfElseSubstitution, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -77,7 +78,7 @@ def generate_launch_description():
             "gazebo_robot_entity_name": "qbot2e",
             "pose_sync_evidence_path": PathJoinSubstitution([metrics_directory, "observation_pose_sync.jsonl"]),
             "require_episode_references": True,
-            "near_range_m": 0.50,
+            "near_range_m": ParameterValue(LaunchConfiguration("near_range_m"), value_type=float),
             "far_range_m": 6.00,
             "publish_rate_hz": 15.0,
             "log_every_n_published": 30,
@@ -128,6 +129,8 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument("controller", default_value="apf"),
+        DeclareLaunchArgument("near_range_m", default_value="0.50",
+                              description="Depth near range in metres; use 0.15 for the active Sim09 actor."),
         DeclareLaunchArgument("scenario_id"),
         DeclareLaunchArgument("params_file"),
         DeclareLaunchArgument("gui", default_value="true"),

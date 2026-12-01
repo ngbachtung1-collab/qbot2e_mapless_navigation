@@ -4492,3 +4492,5 @@ The selected protocol SHA-256 was `91d23a1ac9c5318206a9f43fcd84dccf11b12896478e9
 | 26 | CAND_45fa23a0c22cb522 | 4 | collision (84) | collision (19) |
 
 Totals: APF 7 success, 12 collision, 7 timeout; TLD3 16 success, 9 collision, 1 timeout. DWA has not been run on this selected pool. No claim is made that the difference in these one-trial outcomes is caused by the controller, given the differing depth preprocessing and simulator variation.
+
+Selected comparison reproducibility: exposed `near_range_m` as an optional launch argument and forwarded `QBOT_VALIDATION_NEAR_RANGE` from the existing selected-scene trial shell. The default remains 0.50 m, so historical and APF behavior is unchanged; `QBOT_VALIDATION_NEAR_RANGE=0.15` explicitly selects the active TLD3 observation range. The README now calls out this difference. Stubbed shell invocations verified both the 0.50 default and 0.15 override. A live TLD3 trial on selected CAND_1ab018f2aa0dd2a9 confirmed the observation node parameter was 0.15 and completed successfully; outputs were temporary. The original checkpoint/replay were not modified.
