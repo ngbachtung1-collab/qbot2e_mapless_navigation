@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from teleop_preflight_recorder import EventValidationError, parse_command, parse_event
+from core.expert_collection import EventValidationError, parse_command, parse_event
 
 
 class EventParserTest(unittest.TestCase):
@@ -27,7 +27,7 @@ class EventParserTest(unittest.TestCase):
             parse_command('{"command_seq":2,"clock_domain":"ROS_HEADER","timestamp_ns":6,"linear_x_mps":0.0,"angular_z_radps":0.0}', 1)
 
     def test_duplicate_event_suppression_is_at_recorder_boundary(self) -> None:
-        source = (Path(__file__).resolve().parents[1] / "teleop_preflight_recorder.py").read_text()
+        source = (Path(__file__).resolve().parents[2] / "core" / "expert_collection.py").read_text()
         self.assertIn("_last_event_payload", source)
 
 

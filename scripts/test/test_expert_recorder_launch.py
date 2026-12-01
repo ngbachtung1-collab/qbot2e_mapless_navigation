@@ -47,7 +47,7 @@ def test_shared_expert_entry_dispatches_all_nodes(monkeypatch, tmp_path):
     from core import expert_collection
 
     calls = []
-    for name in ("recorder", "lifecycle", "authority"):
+    for name in ("recorder", "lifecycle", "authority", "teleop_preflight"):
         monkeypatch.setattr(expert_collection, f"{name}_main", lambda name=name: calls.append(name))
     source = ROOT / "core" / "expert_collection.py"
     cases = [
@@ -56,6 +56,7 @@ def test_shared_expert_entry_dispatches_all_nodes(monkeypatch, tmp_path):
         ("sim09_expert_step_authority_node.py", [], "authority"),
         ("expert_transition_recorder.py", ["--lifecycle"], "lifecycle"),
         ("expert_transition_recorder.py", ["--authority"], "authority"),
+        ("teleop_preflight_recorder.py", [], "teleop_preflight"),
         ("teleop_evidence.py", [], None),
         ("expert_tick_contract.py", [], None),
     ]

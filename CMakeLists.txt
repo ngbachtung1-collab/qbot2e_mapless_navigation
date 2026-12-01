@@ -75,7 +75,6 @@ install(
     tools/tld3_plot_analysis_sim09.py
     tools/tld3_dashboard_sim09.py
     scripts/tld3_training_observer.py
-    scripts/teleop_preflight_recorder.py
     scripts/handler_readiness_smoke.py
     scripts/test/handler_zero_action_smoke.py
     scripts/test/sim09_contact_terminal_probe.py
@@ -95,6 +94,12 @@ install(PROGRAMS tools/fixed_s8_transition_pilot_validate.py DESTINATION lib/${P
 install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_transition_recorder.py)
 install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
 install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)
+# This recorder historically uses system Python even when a venv is active.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/core/expert_collection.py")
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/core/expert_collection.py" QBOT_TELEOP_RECORDER_SOURCE)
+string(REGEX REPLACE "^#![^\n]*" "#!/usr/bin/python3" QBOT_TELEOP_RECORDER_SOURCE "${QBOT_TELEOP_RECORDER_SOURCE}")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/teleop_preflight_recorder.py" "${QBOT_TELEOP_RECORDER_SOURCE}")
+install(PROGRAMS "${CMAKE_CURRENT_BINARY_DIR}/teleop_preflight_recorder.py" DESTINATION lib/${PROJECT_NAME})
 
 install(
   FILES

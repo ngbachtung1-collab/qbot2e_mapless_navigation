@@ -6,7 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from core.expert_collection import ObservedCommandTracker
-from teleop_preflight_recorder import EventValidationError
+from core.expert_collection import EventValidationError
 
 
 def payload(sequence: int, stamp: int, linear: float = 0.0, angular: float = 0.0) -> str:
