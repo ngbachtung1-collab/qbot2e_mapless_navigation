@@ -129,9 +129,6 @@ install(
     scripts/sim09_handler_binding.py
     scripts/sim09_validation_protocol.py
     scripts/scenario_handler_runtime.py
-    dataset/transition_collection/filter_contract.py
-    dataset/transition_collection/ledger_contract.py
-    dataset/transition_collection/history_reference_contract.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

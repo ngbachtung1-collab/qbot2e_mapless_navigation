@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from filter_contract import FilterConfig, decide_replay_eligibility
+from core.dataset import FilterConfig, decide_replay_eligibility
 
 
 def row(step=1, value=0.0, action=0.0, reward=0.0, **extra):

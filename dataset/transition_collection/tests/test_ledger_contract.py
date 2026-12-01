@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ledger_contract import validate_atomic_step, validate_episode_order
+from core.dataset import validate_atomic_step, validate_episode_order
 
 
 def row(*, step=0, phase="EXPERT_KEYBOARD", pressed=True, start=10, end=20):
