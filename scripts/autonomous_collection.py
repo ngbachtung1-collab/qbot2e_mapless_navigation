@@ -11,12 +11,13 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from core import project_root
 import subprocess
 import sys
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = project_root(__file__)
 DEFAULT_ARTIFACT_ROOT = ROOT / "dataset/collection_runs/autonomous_exploration_v1"
 DEFAULT_SESSION_ID = "autonomous-v11-remaining98"
 DEFAULT_TARGET = 1891

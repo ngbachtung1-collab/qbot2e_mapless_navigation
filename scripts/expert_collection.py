@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+from core import project_root
 import re
 import subprocess
 import signal
@@ -23,7 +24,7 @@ import time
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = project_root(__file__)
 # The prior v10 one-scene handoff is exhausted.  v11 retains its verified
 # maximum-obstacle geometry while supplying 100 independently certified,
 # hash-bound start/goal placements for the approved expert-bank extension.

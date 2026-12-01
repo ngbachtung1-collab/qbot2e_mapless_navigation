@@ -17,9 +17,12 @@ def test_training_and_replay_filter_use_explicit_project_root(tmp_path):
     env["QBOT_PROJECT_ROOT"] = str(tmp_path)
     code = (
         "from pathlib import Path; from core import training, dataset; "
+        "import expert_collection, autonomous_collection; "
         f"root=Path({str(tmp_path)!r}).resolve(); "
         "assert training.ROOT == root; "
         "assert dataset.FILTER_REPLAY_ROOT == root; "
+        "assert expert_collection.ROOT == root; "
+        "assert autonomous_collection.ROOT == root; "
         "assert dataset.FILTER_REPLAY_VALIDATION == root / "
         "'dataset/scenario_design/four_obstacle_validation_test/validation_pool/scenario_manifest.jsonl'"
     )
