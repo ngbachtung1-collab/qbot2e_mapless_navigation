@@ -96,7 +96,6 @@ install(
     scripts/handler_readiness_smoke.py
     scripts/test/handler_zero_action_smoke.py
     scripts/test/sim09_contact_terminal_probe.py
-    scripts/expert_collection_host.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -129,6 +128,8 @@ install(
     scripts/scenario_handler_runtime.py
   DESTINATION lib/${PROJECT_NAME}
 )
+
+install(PROGRAMS scripts/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_collection_host.py)
 
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_preflight_validate.py)
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_mapping_validate.py)

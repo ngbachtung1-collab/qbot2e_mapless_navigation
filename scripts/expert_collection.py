@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Interactive operator shell for one-at-a-time reviewed expert collection.
 
-The shell delegates recording and admission to ``expert_collection_host.py``.
+The operator delegates recording and admission to the shared host mode.
 It only selects an unhandled certified TRAIN_POOL scenario, reports immutable
 recorder evidence, writes the operator's explicit review, and requests a
 fail-closed teardown when the operator types ``skip``.
@@ -332,7 +332,7 @@ def operator_main() -> None:
         paths["cancel"].parent.mkdir(parents=True, exist_ok=True)
         paths["log"].parent.mkdir(parents=True, exist_ok=True)
         command = [
-            sys.executable, str(ROOT / "scripts/expert_collection_host.py"),
+            sys.executable, str(ROOT / "scripts/expert_collection.py"), "--host",
             "--scenario-manifest", str(manifest),
             "--materialization-index", str(index),
             "--artifact-root", str(artifact_root),
@@ -829,4 +829,10 @@ def host_main() -> None:
 
 
 if __name__ == "__main__":
-    operator_main()
+    if Path(sys.argv[0]).name == "expert_collection_host.py":
+        host_main()
+    elif sys.argv[1:2] == ["--host"]:
+        del sys.argv[1]
+        host_main()
+    else:
+        operator_main()

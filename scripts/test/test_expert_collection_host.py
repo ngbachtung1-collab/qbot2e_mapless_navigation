@@ -75,3 +75,15 @@ def test_autonomous_seed_uses_durable_request_ordinal_not_process_generation():
     source = (Path(__file__).resolve().parents[1] / "expert_collection.py").read_text()
     assert "self.exploration_seed + request_ordinal - 1" in source
     assert "self.exploration_seed + reset_generation - 1" not in source
+
+
+def test_shared_expert_command_exposes_host_and_operator_modes():
+    import subprocess
+
+    command = Path(__file__).resolve().parents[1] / "expert_collection.py"
+    host = subprocess.run([sys.executable, str(command), "--host", "--help"],
+                          check=True, capture_output=True, text=True)
+    operator = subprocess.run([sys.executable, str(command), "--help"],
+                              check=True, capture_output=True, text=True)
+    assert "--review-root" in host.stdout and "--max-episodes" in host.stdout
+    assert "--progress" in operator.stdout and "--scenario-manifest" in operator.stdout

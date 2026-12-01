@@ -18,4 +18,4 @@ if [[ ! -f "$EXPERT_LAUNCH" ]]; then
   exit 2
 fi
 
-exec python3 "$PROJECT_DIR/scripts/expert_collection_operator.py" "$@"
+exec python3 "$PROJECT_DIR/scripts/expert_collection.py" "$@"
