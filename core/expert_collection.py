@@ -1,5 +1,26 @@
+#!/usr/bin/env python3
 """Expert input, evidence, transition and collection contracts."""
 from __future__ import annotations
+
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+    _command = Path(sys.argv[0]).name
+    if _command in {"expert_transition_recorder.py", "sim09_expert_step_authority_node.py", "expert_episode_lifecycle_node.py"}:
+        from core.expert_collection import recorder_main, authority_main, lifecycle_main
+        if sys.argv[1:2] == ["--authority"]:
+            del sys.argv[1]
+            authority_main()
+        elif sys.argv[1:2] == ["--lifecycle"]:
+            del sys.argv[1]
+            lifecycle_main()
+        elif _command == "sim09_expert_step_authority_node.py":
+            authority_main()
+        elif _command == "expert_episode_lifecycle_node.py":
+            lifecycle_main()
+        else:
+            recorder_main()
+        raise SystemExit
 from collections import deque
 from dataclasses import dataclass
 import json
@@ -3094,3 +3115,31 @@ class Sim09ShadowActor:
             "sim09_physical_action": physical.tolist(),
             "actor_angular_saturation": self.report["actor_angular_saturation"],
         }
+
+
+if __name__ in {"expert_transition_recorder", "teleop_evidence", "expert_tick_contract"}:
+    from core.expert_collection import (
+        EVENT_CLOCK,
+        EXPERT_CLOSED_TICK_TOPIC,
+        EXPERT_TICK_TOPIC,
+        KEY_EVENTS,
+        MOVEMENT_KEYS,
+        ExpertEpisodeLifecycleNode,
+        ExpertStepDecision,
+        ExpertTransitionRecorder,
+        GoalObservationFallback,
+        TeleopEvidenceError,
+        TeleopEvidenceGate,
+        TeleopEvidenceSnapshot,
+        Sim09ExpertStepAuthorityNode,
+        authority_main,
+        boundary_collision_reason,
+        decide_expert_step,
+        encode_accepted_tick,
+        encode_closed_tick,
+        lifecycle_main,
+        parse_accepted_tick,
+        parse_closed_tick,
+        parse_step_result,
+        recorder_main,
+    )

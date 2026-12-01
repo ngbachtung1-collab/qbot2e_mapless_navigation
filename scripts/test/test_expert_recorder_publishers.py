@@ -15,7 +15,7 @@ from core.expert_collection import (
 )
 from core.episode_manager import EpisodeHandler, KeyGate, ObservationEvidence
 from core.scenario_manager import ScenarioReady
-from expert_transition_recorder import parse_step_result
+from core.expert_collection import parse_step_result
 
 
 class ExpertRecorderPublisherTests(unittest.TestCase):

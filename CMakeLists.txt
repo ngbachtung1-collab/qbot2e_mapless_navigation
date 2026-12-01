@@ -76,7 +76,6 @@ install(
     tools/tld3_dashboard_sim09.py
     scripts/tld3_training_observer.py
     scripts/teleop_preflight_recorder.py
-    scripts/expert_transition_recorder.py
     scripts/handler_readiness_smoke.py
     scripts/test/handler_zero_action_smoke.py
     scripts/test/sim09_contact_terminal_probe.py
@@ -93,8 +92,9 @@ install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME apf_
 install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME dwa_controller.py)
 install(PROGRAMS tools/export_onnx.py DESTINATION lib/${PROJECT_NAME} RENAME export_actor_onnx.py)
 install(PROGRAMS tools/fixed_s8_transition_pilot_validate.py DESTINATION lib/${PROJECT_NAME})
-install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
-install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)
+install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_transition_recorder.py)
+install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
+install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)
 
 install(
   FILES
@@ -107,8 +107,8 @@ install(
   DESTINATION lib/${PROJECT_NAME}
 )
 
-install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_evidence.py)
-install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_tick_contract.py)
+install(FILES core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_evidence.py)
+install(FILES core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_tick_contract.py)
 install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_handler_binding.py)
 install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME scenario_handler_runtime.py)
 install(FILES core/gazebo_interface.py DESTINATION lib/${PROJECT_NAME} RENAME dynamic_obstacle_evidence.py)

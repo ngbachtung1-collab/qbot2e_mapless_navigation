@@ -43,12 +43,13 @@ if __name__ == "__main__": unittest.main()
 def test_shared_expert_entry_dispatches_all_nodes(monkeypatch, tmp_path):
     import runpy
     import sys
+    import pytest
     from core import expert_collection
 
     calls = []
     for name in ("recorder", "lifecycle", "authority"):
         monkeypatch.setattr(expert_collection, f"{name}_main", lambda name=name: calls.append(name))
-    source = ROOT / "scripts" / "expert_transition_recorder.py"
+    source = ROOT / "core" / "expert_collection.py"
     cases = [
         ("expert_transition_recorder.py", [], "recorder"),
         ("expert_episode_lifecycle_node.py", [], "lifecycle"),
@@ -62,9 +63,12 @@ def test_shared_expert_entry_dispatches_all_nodes(monkeypatch, tmp_path):
         monkeypatch.setattr(sys, "argv", [program, *options, "--ros-args"])
         installed = tmp_path / program
         installed.write_text(source.read_text())
-        runpy.run_path(str(installed), run_name="__main__")
         if expected is None:
+            runpy.run_path(str(installed), run_name="__main__")
             assert not calls
         else:
+            with pytest.raises(SystemExit) as result:
+                runpy.run_path(str(installed), run_name="__main__")
+            assert result.value.code is None
             assert calls.pop() == expected
         assert sys.argv == [program, "--ros-args"]
