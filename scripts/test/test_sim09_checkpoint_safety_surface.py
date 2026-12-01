@@ -1,5 +1,7 @@
 import unittest
 import runpy
+import importlib.util
+import pickle
 import sys
 import tempfile
 from types import ModuleType
@@ -11,6 +13,23 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CheckpointSafetySurfaceTests(unittest.TestCase):
+    def test_legacy_training_core_exports_and_pickle_class_names(self):
+        from core import gazebo_interface, replay_buffer, reward, scenario_manager
+
+        spec = importlib.util.spec_from_file_location("tld3_training_core", ROOT / "core/replay_buffer.py")
+        legacy = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {spec.name: legacy}):
+            spec.loader.exec_module(legacy)
+            for owner, names in (
+                (replay_buffer, ("Transition", "EpisodeRecord", "EpisodeReplayBuffer")),
+                (scenario_manager, ("ScenarioSpec", "ScenarioSampler", "sample_randomized_spawn", "nearest_dynamic_distance")),
+                (gazebo_interface, ("circle_intersects_oriented_box", "contact_collision_reason", "contact_matches_collision_geometry")),
+                (reward, ("RewardConfig", "compute_reward")),
+            ):
+                for name in names:
+                    self.assertIs(getattr(legacy, name), getattr(owner, name))
+            self.assertIs(pickle.loads(b"ctld3_training_core\nEpisodeRecord\n."), replay_buffer.EpisodeRecord)
+
     def test_installed_ros_names_delegate_to_canonical_modules(self):
         cases = (
             ("core/observation.py", "qbot_observation.py", "core.observation"),

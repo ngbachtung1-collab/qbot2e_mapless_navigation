@@ -10,7 +10,7 @@ import core.training as launcher
 from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent
-from tld3_training_core import Transition
+from core.replay_buffer import Transition
 
 
 @pytest.fixture
@@ -78,7 +78,7 @@ def test_conflicting_selection_is_rejected(scheduled_run):
 
 def test_trainer_save_binds_checkpoint_to_saved_replay(tmp_path):
     from train import TLD3Simulation09TrainingNode as Trainer
-    from tld3_training_core import RewardConfig
+    from core.reward import RewardConfig
     replay = OnlineSequenceReplayBuffer(32, seed=1)
     captured = {}
     class Agent:
@@ -102,7 +102,7 @@ def test_trainer_save_binds_checkpoint_to_saved_replay(tmp_path):
 
 def test_interrupted_save_recovers_previous_replay(scheduled_run):
     from train import TLD3Simulation09TrainingNode as Trainer
-    from tld3_training_core import RewardConfig
+    from core.reward import RewardConfig
     path, settings, frozen = scheduled_run
     old_hash = launcher.digest(path/'replay.npz')
     class FailedCheckpoint:
@@ -145,7 +145,7 @@ from pathlib import Path
 from types import SimpleNamespace as N
 from train import TLD3Simulation09TrainingNode as Trainer
 from core.replay_buffer import OnlineSequenceReplayBuffer
-from tld3_training_core import RewardConfig
+from core.reward import RewardConfig
 p=Path(sys.argv[1])
 class Agent:
     def save_checkpoint(self,*args,**kwargs): os._exit(73)

@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.metrics import CsvSink
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent
-from tld3_training_core import ScenarioSampler, Transition, sample_randomized_spawn
+from core.scenario_manager import ScenarioSampler, sample_randomized_spawn
+from core.replay_buffer import Transition
 
 
 def main() -> None:

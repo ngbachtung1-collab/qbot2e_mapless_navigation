@@ -13,7 +13,7 @@ from core.episode_manager import TerminalTrainerClient
 from core.scenario_manager import ApprovedPoolSampler
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.reward import RewardConfig
-from tld3_training_core import Transition
+from core.replay_buffer import Transition
 from train import TLD3Simulation09TrainingNode as Trainer
 from core.dataset import AppendOnlyLedger
 from test_terminal_authority_protocol import arm

@@ -7,15 +7,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.replay_buffer import EpisodeRecord, EpisodeReplayBuffer, OnlineSequenceReplayBuffer
 from core.scenario_manager import ScenarioSpec
-from tld3_training_core import Transition
+from core.replay_buffer import Transition
 
 class ReplayDrawIdentityTests(unittest.TestCase):
     def test_legacy_episode_replay_uses_owner_and_keeps_episodes_separate(self):
         import random
-        import tld3_training_core as legacy
-
-        self.assertIs(legacy.EpisodeRecord, EpisodeRecord)
-        self.assertIs(legacy.EpisodeReplayBuffer, EpisodeReplayBuffer)
         scenario = ScenarioSpec("scene", "open", "train", 1.8, 0, ())
         replay = EpisodeReplayBuffer(10)
         for episode_id in (1, 2):

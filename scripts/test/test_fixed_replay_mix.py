@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.replay_buffer import fixed_online_quota, sample_fixed_mix
 from core.replay_buffer import natural_frozen_sampler_config
 from core.replay_buffer import OnlineSequenceReplayBuffer
-from tld3_training_core import Transition
+from core.replay_buffer import Transition
 from core.replay_buffer import SourceAwareReplay
 
 

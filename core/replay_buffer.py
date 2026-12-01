@@ -319,6 +319,7 @@ class OnlineSequenceReplayBuffer:
         )
         return output
 
+
     def load_npz(self, path: str | Path) -> int:
         """Restore transitions from a replay snapshot in logical order.
 
@@ -1110,3 +1111,14 @@ class EpisodeReplayBuffer:
             outcome=np.asarray([t.outcome for t in transitions], dtype=str),
         )
         return output
+
+if __name__ == "tld3_training_core":
+    # Legacy installed import and pickle lookups resolve to the owning objects.
+    import yaml
+    from core.replay_buffer import ACTION_DIM, OBSERVATION_DIM, Transition, EpisodeRecord, EpisodeReplayBuffer
+    from core.scenario_manager import (BoxFootprint, ObstaclePose, DynamicPath, ScenarioSpec,
+                                       ScenarioSampler, sample_randomized_spawn, nearest_dynamic_distance)
+    from core.reward import (RewardConfig, RewardResult, static_proximity_reward, goal_component,
+                             collision_component, progress_component, compute_reward)
+    from core.gazebo_interface import (circle_intersects_oriented_box, contact_collision_reason,
+                                       contact_matches_collision_geometry)

@@ -94,10 +94,6 @@ def test_legacy_sampler_keeps_seeded_scenario_and_spawn():
     import random
     from pathlib import Path
     from core.scenario_manager import ScenarioSampler, sample_randomized_spawn
-    import tld3_training_core as legacy
-
-    assert legacy.ScenarioSampler is ScenarioSampler
-    assert legacy.sample_randomized_spawn is sample_randomized_spawn
     scenario_file = Path(__file__).resolve().parents[2] / "params" / "qbot2e_scenarios.yaml"
     scenario = ScenarioSampler(scenario_file, seed=90).sample_training(max_curriculum_level=4)
     assert scenario.scenario_id == "train_000001_narrow_gate_solved_narrow_gate"

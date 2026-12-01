@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent / "scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
 from runtime_isolation import RuntimeIsolation
-from tld3_training_core import (
+from core.scenario_manager import (
     BoxFootprint, ObstaclePose, ScenarioSpec, ScenarioSampler, sample_randomized_spawn,
 )
 

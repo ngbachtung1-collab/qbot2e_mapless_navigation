@@ -14,15 +14,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from tld3_training_core import (
-    EpisodeRecord,
-    EpisodeReplayBuffer,
-    RewardConfig,
-    ScenarioSampler,
-    Transition,
-    compute_reward,
-    static_proximity_reward,
-)
+from core.replay_buffer import EpisodeRecord, EpisodeReplayBuffer, Transition
+from core.scenario_manager import ScenarioSampler
+from core.reward import RewardConfig, compute_reward, static_proximity_reward
 
 
 def parse_args() -> argparse.Namespace:

@@ -21,7 +21,8 @@ import yaml
 
 from core.scenario_manager import load_binding
 from core.reward import RewardConfig, compute_reward
-from tld3_training_core import BoxFootprint, circle_intersects_oriented_box
+from core.scenario_manager import BoxFootprint
+from core.gazebo_interface import circle_intersects_oriented_box
 
 
 class CompoundCollisionRegressionError(ValueError):

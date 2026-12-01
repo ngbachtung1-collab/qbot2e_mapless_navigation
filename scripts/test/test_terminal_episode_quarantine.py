@@ -62,7 +62,7 @@ def test_quarantine_rejects_missing_steps_and_disagreement():
 def test_real_h9_replay_cannot_sample_unconfirmed_episode():
     import numpy as np
     from core.replay_buffer import OnlineSequenceReplayBuffer
-    from tld3_training_core import Transition as RealTransition
+    from core.replay_buffer import Transition as RealTransition
 
     replay = OnlineSequenceReplayBuffer(64, seed=1)
     quarantine = EpisodeQuarantine(8)
@@ -88,7 +88,7 @@ def test_unverified_episode_is_persisted_without_pickle_or_replay_admission(tmp_
     import json
     import numpy as np
     from core.episode_manager import save_unverified_episode
-    from tld3_training_core import Transition as RealTransition
+    from core.replay_buffer import Transition as RealTransition
 
     state = np.zeros(22, dtype=np.float32)
     transition = RealTransition(state, np.zeros(2, np.float32), -20.0, state,

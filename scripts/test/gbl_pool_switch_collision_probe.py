@@ -28,7 +28,7 @@ from ros_gz_interfaces.msg import Contacts
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "scripts"))
-from tld3_training_core import contact_collision_reason, contact_matches_collision_geometry
+from core.gazebo_interface import contact_collision_reason, contact_matches_collision_geometry
 
 
 class Probe(Node):
