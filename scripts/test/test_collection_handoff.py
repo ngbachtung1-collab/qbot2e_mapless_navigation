@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -35,6 +36,19 @@ def source_row(step: int, phase: str) -> dict:
 
 
 class CollectionHandoffTest(unittest.TestCase):
+    def test_dataset_tool_commands_expose_required_arguments(self):
+        tool = Path(__file__).resolve().parents[2] / "tools" / "dataset_inspection.py"
+        for command, options in {
+            "collection-handoff": ("--collection-root", "--depth-links", "--output"),
+            "finalize": ("--ledger", "--observations", "--out"),
+            "traceability-links": ("--ledger", "--observations", "--output"),
+        }.items():
+            with self.subTest(command=command):
+                result = subprocess.run([sys.executable, str(tool), command, "--help"],
+                                        capture_output=True, text=True, check=True)
+                for option in options:
+                    self.assertIn(option, result.stdout)
+
     def _fixture(self, root: Path):
         collection = root / "collection"
         store = UnifiedCollectionStore(collection)

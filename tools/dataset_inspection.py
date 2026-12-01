@@ -429,14 +429,61 @@ def threshold_handoff_main() -> None:
     args = parser.parse_args()
     print(json.dumps(build(args.output_dir, reward_version=args.reward_version), indent=2, sort_keys=True))
 
+def collection_handoff_main() -> None:
+    from core.dataset import build_handoff
+    parser = argparse.ArgumentParser(description="Build verified C6 collection handoff indexes")
+    parser.add_argument("--collection-root", type=Path, required=True)
+    parser.add_argument("--depth-links", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(build_handoff(collection_root=args.collection_root,
+                                   depth_links_path=args.depth_links,
+                                   output_directory=args.output), indent=2, sort_keys=True))
+
+
+def capture_finalize_main() -> None:
+    from core.dataset import finalize
+    parser = argparse.ArgumentParser(description="Finalize exact Level-A/raw-depth links")
+    parser.add_argument("--ledger", type=Path, required=True)
+    parser.add_argument("--observations", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(finalize(args.ledger, args.observations, args.out), indent=2, sort_keys=True))
+
+
+def traceability_links_main() -> None:
+    from core.dataset import write_transition_links
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ledger", required=True, type=Path)
+    parser.add_argument("--observations", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    print(f"linked_transitions={write_transition_links(args.ledger, args.observations, args.output)}")
+
+
 if __name__ == "__main__":
     name = Path(sys.argv[0]).name
-    if name == "validation_checklist_tracker.py":
+    if name == "collection_handoff.py":
+        collection_handoff_main()
+    elif name == "unified_capture_finalize.py":
+        capture_finalize_main()
+    elif name == "unified_traceability_links.py":
+        traceability_links_main()
+    elif name == "validation_checklist_tracker.py":
         checklist_main()
     elif name == "unified_collection_dry_run.py":
         dry_run_main()
-    elif len(sys.argv) > 1 and sys.argv[1] in {"checklist", "dry-run", "h9-readiness", "derive-c6", "threshold-handoff"}:
+    elif len(sys.argv) > 1 and sys.argv[1] in {"checklist", "dry-run", "h9-readiness", "derive-c6", "threshold-handoff", "collection-handoff", "finalize", "traceability-links"}:
         command = sys.argv.pop(1)
-        {"checklist": checklist_main, "dry-run": dry_run_main, "h9-readiness": h9_readiness_main, "derive-c6": derive_c6_main, "threshold-handoff": threshold_handoff_main}[command]()
+        {"checklist": checklist_main, "dry-run": dry_run_main, "h9-readiness": h9_readiness_main, "derive-c6": derive_c6_main, "threshold-handoff": threshold_handoff_main, "collection-handoff": collection_handoff_main, "finalize": capture_finalize_main, "traceability-links": traceability_links_main}[command]()
     else:
-        raise SystemExit("Usage: dataset_inspection.py {checklist,dry-run,h9-readiness,derive-c6,threshold-handoff} [options]")
+        raise SystemExit("Usage: dataset_inspection.py {checklist,dry-run,h9-readiness,derive-c6,threshold-handoff,collection-handoff,finalize,traceability-links} [options]")
+elif __name__ == "collection_handoff":
+    from core.dataset import build_handoff
+    main = collection_handoff_main
+elif __name__ == "unified_capture_finalize":
+    from core.dataset import finalize
+    main = capture_finalize_main
+elif __name__ == "unified_traceability_links":
+    from core.dataset import write_transition_links
+    main = traceability_links_main

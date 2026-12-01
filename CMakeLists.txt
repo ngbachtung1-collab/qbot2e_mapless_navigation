@@ -75,7 +75,6 @@ install(
     scripts/metric_collector.py
     scripts/qbot_observation.py
     scripts/raw_depth_capture.py
-    scripts/unified_traceability_links.py
     scripts/tld3_actor_node.py
     scripts/tld3_episode_manager.py
     scripts/tld3_train_node.py
@@ -90,7 +89,6 @@ install(
     scripts/teleop_preflight_recorder.py
     scripts/sim09_validation_preflight.py
     scripts/fixed_s8_transition_pilot_validate.py
-    scripts/collection_handoff.py
     scripts/expert_transition_recorder.py
     scripts/handler_readiness_smoke.py
     scripts/test/handler_zero_action_smoke.py
@@ -110,7 +108,6 @@ install(
     scripts/autonomous_collection.py
     scripts/expert_collection.py
     scripts/tld3_training_core.py
-    scripts/unified_capture_finalize.py
     scripts/dynamic_obstacle_evidence.py
     scripts/sim09_checkpoint_compatibility.py
     scripts/sim09_step_evaluator.py
@@ -130,6 +127,10 @@ install(PROGRAMS scripts/expert_collection.py DESTINATION lib/${PROJECT_NAME} RE
 
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_preflight_validate.py)
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_mapping_validate.py)
+
+install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME collection_handoff.py)
+install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_traceability_links.py)
+install(FILES tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_capture_finalize.py)
 
 install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME validation_checklist_tracker.py)
 install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_collection_dry_run.py)

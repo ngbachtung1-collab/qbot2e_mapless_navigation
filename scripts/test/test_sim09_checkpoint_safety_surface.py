@@ -28,7 +28,7 @@ class CheckpointSafetySurfaceTests(unittest.TestCase):
 
     def test_collection_dry_run_imported_finalizer_is_installed(self):
         cmake = (ROOT / "CMakeLists.txt").read_text()
-        self.assertIn("scripts/unified_capture_finalize.py", cmake)
+        self.assertIn("RENAME unified_capture_finalize.py", cmake)
 
 
 if __name__ == "__main__":
