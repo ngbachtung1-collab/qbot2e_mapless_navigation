@@ -12,7 +12,7 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from apf_controller import (
+from core.controllers import (
     DEPTH_FAR_M,
     DEPTH_NEAR_M,
     FORCE_EPSILON,

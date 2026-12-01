@@ -67,9 +67,7 @@ install(
 
 install(
   PROGRAMS
-    scripts/apf_controller.py
     scripts/depth_diagnostic.py
-    scripts/dwa_controller.py
     scripts/metric_collector.py
     scripts/raw_depth_capture.py
     scripts/tld3_train_node.py
@@ -91,6 +89,8 @@ install(PROGRAMS scripts/deploy.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_a
 install(PROGRAMS scripts/train.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_train_node_sim09.py)
 install(PROGRAMS core/observation.py DESTINATION lib/${PROJECT_NAME} RENAME qbot_observation.py)
 install(PROGRAMS core/episode_manager.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_episode_manager.py)
+install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME apf_controller.py)
+install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME dwa_controller.py)
 install(PROGRAMS tools/export_onnx.py DESTINATION lib/${PROJECT_NAME} RENAME export_actor_onnx.py)
 install(PROGRAMS tools/fixed_s8_transition_pilot_validate.py DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)

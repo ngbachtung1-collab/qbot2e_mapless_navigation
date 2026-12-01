@@ -9,6 +9,12 @@ simulator state, or random behavior.
 
 from __future__ import annotations
 
+if __name__ == "__main__" and __file__.endswith(("/apf_controller.py", "/dwa_controller.py")):
+    import sys
+    from core.controllers import apf_main, dwa_main
+    (apf_main if __file__.endswith("/apf_controller.py") else dwa_main)(sys.argv)
+    raise SystemExit
+
 from dataclasses import dataclass
 import math
 import sys
@@ -938,3 +944,80 @@ def dwa_main(args: Optional[list[str]] = None) -> None:
             node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
+
+
+if __name__ == "apf_controller":
+    from core.controllers import (
+        SECTOR_COUNT,
+        CAMERA_HFOV_RAD,
+        DEPTH_NEAR_M,
+        DEPTH_FAR_M,
+        OBSTACLE_INFLUENCE_M,
+        GOAL_THRESHOLD_M,
+        FORCE_EPSILON,
+        K_ATT,
+        K_REP,
+        K_OMEGA,
+        V_MAX_MPS,
+        W_MAX_RADPS,
+        APFResult,
+        clamp,
+        reconstruct_depths,
+        sector_angle_rad,
+        compute_apf_command,
+        APFController,
+        apf_main as main,
+    )
+
+
+if __name__ == "dwa_controller":
+    from core.controllers import (
+        SECTOR_COUNT,
+        CAMERA_HFOV_RAD,
+        DEPTH_NEAR_M,
+        DEPTH_FAR_M,
+        V_MIN_MPS,
+        V_MAX_MPS,
+        W_MIN_RADPS,
+        W_MAX_RADPS,
+        A_V_MAX_MPS2,
+        A_W_MAX_RADPS2,
+        CONTROL_DT_S,
+        PREDICTION_HORIZON_S,
+        SIM_DT_S,
+        V_SAMPLES,
+        W_SAMPLES,
+        ROBOT_RADIUS_M,
+        SAFETY_MARGIN_M,
+        SAFE_RADIUS_M,
+        CLEARANCE_SCORE_DISTANCE_M,
+        GOAL_THRESHOLD_M,
+        W_GOAL,
+        W_CLEARANCE,
+        W_VELOCITY,
+        Point,
+        DynamicWindow,
+        Pose2D,
+        CandidateEvaluation,
+        DWAResult,
+        dwa_clamp as clamp,
+        wrap_to_pi,
+        dwa_reconstruct_depths as reconstruct_depths,
+        dwa_sector_angle_rad as sector_angle_rad,
+        reconstruct_obstacle_points,
+        goal_point,
+        build_dynamic_window,
+        sample_candidate_controls,
+        predict_trajectory,
+        minimum_trajectory_clearance,
+        braking_distance,
+        goal_score,
+        clearance_score,
+        velocity_score,
+        combined_score,
+        evaluate_candidate,
+        search_dynamic_window,
+        compute_dwa_command,
+        DWAController,
+        dwa_main as main,
+    )

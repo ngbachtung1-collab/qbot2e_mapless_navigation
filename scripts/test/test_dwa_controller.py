@@ -12,7 +12,7 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from dwa_controller import (
+from core.controllers import (
     A_V_MAX_MPS2,
     CONTROL_DT_S,
     DEPTH_FAR_M,
@@ -36,11 +36,11 @@ from dwa_controller import (
     goal_point,
     goal_score,
     predict_trajectory,
-    reconstruct_depths,
+    dwa_reconstruct_depths as reconstruct_depths,
     reconstruct_obstacle_points,
     sample_candidate_controls,
     search_dynamic_window,
-    sector_angle_rad,
+    dwa_sector_angle_rad as sector_angle_rad,
     velocity_score,
 )
 

@@ -13,6 +13,22 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CheckpointSafetySurfaceTests(unittest.TestCase):
+    def test_baseline_ros_names_delegate_to_matching_controllers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for name, selected in (("apf_controller.py", "apf"), ("dwa_controller.py", "dwa")):
+                with self.subTest(name=name):
+                    calls = []
+                    module = ModuleType("core.controllers")
+                    module.apf_main = lambda args: calls.append(("apf", args))
+                    module.dwa_main = lambda args: calls.append(("dwa", args))
+                    path = Path(directory) / name
+                    path.write_bytes((ROOT / "core/controllers.py").read_bytes())
+                    with patch.dict(sys.modules, {"core.controllers": module}):
+                        with self.assertRaises(SystemExit) as result:
+                            runpy.run_path(str(path), run_name="__main__")
+                    self.assertIsNone(result.exception.code)
+                    self.assertEqual(calls, [(selected, sys.argv)])
+
     def test_legacy_training_core_exports_and_pickle_class_names(self):
         from core import gazebo_interface, replay_buffer, reward, scenario_manager
 
