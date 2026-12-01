@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -26,6 +27,16 @@ class TrainingManagerPreflightTest(unittest.TestCase):
             self.assertEqual(lock["test_status"], "PASS_SYNTHETIC")
             self.assertEqual(lock["fixture"]["critic_update"], 1)
             self.assertTrue(lock["baseline_files"])
+
+    def test_launcher_preflight_mode_produces_bundle(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            launcher = Path(__file__).resolve().parents[1] / "run_sim09_training.py"
+            result = subprocess.run([sys.executable, str(launcher), "--preflight", "--output", temporary],
+                                    capture_output=True, text=True, check=True)
+            paths = json.loads(result.stdout)
+            lock = json.loads(Path(paths["lock"]).read_text(encoding="utf-8"))
+            self.assertEqual(lock["test_status"], "PASS_SYNTHETIC")
+            self.assertEqual(lock["fixture"]["critic_update"], 1)
 
 
 if __name__ == "__main__":
