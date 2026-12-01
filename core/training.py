@@ -65,7 +65,7 @@ def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _experiment_atomic_json(path: Path, value: Any) -> None:
+def _atomic_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
         json.dump(value, handle, sort_keys=True, indent=2)
@@ -119,7 +119,7 @@ class ExperimentRegistry:
             raise ExperimentContractError(f"experiment already exists: {experiment_id}")
         manifest = {"schema_version": "training-manager-experiment-v1", **config}
         manifest["manifest_hash"] = canonical_hash(manifest)
-        _experiment_atomic_json(destination, manifest)
+        _atomic_json(destination, manifest)
         return manifest
 
     def register_checkpoint(self, experiment_id: str, checkpoint_id: str, path: Path, *, resumable: bool) -> dict[str, Any]:
@@ -131,7 +131,7 @@ class ExperimentRegistry:
         if destination.exists():
             raise ExperimentContractError(f"checkpoint already registered: {checkpoint_id}")
         record = {"checkpoint_id": checkpoint_id, "experiment_id": experiment_id, "path": str(source), "sha256": file_hash(source), "resumable": bool(resumable), "experiment_manifest_hash": manifest["manifest_hash"]}
-        _experiment_atomic_json(destination, record)
+        _atomic_json(destination, record)
         return record
 
     def resume(self, experiment_id: str, checkpoint_id: str) -> dict[str, Any]:
@@ -162,7 +162,7 @@ class ExperimentRegistry:
         self._checkpoint(experiment_id, record["checkpoint_id"])
         payload = {"experiment_id": experiment_id, **record}
         payload["record_hash"] = canonical_hash(payload)
-        _experiment_atomic_json(destination, payload)
+        _atomic_json(destination, payload)
         return payload
 
     def compare(self, evaluations: list[dict[str, Any]], protocol_id: str) -> dict[str, Any]:
@@ -214,19 +214,6 @@ BASELINE_FILES = (
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def _preflight_atomic_json(path: Path, value: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=path.parent, delete=False
-    ) as handle:
-        json.dump(value, handle, indent=2, sort_keys=True)
-        handle.write("\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-        temporary = Path(handle.name)
-    temporary.replace(path)
 
 
 def _atomic_text(path: Path, text: str) -> None:
@@ -340,10 +327,10 @@ def build_bundle(output: Path) -> dict[str, Path]:
         "live_status": "NOT_OBSERVABLE",
     }
     bindings = source_bindings()
-    _preflight_atomic_json(output / "bindings" / "source_binding.yaml", bindings)
-    _preflight_atomic_json(output / "baseline_lock.json", lock)
-    _preflight_atomic_json(output / "baseline_regression" / "h9_td3_fixture.json", lock["fixture"])
-    _preflight_atomic_json(output / "authorization_register.json", {"schema_version": "tm0-authorization-v1", "full_collection": "NOT_AUTHORIZED", "extended_training": "NOT_AUTHORIZED", "physical_robot": "OUT_OF_SCOPE"})
+    _atomic_json(output / "bindings" / "source_binding.yaml", bindings)
+    _atomic_json(output / "baseline_lock.json", lock)
+    _atomic_json(output / "baseline_regression" / "h9_td3_fixture.json", lock["fixture"])
+    _atomic_json(output / "authorization_register.json", {"schema_version": "tm0-authorization-v1", "full_collection": "NOT_AUTHORIZED", "extended_training": "NOT_AUTHORIZED", "physical_robot": "OUT_OF_SCOPE"})
     capability_rows = [
         ("native_pytorch_h9", "AVAILABLE", "scripts/train.py"),
         ("native_pytorch_h6_legacy", "AVAILABLE_NOT_AUTHORITY", "scripts/tld3_episode_manager.py"),
@@ -408,17 +395,6 @@ class IntegrationStatusError(ValueError):
     pass
 
 
-def _status_atomic_json(path: Path, value: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
-        json.dump(value, handle, indent=2, sort_keys=True)
-        handle.write("\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-        temporary = Path(handle.name)
-    temporary.replace(path)
-
-
 class IntegrationState:
     def __init__(self, path: Path) -> None:
         self.path = path.resolve()
@@ -448,7 +424,7 @@ class IntegrationState:
         stage_state = self._state["stages"][stage]
         stage_state["status"] = status
         stage_state["history"].append(entry)
-        _status_atomic_json(self.path, self._state)
+        _atomic_json(self.path, self._state)
         return entry
 
     def snapshot(self) -> dict[str, Any]:
