@@ -34,7 +34,7 @@ for ((index=start; index<=count; index++)); do
   scene="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["scenario_instance_ids"][int(sys.argv[2])-1])' "$here/protocol.json" "$index")"
   printf -v prefix '%02d_%s' "$index" "$scene"
   metrics="$output/$prefix/$controller/shared_metrics"
-  python3 "$root/scripts/metric_aggregator.py" "$metrics/trial_metrics.csv" "$metrics/planner_timing.csv" --output-json "$metrics/summary.json" > /dev/null
+  python3 "$root/core/metrics.py" "$metrics/trial_metrics.csv" "$metrics/planner_timing.csv" --output-json "$metrics/summary.json" > /dev/null
   python3 - "$metrics/trial_metrics.csv" <<'PY'
 import csv, sys
 with open(sys.argv[1], newline='') as stream:

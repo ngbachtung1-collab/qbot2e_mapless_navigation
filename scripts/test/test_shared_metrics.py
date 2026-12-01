@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import csv
 import json
+import subprocess
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -275,11 +276,18 @@ class AggregatorSurfaceTests(unittest.TestCase):
             second = aggregate_csv_files(trial_path, timing_path)
             self.assertEqual(json.dumps(first, sort_keys=True), json.dumps(second, sort_keys=True))
 
+            output = root / "summary.json"
+            command = [sys.executable, str(SCRIPTS.parent / "core" / "metrics.py"),
+                       str(trial_path), str(timing_path), "--output-json", str(output)]
+            result = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(result.stdout), first)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), first)
+
     def test_shared_implementation_has_no_controller_specific_metrics(self) -> None:
         metric_files = sorted(SCRIPTS.glob("*metric*.py"))
         self.assertEqual(
             [path.name for path in metric_files],
-            ["metric_aggregator.py", "metric_collector.py"],
+            ["metric_collector.py"],
         )
         collector_source = (SCRIPTS / "metric_collector.py").read_text(encoding="utf-8")
         self.assertNotIn("compute_apf_command", collector_source)

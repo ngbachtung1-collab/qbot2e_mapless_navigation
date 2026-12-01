@@ -71,7 +71,6 @@ install(
     scripts/depth_diagnostic.py
     scripts/dwa_controller.py
     scripts/export_actor_onnx.py
-    scripts/metric_aggregator.py
     scripts/metric_collector.py
     scripts/qbot_observation.py
     scripts/raw_depth_capture.py
@@ -129,6 +128,7 @@ install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENA
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_mapping_validate.py)
 
 install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME collection_handoff.py)
+install(PROGRAMS core/metrics.py DESTINATION lib/${PROJECT_NAME} RENAME metric_aggregator.py)
 install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_traceability_links.py)
 install(FILES tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_capture_finalize.py)
 
