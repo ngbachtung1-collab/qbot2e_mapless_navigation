@@ -73,7 +73,6 @@ install(
     scripts/terminal_authority_node.py
     tools/tld3_plot_analysis_sim09.py
     tools/tld3_dashboard_sim09.py
-    scripts/tld3_training_observer.py
     scripts/handler_readiness_smoke.py
     scripts/test/handler_zero_action_smoke.py
     scripts/test/sim09_contact_terminal_probe.py
@@ -91,6 +90,7 @@ install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME apf_
 install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME dwa_controller.py)
 install(PROGRAMS tools/export_onnx.py DESTINATION lib/${PROJECT_NAME} RENAME export_actor_onnx.py)
 install(PROGRAMS tools/fixed_s8_transition_pilot_validate.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS tools/tld3_training_observer.py DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_transition_recorder.py)
 install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
 install(PROGRAMS core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)

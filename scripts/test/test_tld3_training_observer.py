@@ -9,7 +9,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tld3_training_observer import GrowingCsv, rolling, validation_groups
+from tools.tld3_training_observer import GrowingCsv, rolling, validation_groups
 from core.metrics import append_actual_sample_counts, append_fixed_probe_summary
 
 
