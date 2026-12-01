@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fixed_s8_transition_pilot_validate import PilotValidationError, validate_pilot
+from tools.fixed_s8_transition_pilot_validate import PilotValidationError, validate_pilot
 from core.dataset import AppendOnlyLedger
 
 

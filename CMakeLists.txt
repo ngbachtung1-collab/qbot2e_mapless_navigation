@@ -78,7 +78,6 @@ install(
     tools/tld3_dashboard_sim09.py
     scripts/tld3_training_observer.py
     scripts/teleop_preflight_recorder.py
-    scripts/fixed_s8_transition_pilot_validate.py
     scripts/expert_transition_recorder.py
     scripts/handler_readiness_smoke.py
     scripts/test/handler_zero_action_smoke.py
@@ -93,6 +92,7 @@ install(PROGRAMS scripts/train.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_tr
 install(PROGRAMS core/observation.py DESTINATION lib/${PROJECT_NAME} RENAME qbot_observation.py)
 install(PROGRAMS core/episode_manager.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_episode_manager.py)
 install(PROGRAMS tools/export_onnx.py DESTINATION lib/${PROJECT_NAME} RENAME export_actor_onnx.py)
+install(PROGRAMS tools/fixed_s8_transition_pilot_validate.py DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
 install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)
 
