@@ -1354,3 +1354,10 @@ class LaserBuffer:
         eligible = [s for s in self._scans if 0 <= stamp_ns - s.stamp_ns <= self.tolerance_ns]
         result = max(eligible, key=lambda s: s.stamp_ns) if eligible else None
         return result if result is not None and result.valid else None
+
+
+if __name__ == "__main__":
+    main()
+elif __name__ == "qbot_observation":
+    # Preserve the former wrapper's installed class and entry-point imports.
+    from core.observation import QbotObservationNode, main
