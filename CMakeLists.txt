@@ -69,7 +69,6 @@ install(
   PROGRAMS
     scripts/depth_diagnostic.py
     scripts/tld3_train_node.py
-    scripts/terminal_authority_node.py
     tools/tld3_plot_analysis_sim09.py
     tools/tld3_dashboard_sim09.py
     scripts/handler_readiness_smoke.py
@@ -84,6 +83,7 @@ install(PROGRAMS scripts/deploy.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_a
 install(PROGRAMS scripts/train.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_train_node_sim09.py)
 install(PROGRAMS core/observation.py DESTINATION lib/${PROJECT_NAME} RENAME qbot_observation.py)
 install(PROGRAMS core/episode_manager.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_episode_manager.py)
+install(PROGRAMS core/episode_manager.py DESTINATION lib/${PROJECT_NAME} RENAME terminal_authority_node.py)
 install(PROGRAMS scripts/depth_diagnostic.py DESTINATION lib/${PROJECT_NAME} RENAME raw_depth_capture.py)
 install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME apf_controller.py)
 install(PROGRAMS core/controllers.py DESTINATION lib/${PROJECT_NAME} RENAME dwa_controller.py)

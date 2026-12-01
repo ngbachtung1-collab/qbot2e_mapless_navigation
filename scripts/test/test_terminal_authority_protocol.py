@@ -7,6 +7,33 @@ from core.episode_manager import TerminalConfirmationGate, TerminalNotice
 from test_terminal_gazebo_goal import vector
 
 
+def test_authority_falls_back_transport_and_pose_as_a_pair(monkeypatch):
+    import builtins
+    from types import SimpleNamespace
+    from core.episode_manager import _terminal_authority_bindings
+
+    original = builtins.__import__
+    fallback_node, fallback_pose = object(), object()
+
+    def guarded(name, *args, **kwargs):
+        if name == "gz.transport":
+            return SimpleNamespace(Node=object())
+        if name == "gz.msgs.pose_v_pb2":
+            raise ModuleNotFoundError(name)
+        if name == "gz.transport13":
+            return SimpleNamespace(Node=fallback_node)
+        if name == "gz.msgs10.pose_v_pb2":
+            return SimpleNamespace(Pose_V=fallback_pose)
+        return original(name, *args, **kwargs)
+
+    _terminal_authority_bindings.cache_clear()
+    try:
+        monkeypatch.setattr(builtins, "__import__", guarded)
+        assert _terminal_authority_bindings() == (fallback_node, fallback_pose)
+    finally:
+        _terminal_authority_bindings.cache_clear()
+
+
 def arm(**updates):
     data = {"run_id": "run-a", "arm_id": "reset-a", "episode_id": 8,
             "scenario_instance_id": "scene", "robot_entity": "robot", "goal_entity": "goal",
