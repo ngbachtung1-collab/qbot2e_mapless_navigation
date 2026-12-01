@@ -13,6 +13,20 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CheckpointSafetySurfaceTests(unittest.TestCase):
+    def test_metrics_collector_ros_entry_delegates_to_owner(self):
+        calls = []
+        module = ModuleType("core.metrics")
+        module.metric_collector_main = lambda args: calls.append(list(args))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "metric_collector.py"
+            path.write_bytes((ROOT / "core/metrics.py").read_bytes())
+            with patch.dict(sys.modules, {"core.metrics": module}):
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(path), run_name="__main__")
+        self.assertIsNone(result.exception.code)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], str(path))
+
     def test_raw_depth_ros_entry_delegates_to_capture_main(self):
         calls = []
         module = ModuleType("depth_diagnostic")

@@ -22,7 +22,7 @@ from core.metrics import (  # noqa: E402
     validate_timing_rows,
     validate_trial_rows,
 )
-from metric_collector import (  # noqa: E402
+from core.metrics import (  # noqa: E402
     TIMING_FIELDS,
     TRIAL_FIELDS,
     MetricCollectorCore,
@@ -285,14 +285,23 @@ class AggregatorSurfaceTests(unittest.TestCase):
 
     def test_shared_implementation_has_no_controller_specific_metrics(self) -> None:
         metric_files = sorted(SCRIPTS.glob("*metric*.py"))
-        self.assertEqual(
-            [path.name for path in metric_files],
-            ["metric_collector.py"],
-        )
-        collector_source = (SCRIPTS / "metric_collector.py").read_text(encoding="utf-8")
+        self.assertEqual([path.name for path in metric_files], [])
+        collector_source = (SCRIPTS.parent / "core" / "metrics.py").read_text(encoding="utf-8")
         self.assertNotIn("compute_apf_command", collector_source)
         self.assertNotIn("compute_dwa_command", collector_source)
         self.assertNotIn("TLD3Actor", collector_source)
+
+    def test_offline_metrics_import_does_not_require_ros(self) -> None:
+        code = (
+            "import builtins; original=builtins.__import__; "
+            "exec('def guarded(name, *args, **kwargs):\\n"
+            " if name == \\\"rclpy\\\" or name.startswith(\\\"rclpy.\\\"):\\n"
+            "  raise ModuleNotFoundError(name)\\n"
+            " return original(name, *args, **kwargs)'); "
+            "builtins.__import__=guarded; import core.metrics; "
+            "assert callable(core.metrics.aggregate_csv_files)"
+        )
+        subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
 
 
 if __name__ == "__main__":
