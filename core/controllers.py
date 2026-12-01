@@ -248,54 +248,8 @@ def compute_apf_command(
     )
 
 
-class APFController(Node):
-    """Convert each QbotObservation directly into one APF Twist command."""
-
-    def __init__(self) -> None:
-        super().__init__("qbot_apf_controller")
-        self.declare_parameter("observation_topic", "/qbot2e/observation")
-        self.declare_parameter("command_topic", "/qbot2e/policy_cmd_vel")
-        self.declare_parameter("contact_topic", "/qbot2e/contacts")
-        self.declare_parameter("terminate_on_collision", True)
-        self.declare_parameter("log_every_n_commands", 10)
-
-        self._observation_topic = str(
-            self.get_parameter("observation_topic").value
-        )
-        self._command_topic = str(self.get_parameter("command_topic").value)
-        self._contact_topic = str(self.get_parameter("contact_topic").value)
-        self._terminate_on_collision = bool(
-            self.get_parameter("terminate_on_collision").value
-        )
-        self._log_every = max(
-            1, int(self.get_parameter("log_every_n_commands").value)
-        )
-        self._command_count = 0
-        self._collision_terminated = False
-        self._shutdown_timer = None
-        self._planner_timing = PlannerTimingPublisher(self, "apf")
-
-        self._publisher = self.create_publisher(Twist, self._command_topic, 10)
-        self._subscription = self.create_subscription(
-            QbotObservation,
-            self._observation_topic,
-            self._on_observation_guarded,
-            qos_profile_sensor_data,
-        )
-        self._contact_subscription = None
-        if self._terminate_on_collision:
-            self._contact_subscription = self.create_subscription(
-                Contacts,
-                self._contact_topic,
-                self._on_contact,
-                qos_profile_sensor_data,
-            )
-        self.get_logger().info(
-            "[startup][apf-controller][ready] "
-            f"observation={self._observation_topic}, command={self._command_topic}, "
-            f"sectors={SECTOR_COUNT}, hfov={CAMERA_HFOV_RAD:.10f} rad, "
-            f"collision_termination={self._terminate_on_collision}"
-        )
+class _ControllerSafety:
+    """Shared collision-stop and guarded-observation handling."""
 
     def _publish_stop(self) -> None:
         self._publisher.publish(Twist())
@@ -343,6 +297,56 @@ class APFController(Node):
                 f"{type(error).__name__}: {error}; traceback={trace}"
             )
             self._publish_stop()
+
+
+class APFController(_ControllerSafety, Node):
+    """Convert each QbotObservation directly into one APF Twist command."""
+
+    def __init__(self) -> None:
+        super().__init__("qbot_apf_controller")
+        self.declare_parameter("observation_topic", "/qbot2e/observation")
+        self.declare_parameter("command_topic", "/qbot2e/policy_cmd_vel")
+        self.declare_parameter("contact_topic", "/qbot2e/contacts")
+        self.declare_parameter("terminate_on_collision", True)
+        self.declare_parameter("log_every_n_commands", 10)
+
+        self._observation_topic = str(
+            self.get_parameter("observation_topic").value
+        )
+        self._command_topic = str(self.get_parameter("command_topic").value)
+        self._contact_topic = str(self.get_parameter("contact_topic").value)
+        self._terminate_on_collision = bool(
+            self.get_parameter("terminate_on_collision").value
+        )
+        self._log_every = max(
+            1, int(self.get_parameter("log_every_n_commands").value)
+        )
+        self._command_count = 0
+        self._collision_terminated = False
+        self._shutdown_timer = None
+        self._planner_timing = PlannerTimingPublisher(self, "apf")
+
+        self._publisher = self.create_publisher(Twist, self._command_topic, 10)
+        self._subscription = self.create_subscription(
+            QbotObservation,
+            self._observation_topic,
+            self._on_observation_guarded,
+            qos_profile_sensor_data,
+        )
+        self._contact_subscription = None
+        if self._terminate_on_collision:
+            self._contact_subscription = self.create_subscription(
+                Contacts,
+                self._contact_topic,
+                self._on_contact,
+                qos_profile_sensor_data,
+            )
+        self.get_logger().info(
+            "[startup][apf-controller][ready] "
+            f"observation={self._observation_topic}, command={self._command_topic}, "
+            f"sectors={SECTOR_COUNT}, hfov={CAMERA_HFOV_RAD:.10f} rad, "
+            f"collision_termination={self._terminate_on_collision}"
+        )
 
     def _on_observation(self, message: QbotObservation) -> None:
         if self._collision_terminated:
@@ -869,7 +873,7 @@ def compute_dwa_command(
     )
 
 
-class DWAController(Node):
+class DWAController(_ControllerSafety, Node):
     """Evaluate one deterministic dynamic-window search per observation."""
 
     def __init__(self) -> None:
@@ -917,53 +921,6 @@ class DWAController(Node):
             f"horizon={PREDICTION_HORIZON_S:.1f}s, "
             f"collision_termination={self._terminate_on_collision}"
         )
-
-    def _publish_stop(self) -> None:
-        self._publisher.publish(Twist())
-
-    def _on_contact(self, message: Contacts) -> None:
-        """Stop immediately and end this process after the first base contact."""
-        if self._collision_terminated or not message.contacts:
-            return
-        self._collision_terminated = True
-        self._publish_stop()
-        names = sorted(
-            {
-                name
-                for contact in message.contacts
-                for name in (contact.collision1.name, contact.collision2.name)
-                if name
-            }
-        )
-        self.get_logger().fatal(
-            "[safety][contact][collision] Physical collision detected; "
-            f"publishing zero Twist and terminating. collisions={names}"
-        )
-        self._shutdown_timer = self.create_timer(
-            0.10, self._shutdown_after_collision
-        )
-
-    def _shutdown_after_collision(self) -> None:
-        self._publish_stop()
-        if rclpy.ok():
-            rclpy.shutdown()
-
-    def _on_observation_guarded(self, message: QbotObservation) -> None:
-        try:
-            self._on_observation(message)
-        except Exception as error:
-            trace = " | ".join(
-                line.strip()
-                for line in traceback.format_exception(
-                    type(error), error, error.__traceback__
-                )
-                if line.strip()
-            )
-            self.get_logger().error(
-                "[process][observation][rejected] "
-                f"{type(error).__name__}: {error}; traceback={trace}"
-            )
-            self._publish_stop()
 
     def _on_observation(self, message: QbotObservation) -> None:
         if self._collision_terminated:
