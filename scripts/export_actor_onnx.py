@@ -15,11 +15,12 @@ from typing import Any
 import torch
 import yaml
 
+from core import project_root
 from core.networks import TLD3Actor
 
 
-PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PACKAGE_ROOT = project_root(__file__)
+PROJECT_ROOT = PACKAGE_ROOT.parents[1]
 DEFAULT_CHECKPOINT = (
     Path.home()
     / ".ros"

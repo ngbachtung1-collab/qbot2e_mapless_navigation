@@ -20,7 +20,7 @@ colcon build --symlink-install --packages-select qbot2e_sim
 source install/setup.bash
 ```
 
-For the installed training, validation-replay filter, expert, and autonomous collection modules, set `QBOT_PROJECT_ROOT` to the source project directory containing `dataset/`, `params/`, and `scripts/` before starting Python. This selects the existing project assets; it does not bundle them in the ROS installation. Source-tree use without that variable retains the previous default.
+For the installed training, validation-replay filter, ONNX export, expert, and autonomous collection modules, set `QBOT_PROJECT_ROOT` to the source project directory containing `dataset/`, `params/`, and `scripts/` before starting Python. This selects the existing project assets; it does not bundle them in the ROS installation. Source-tree use without that variable retains the previous default.
 
 The current virtual environment provides PyTorch, and system Python provides pytest. One tested combination for the checkpoint and TD3 tests is:
 
