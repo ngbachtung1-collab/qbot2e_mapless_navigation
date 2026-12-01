@@ -34,6 +34,7 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from core.observation import LaserBuffer
+from core import project_root as resolve_project_root
 
 from qbot2e_sim.msg import QbotObservation
 from core.episode_manager import TLD3EpisodeManager
@@ -325,7 +326,7 @@ class TLD3Simulation09TrainingNode(TerminalRosHandshakeMixin, TLD3EpisodeManager
             project_root = (
                 Path(root_text).expanduser()
                 if root_text
-                else Path(__file__).resolve().parents[1]
+                else resolve_project_root(__file__)
             )
             self._frozen_c6_replay = FrozenC6H9Replay.from_handoff(
                 project_root=project_root,
