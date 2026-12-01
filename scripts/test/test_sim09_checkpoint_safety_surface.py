@@ -13,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CheckpointSafetySurfaceTests(unittest.TestCase):
+    def test_raw_depth_ros_entry_delegates_to_capture_main(self):
+        calls = []
+        module = ModuleType("depth_diagnostic")
+        module.raw_depth_main = lambda: calls.append(True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "raw_depth_capture.py"
+            path.write_bytes((ROOT / "scripts/depth_diagnostic.py").read_bytes())
+            with patch.dict(sys.modules, {"depth_diagnostic": module}):
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(path), run_name="__main__")
+        self.assertIsNone(result.exception.code)
+        self.assertEqual(calls, [True])
+
     def test_baseline_ros_names_delegate_to_matching_controllers(self):
         with tempfile.TemporaryDirectory() as directory:
             for name, selected in (("apf_controller.py", "apf"), ("dwa_controller.py", "dwa")):

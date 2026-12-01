@@ -14,7 +14,7 @@ class ObservationSourceStampSurfaceTest(unittest.TestCase):
     def test_capture_uses_exact_accepted_depth_over_reliable_additive_topic(self):
         observation = (ROOT / "core/observation.py").read_text(encoding="utf-8")
         launch = (ROOT / "launch/lab_qbot2e_sim09_train.launch.py").read_text(encoding="utf-8")
-        recorder = (ROOT / "scripts/raw_depth_capture.py").read_text(encoding="utf-8")
+        recorder = (ROOT / "scripts/depth_diagnostic.py").read_text(encoding="utf-8")
         self.assertIn('declare_parameter("accepted_depth_topic", "")', observation)
         self.assertLess(
             observation.index("self._accepted_depth_publisher.publish"),

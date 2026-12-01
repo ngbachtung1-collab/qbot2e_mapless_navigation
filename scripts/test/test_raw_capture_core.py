@@ -10,6 +10,22 @@ from core.dataset import RawDepthStore, read_depth_payload
 
 
 class RawCaptureCoreTests(unittest.TestCase):
+    def test_capture_callbacks_store_exact_source_timestamp(self):
+        from types import SimpleNamespace as NS
+        from depth_diagnostic import RawDepthCaptureNode
+
+        with tempfile.TemporaryDirectory() as directory:
+            store = RawDepthStore(Path(directory))
+            node = NS(_store=store, get_logger=lambda: NS(debug=lambda message: None))
+            header = NS(stamp=NS(sec=0, nanosec=7), frame_id="depth")
+            frame = NS(header=header, encoding="32FC1", height=1, width=1,
+                       step=4, data=b"abcd", is_bigendian=0)
+            RawDepthCaptureNode._on_depth(node, frame)
+            RawDepthCaptureNode._on_observation(node, NS(header=header, vector=[0.0] * 22))
+            row = json.loads((Path(directory) / "observations.jsonl").read_text().strip())
+            self.assertEqual(row["observation_source_timestamp_ns"], 7)
+            self.assertEqual(row["depth_binding_status"], "MATCHED_EXACT_SOURCE_TIMESTAMP")
+
     def test_exact_timestamp_binds_raw_frame_and_22d_observation(self):
         with tempfile.TemporaryDirectory() as directory:
             store = RawDepthStore(Path(directory))
