@@ -76,7 +76,6 @@ install(
     scripts/raw_depth_capture.py
     scripts/tld3_episode_manager.py
     scripts/tld3_train_node.py
-    scripts/tld3_train_node_sim09.py
     scripts/terminal_authority_node.py
     tools/tld3_plot_analysis_sim09.py
     tools/tld3_dashboard_sim09.py
@@ -93,6 +92,7 @@ install(
 # Keep separate ROS executable names while sharing the source entry point.
 install(PROGRAMS scripts/evaluate.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_eval_node_sim09.py)
 install(PROGRAMS scripts/deploy.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_actor_node.py)
+install(PROGRAMS scripts/train.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_train_node_sim09.py)
 install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
 install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)
 

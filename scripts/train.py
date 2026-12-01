@@ -2256,3 +2256,6 @@ def main(args: Optional[list[str]] = None) -> None:
 
 if __name__ == "__main__":
     main()
+elif __name__ == "tld3_train_node_sim09":
+    # Preserve the former wrapper's installed class and entry-point imports.
+    from train import TLD3Simulation09TrainingNode, main
