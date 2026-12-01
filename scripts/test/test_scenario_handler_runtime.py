@@ -88,3 +88,20 @@ def test_recorded_comparison_family_extension_reaches_scenario_owner():
         assert marker in scenario_manager.PRIMARY_FAMILIES
     finally:
         legacy.PRIMARY_FAMILIES.discard(marker)
+
+
+def test_legacy_sampler_keeps_seeded_scenario_and_spawn():
+    import random
+    from pathlib import Path
+    from core.scenario_manager import ScenarioSampler, sample_randomized_spawn
+    import tld3_training_core as legacy
+
+    assert legacy.ScenarioSampler is ScenarioSampler
+    assert legacy.sample_randomized_spawn is sample_randomized_spawn
+    scenario_file = Path(__file__).resolve().parents[2] / "params" / "qbot2e_scenarios.yaml"
+    scenario = ScenarioSampler(scenario_file, seed=90).sample_training(max_curriculum_level=4)
+    assert scenario.scenario_id == "train_000001_narrow_gate_solved_narrow_gate"
+    spawn = sample_randomized_spawn(scenario=scenario, rng=random.Random(91),
+        position_jitter_m=.3, minimum_offset_m=.05, sample_attempts=200,
+        robot_radius_m=.175, world_half_extent_m=2.5, obstacle_size_x_m=1, obstacle_size_y_m=.4)
+    assert spawn == pytest.approx((0.1102869302564588, -0.2031841975349926, 0.3721135608680554))

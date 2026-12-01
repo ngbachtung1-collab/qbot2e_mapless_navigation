@@ -9,6 +9,7 @@ from pathlib import Path
 import random
 import subprocess
 import threading
+import yaml
 from typing import Any, Callable, Iterable, Protocol, Optional
 import xml.etree.ElementTree as ET
 
@@ -1298,3 +1299,559 @@ if __name__ == "sim09_handler_binding":
     from core.scenario_manager import Sim09HandlerBinding, Sim09HandlerBindingError, load_binding
 elif __name__ == "scenario_handler_runtime":
     from core.scenario_manager import PRIMARY_FAMILIES
+
+
+class ScenarioSampler:
+    """Sample geometry-rich training starts and fixed held-out eval cases."""
+
+    ROBOT_RADIUS_M = 0.175
+    OBSTACLE_SIZE_X_M = 1.00
+    OBSTACLE_SIZE_Y_M = 0.40
+    WORLD_HALF_EXTENT_M = 2.50
+    MIN_START_GOAL_DISTANCE_M = 0.80
+    MIN_GOAL_OBSTACLE_CLEARANCE_M = 0.20
+    MAX_SAMPLE_ATTEMPTS = 10_000
+
+    # Intervals are non-overlapping: 0.60 belongs to moderate, while exactly
+    # 1.00 belongs to moderate and open begins strictly above 1.00 m.
+    STARTING_CLEARANCE_CLASSES = {
+        "near": (0.30, 0.60),
+        "moderate": (0.60, 1.00),
+        "open": (1.00, math.inf),
+    }
+
+    def __init__(self, yaml_path: str | Path, seed: int) -> None:
+        self._path = Path(yaml_path).expanduser().resolve()
+        data = yaml.safe_load(self._path.read_text(encoding="utf-8"))
+        self._groups = list(data.get("training_groups", []))
+        self._eval_cases = list(data.get("evaluation_cases", []))
+        if not self._groups and not self._eval_cases:
+            raise ValueError("scenario YAML contains no training_groups or evaluation_cases")
+        self._rng = random.Random(int(seed))
+        self._sample_index = 0
+
+        weights = [
+            float(group.get("category_weight", group.get("weight", 1.0)))
+            for group in self._groups
+        ]
+        variant_weights = [
+            float(group.get("variant_weight", 1.0)) for group in self._groups
+        ]
+        if any(weight <= 0.0 for weight in weights + variant_weights):
+            raise ValueError("all scenario and variant weights must be positive")
+
+        for group in self._groups:
+            category = str(group.get("category", "<missing>"))
+            curriculum_level = int(group.get("curriculum_level", 0))
+            if curriculum_level < 0:
+                raise ValueError(
+                    f"training group {category} has negative curriculum_level"
+                )
+            region = group.get("goal_region")
+            if not isinstance(region, dict) or "x" not in region or "y" not in region:
+                raise ValueError(f"training group {category} requires goal_region.x/y")
+            for axis in ("x", "y"):
+                limits = region[axis]
+                if len(limits) != 2 or float(limits[0]) >= float(limits[1]):
+                    raise ValueError(
+                        f"training group {category} has invalid goal_region.{axis}"
+                    )
+            yaw_region = group.get("initial_yaw_region_rad", [-math.pi, math.pi])
+            if len(yaw_region) != 2 or float(yaw_region[0]) >= float(yaw_region[1]):
+                raise ValueError(
+                    f"training group {category} has invalid initial_yaw_region_rad"
+                )
+
+    @property
+    def categories(self) -> tuple[str, ...]:
+        # Multiple difficulty variants may share one semantic category. Keep
+        # the public category list unique and stable for curriculum/logging.
+        return tuple(dict.fromkeys(str(group["category"]) for group in self._groups))
+
+    @property
+    def maximum_curriculum_level(self) -> int:
+        return max(int(group.get("curriculum_level", 0)) for group in self._groups)
+
+    @staticmethod
+    def _dynamic_from_mapping(mapping: Optional[dict]) -> Optional[DynamicPath]:
+        if not mapping:
+            return None
+        start = mapping["start"]
+        end = mapping["end"]
+        path = DynamicPath(
+            obstacle=str(mapping["obstacle"]),
+            start_x=float(start[0]),
+            start_y=float(start[1]),
+            end_x=float(end[0]),
+            end_y=float(end[1]),
+            speed_mps=float(mapping["speed_mps"]),
+        )
+        if path.length_m <= 0.0 or path.speed_mps <= 0.0:
+            raise ValueError("dynamic path must have positive length and speed")
+        return path
+
+    @staticmethod
+    def _obstacles_from_mapping(mapping: dict) -> tuple[ObstaclePose, ...]:
+        result: list[ObstaclePose] = []
+        for name in ("obstacle_1", "obstacle_2", "obstacle_3"):
+            values = mapping[name]
+            result.append(
+                ObstaclePose(
+                    name=name,
+                    x=float(values[0]),
+                    y=float(values[1]),
+                    yaw=float(values[2]),
+                )
+            )
+        return tuple(result)
+
+    @staticmethod
+    def _obstacles_from_records(records: list[dict]) -> tuple[ObstaclePose, ...]:
+        result: list[ObstaclePose] = []
+        for index, record in enumerate(records, start=1):
+            footprint = tuple(
+                BoxFootprint(
+                    x=float(box.get("x", 0.0)),
+                    y=float(box.get("y", 0.0)),
+                    yaw=float(box.get("yaw", 0.0)),
+                    size_x=float(box["size_x"]),
+                    size_y=float(box["size_y"]),
+                )
+                for box in record.get("footprint", [])
+            )
+            result.append(
+                ObstaclePose(
+                    name=str(record.get("name", f"obstacle_{index}")),
+                    x=float(record["x"]),
+                    y=float(record["y"]),
+                    yaw=float(record.get("yaw", 0.0)),
+                    footprint=footprint,
+                )
+            )
+        return tuple(result)
+
+    @staticmethod
+    def _bounded(value: float, low: float = -2.05, high: float = 2.05) -> float:
+        return max(low, min(high, value))
+
+    @classmethod
+    def _circle_to_box_clearance(
+        cls,
+        *,
+        circle_x: float,
+        circle_y: float,
+        circle_radius: float,
+        obstacle: ObstaclePose,
+    ) -> float:
+        """Signed surface clearance from a circle to an oriented obstacle box."""
+        dx = circle_x - obstacle.x
+        dy = circle_y - obstacle.y
+        c = math.cos(obstacle.yaw)
+        s = math.sin(obstacle.yaw)
+        local_x = c * dx + s * dy
+        local_y = -s * dx + c * dy
+        outside_x = max(abs(local_x) - 0.5 * cls.OBSTACLE_SIZE_X_M, 0.0)
+        outside_y = max(abs(local_y) - 0.5 * cls.OBSTACLE_SIZE_Y_M, 0.0)
+        return math.hypot(outside_x, outside_y) - circle_radius
+
+    @classmethod
+    def starting_clearance(cls, obstacles: Iterable[ObstaclePose]) -> float:
+        """Return initial robot-footprint clearance to the nearest obstacle."""
+        return min(
+            cls._circle_to_box_clearance(
+                circle_x=0.0,
+                circle_y=0.0,
+                circle_radius=cls.ROBOT_RADIUS_M,
+                obstacle=obstacle,
+            )
+            for obstacle in obstacles
+        )
+
+    @classmethod
+    def _clearance_is_in_class(cls, clearance: float, name: str) -> bool:
+        low, high = cls.STARTING_CLEARANCE_CLASSES[name]
+        if name == "near":
+            return low <= clearance < high
+        if name == "moderate":
+            return low <= clearance <= high
+        return clearance > low
+
+    def _sample_goal(self, group: dict) -> tuple[float, float]:
+        region = group["goal_region"]
+        return (
+            self._rng.uniform(float(region["x"][0]), float(region["x"][1])),
+            self._rng.uniform(float(region["y"][0]), float(region["y"][1])),
+        )
+
+    def _sample_initial_yaw(self, group: dict) -> float:
+        limits = group.get("initial_yaw_region_rad", [-math.pi, math.pi])
+        return self._rng.uniform(float(limits[0]), float(limits[1]))
+
+    def _sample_obstacles(self, group: dict) -> tuple[ObstaclePose, ...]:
+        jitter = float(group.get("obstacle_jitter_m", 0.0))
+        return tuple(
+            ObstaclePose(
+                obstacle.name,
+                self._bounded(obstacle.x + self._rng.uniform(-jitter, jitter)),
+                self._bounded(obstacle.y + self._rng.uniform(-jitter, jitter)),
+                obstacle.yaw,
+            )
+            for obstacle in self._obstacles_from_mapping(group["obstacles"])
+        )
+
+    def sample_training(
+        self, *, max_curriculum_level: Optional[int] = None
+    ) -> ScenarioSpec:
+        if max_curriculum_level is None:
+            eligible_groups = self._groups
+        else:
+            eligible_groups = [
+                group
+                for group in self._groups
+                if int(group.get("curriculum_level", 0)) <= max_curriculum_level
+            ]
+        if not eligible_groups:
+            raise ValueError(
+                f"no training groups at curriculum level <= {max_curriculum_level}"
+            )
+
+        # Choose a category first so adding several variants does not silently
+        # make that category dominate the distribution. Variant weights only
+        # redistribute probability within the selected category.
+        groups_by_category: dict[str, list[dict]] = {}
+        category_weights: dict[str, float] = {}
+        for group in eligible_groups:
+            category = str(group["category"])
+            groups_by_category.setdefault(category, []).append(group)
+            category_weight = float(
+                group.get("category_weight", group.get("weight", 1.0))
+            )
+            previous_weight = category_weights.setdefault(category, category_weight)
+            if not math.isclose(previous_weight, category_weight):
+                raise ValueError(
+                    f"category {category} has inconsistent category_weight values"
+                )
+        categories = tuple(groups_by_category)
+
+        # Selecting the class before rejection sampling makes the accepted
+        # class distribution one-third each, independent of category weights.
+        clearance_class = self._rng.choice(
+            tuple(self.STARTING_CLEARANCE_CLASSES.keys())
+        )
+        for _ in range(self.MAX_SAMPLE_ATTEMPTS):
+            category = self._rng.choices(
+                categories,
+                weights=[category_weights[name] for name in categories],
+                k=1,
+            )[0]
+            variants = groups_by_category[category]
+            group = self._rng.choices(
+                variants,
+                weights=[float(item.get("variant_weight", 1.0)) for item in variants],
+                k=1,
+            )[0]
+            obstacles = self._sample_obstacles(group)
+            start_clearance = self.starting_clearance(obstacles)
+            if not self._clearance_is_in_class(start_clearance, clearance_class):
+                continue
+
+            goal_x, goal_y = self._sample_goal(group)
+            scenario = ScenarioSpec(
+                scenario_id=(
+                    f"train_{self._sample_index + 1:06d}_{category}_"
+                    f"{str(group.get('variant', 'default'))}"
+                ),
+                category=category,
+                split="train",
+                goal_x=goal_x,
+                goal_y=goal_y,
+                obstacles=obstacles,
+                dynamic=self._dynamic_from_mapping(group.get("dynamic")),
+                initial_yaw=self._sample_initial_yaw(group),
+                starting_clearance_class=clearance_class,
+                starting_clearance_m=start_clearance,
+                variant=str(group.get("variant", "default")),
+                curriculum_level=int(group.get("curriculum_level", 0)),
+            )
+            if not self._sampled_training_scenario_is_valid(scenario):
+                continue
+            self._validate_scenario(scenario)
+            self._sample_index += 1
+            return scenario
+
+        raise RuntimeError(
+            "unable to sample a valid training scenario for starting-clearance "
+            f"class {clearance_class!r} at curriculum level "
+            f"{max_curriculum_level!r} after {self.MAX_SAMPLE_ATTEMPTS} attempts"
+        )
+
+    def evaluation_cases(self) -> tuple[ScenarioSpec, ...]:
+        result: list[ScenarioSpec] = []
+        for case in self._eval_cases:
+            goal = case["goal"]
+            obstacles_data = case["obstacles"]
+            obstacles = (
+                self._obstacles_from_records(obstacles_data)
+                if isinstance(obstacles_data, list)
+                else self._obstacles_from_mapping(obstacles_data)
+            )
+            start = case.get("start", [0.0, 0.0, 0.0])
+            scenario = ScenarioSpec(
+                scenario_id=str(case["id"]),
+                category=str(case["category"]),
+                split="eval",
+                goal_x=float(goal[0]),
+                goal_y=float(goal[1]),
+                obstacles=obstacles,
+                dynamic=self._dynamic_from_mapping(case.get("dynamic")),
+                initial_yaw=float(start[2]),
+                start_x=float(start[0]),
+                start_y=float(start[1]),
+            )
+            self._validate_scenario(scenario)
+            result.append(scenario)
+        return tuple(result)
+
+    @staticmethod
+    def _validate_scenario(scenario: ScenarioSpec) -> None:
+        goal_distance = math.hypot(
+            scenario.goal_x - scenario.start_x,
+            scenario.goal_y - scenario.start_y,
+        )
+        if goal_distance < ScenarioSampler.MIN_START_GOAL_DISTANCE_M:
+            raise ValueError(
+                f"scenario {scenario.scenario_id} goal is too close to origin"
+            )
+        goal_limit = (
+            ScenarioSampler.WORLD_HALF_EXTENT_M - ScenarioSampler.ROBOT_RADIUS_M
+        )
+        if max(abs(scenario.goal_x), abs(scenario.goal_y)) > goal_limit:
+            raise ValueError(f"scenario {scenario.scenario_id} goal outside bounds")
+        if not math.isfinite(scenario.initial_yaw):
+            raise ValueError(f"scenario {scenario.scenario_id} initial yaw is invalid")
+        if not scenario.obstacles:
+            raise ValueError("at least one obstacle pose is required")
+        for obstacle in scenario.obstacles:
+            if max(abs(obstacle.x), abs(obstacle.y)) > 2.325:
+                raise ValueError(
+                    f"scenario {scenario.scenario_id} obstacle outside bounds"
+                )
+            # Keep reset configuration clear of the robot footprint.
+            if (
+                not obstacle.footprint
+                and math.hypot(
+                    obstacle.x - scenario.start_x,
+                    obstacle.y - scenario.start_y,
+                ) < 0.45
+            ):
+                raise ValueError(
+                    f"scenario {scenario.scenario_id} obstacle too close to start"
+                )
+            for box in obstacle.footprint:
+                if box.size_x <= 0.0 or box.size_y <= 0.0:
+                    raise ValueError("obstacle footprint sizes must be positive")
+
+    @classmethod
+    def _goal_clearance(cls, scenario: ScenarioSpec) -> float:
+        clearances = [
+            cls._circle_to_box_clearance(
+                circle_x=scenario.goal_x,
+                circle_y=scenario.goal_y,
+                circle_radius=cls.ROBOT_RADIUS_M,
+                obstacle=obstacle,
+            )
+            for obstacle in scenario.obstacles
+        ]
+        if scenario.dynamic is not None:
+            obstacle = next(
+                item
+                for item in scenario.obstacles
+                if item.name == scenario.dynamic.obstacle
+            )
+            path = scenario.dynamic
+
+            def clearance_at(alpha: float) -> float:
+                return cls._circle_to_box_clearance(
+                    circle_x=scenario.goal_x,
+                    circle_y=scenario.goal_y,
+                    circle_radius=cls.ROBOT_RADIUS_M,
+                    obstacle=ObstaclePose(
+                        obstacle.name,
+                        path.start_x + alpha * (path.end_x - path.start_x),
+                        path.start_y + alpha * (path.end_y - path.start_y),
+                        obstacle.yaw,
+                    ),
+                )
+
+            # Distance to a convex box translated along a line is convex in
+            # path position. Golden-section minimization therefore checks the
+            # entire continuous sweep rather than a few discrete poses.
+            low = 0.0
+            high = 1.0
+            ratio = (math.sqrt(5.0) - 1.0) * 0.5
+            left = high - ratio * (high - low)
+            right = low + ratio * (high - low)
+            left_value = clearance_at(left)
+            right_value = clearance_at(right)
+            for _ in range(64):
+                if left_value <= right_value:
+                    high = right
+                    right = left
+                    right_value = left_value
+                    left = high - ratio * (high - low)
+                    left_value = clearance_at(left)
+                else:
+                    low = left
+                    left = right
+                    left_value = right_value
+                    right = low + ratio * (high - low)
+                    right_value = clearance_at(right)
+            clearances.extend(
+                (
+                    clearance_at(0.0),
+                    clearance_at(1.0),
+                    clearance_at(0.5 * (low + high)),
+                )
+            )
+        return min(clearances)
+
+    @classmethod
+    def _matches_intended_scenario_type(cls, scenario: ScenarioSpec) -> bool:
+        # Every listed navigation scenario is initially goal-forward. Sampling
+        # yaw is allowed to change the approach angle, but not turn it into a
+        # goal-behind-the-robot case.
+        local_goal_x = (
+            math.cos(scenario.initial_yaw) * scenario.goal_x
+            + math.sin(scenario.initial_yaw) * scenario.goal_y
+        )
+        if local_goal_x < 0.50:
+            return False
+
+        obstacles = {obstacle.name: obstacle for obstacle in scenario.obstacles}
+        primary = obstacles["obstacle_1"]
+        if scenario.category in {"frontal_block", "left_block", "right_block"}:
+            return scenario.goal_x > primary.x + 0.35
+        if scenario.category == "narrow_gate":
+            gate_x = max(obstacles["obstacle_1"].x, obstacles["obstacle_2"].x)
+            return scenario.goal_x > gate_x + 0.35
+        if scenario.category == "slalom":
+            return scenario.goal_x > max(item.x for item in scenario.obstacles) + 0.05
+        if scenario.category == "crossing_dynamic":
+            assert scenario.dynamic is not None
+            return scenario.goal_x > scenario.dynamic.start_x + 0.65
+        if scenario.category == "approaching_dynamic":
+            return scenario.goal_x >= 1.45 and scenario.goal_y >= 0.70
+        if scenario.category == "open_space":
+            return scenario.goal_x >= 1.10
+        return False
+
+    @classmethod
+    def _sampled_training_scenario_is_valid(cls, scenario: ScenarioSpec) -> bool:
+        goal_limit = cls.WORLD_HALF_EXTENT_M - cls.ROBOT_RADIUS_M
+        if max(abs(scenario.goal_x), abs(scenario.goal_y)) > goal_limit:
+            return False
+        if (
+            math.hypot(scenario.goal_x, scenario.goal_y)
+            < cls.MIN_START_GOAL_DISTANCE_M
+        ):
+            return False
+        if cls._goal_clearance(scenario) < cls.MIN_GOAL_OBSTACLE_CLEARANCE_M:
+            return False
+        if not cls._matches_intended_scenario_type(scenario):
+            return False
+        return True
+
+
+def sample_randomized_spawn(
+    *,
+    scenario: ScenarioSpec,
+    rng: random.Random,
+    position_jitter_m: float,
+    minimum_offset_m: float,
+    sample_attempts: int,
+    robot_radius_m: float,
+    world_half_extent_m: float,
+    obstacle_size_x_m: float,
+    obstacle_size_y_m: float,
+) -> Optional[tuple[float, float, float]]:
+    """Sample a safe robot position while preserving scenario clearance class."""
+    if position_jitter_m < 0.0 or minimum_offset_m < 0.0:
+        raise ValueError("spawn jitter and minimum offset must be non-negative")
+    if sample_attempts <= 0:
+        raise ValueError("sample_attempts must be positive")
+
+    def starting_clearance(spawn_x: float, spawn_y: float) -> float:
+        clearances: list[float] = []
+        for obstacle in scenario.obstacles:
+            obstacle_x = obstacle.x
+            obstacle_y = obstacle.y
+            if (
+                scenario.dynamic is not None
+                and obstacle.name == scenario.dynamic.obstacle
+            ):
+                obstacle_x = scenario.dynamic.start_x
+                obstacle_y = scenario.dynamic.start_y
+            boxes = obstacle.footprint or (
+                BoxFootprint(0.0, 0.0, 0.0, obstacle_size_x_m, obstacle_size_y_m),
+            )
+            obstacle_c = math.cos(obstacle.yaw)
+            obstacle_s = math.sin(obstacle.yaw)
+            for box in boxes:
+                box_x = obstacle_x + obstacle_c * box.x - obstacle_s * box.y
+                box_y = obstacle_y + obstacle_s * box.x + obstacle_c * box.y
+                box_yaw = obstacle.yaw + box.yaw
+                dx = spawn_x - box_x
+                dy = spawn_y - box_y
+                c = math.cos(box_yaw)
+                s = math.sin(box_yaw)
+                local_x = c * dx + s * dy
+                local_y = -s * dx + c * dy
+                outside_x = max(abs(local_x) - 0.5 * box.size_x, 0.0)
+                outside_y = max(abs(local_y) - 0.5 * box.size_y, 0.0)
+                clearances.append(math.hypot(outside_x, outside_y) - robot_radius_m)
+        return min(clearances)
+
+    if position_jitter_m == 0.0:
+        clearance = starting_clearance(scenario.start_x, scenario.start_y)
+        if (
+            not all(math.isfinite(value) for value in (scenario.start_x, scenario.start_y, clearance))
+            or abs(scenario.start_x) + robot_radius_m >= world_half_extent_m
+            or abs(scenario.start_y) + robot_radius_m >= world_half_extent_m
+            or clearance <= 0.0
+        ):
+            return None
+        return (
+            scenario.start_x,
+            scenario.start_y,
+            clearance,
+        )
+
+    for _ in range(sample_attempts):
+        spawn_x = scenario.start_x + rng.uniform(-position_jitter_m, position_jitter_m)
+        spawn_y = scenario.start_y + rng.uniform(-position_jitter_m, position_jitter_m)
+        if math.hypot(spawn_x - scenario.start_x, spawn_y - scenario.start_y) < minimum_offset_m:
+            continue
+        if abs(spawn_x) + robot_radius_m >= world_half_extent_m:
+            continue
+        if abs(spawn_y) + robot_radius_m >= world_half_extent_m:
+            continue
+        goal_dx = scenario.goal_x - spawn_x
+        goal_dy = scenario.goal_y - spawn_y
+        if math.hypot(goal_dx, goal_dy) < ScenarioSampler.MIN_START_GOAL_DISTANCE_M:
+            continue
+        clearance = starting_clearance(spawn_x, spawn_y)
+        if not math.isfinite(clearance) or clearance <= 0.0:
+            continue
+        if scenario.starting_clearance_class in ScenarioSampler.STARTING_CLEARANCE_CLASSES:
+            if not ScenarioSampler._clearance_is_in_class(
+                clearance, scenario.starting_clearance_class
+            ):
+                continue
+        local_goal_x = (
+            math.cos(scenario.initial_yaw) * goal_dx
+            + math.sin(scenario.initial_yaw) * goal_dy
+        )
+        if local_goal_x < 0.50:
+            continue
+        return spawn_x, spawn_y, clearance
+    return None
