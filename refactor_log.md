@@ -4455,3 +4455,40 @@ Updated `README.md` with current owners, build/test commands, collection and res
 F04 publisher-isolation spot check: on selected validation scene CAND_ea80035c9abc83a4, one additional APF trial completed with success. During that trial, `ros2 topic info /cmd_vel --verbose` showed one publisher (`qbot_tld3_evaluator`, the selected comparison node) and one subscriber (`ros_gz_bridge`); output is under `/tmp/qbot_f04/publisher_check`. This is a point-in-time check for that isolated workflow, not proof of publisher isolation in every session. The identified leftover Gazebo process was stopped.
 
 F05 runtime-file count method: starting from distinct Python paths explicitly listed in CMake at baseline `175c5af` and current HEAD, count top-level `scripts/` paths classified as runtime/shared implementation plus top-level `core/` implementations excluding `__init__.py`. Exclude test paths and `tools/`, and classify the following independent offline/diagnostic basenames separately: `collection_handoff.py`, `depth_diagnostic.py`, `export_actor_onnx.py`, `fixed_s8_transition_pilot_validate.py`, `handler_zero_action_smoke.py`, `inspect_terminal_handshake.py`, `metric_aggregator.py`, `sim09_compound_collision_regression.py`, `sim09_contact_terminal_probe.py`, `sim09_handler_trace_regression.py`, `sim09_validation_preflight.py`, `teleop_mapping_validate.py`, `teleop_preflight_recorder.py`, `teleop_preflight_validate.py`, `tld3_dashboard_sim09.py`, `tld3_plot_analysis_sim09.py`, `unified_capture_finalize.py`, `unified_collection_dry_run.py`, `unified_traceability_links.py`, and `validation_checklist_tracker.py`. Under this stated classification, baseline has 86 runtime/shared script files and no `core/` implementations; current has 34 runtime/shared script files plus 14 core implementations, totaling 48. The separate explicit offline/test paths are 20 and 16 respectively; standalone tools not explicitly installed and dataset-owned scripts are outside these counts. These file counts do not measure memory use, runtime speed or semantic complexity.
+
+F04 selected-comparison preprocessing audit: the existing selected-scene comparison launch sets observation `near_range_m` to 0.50 m. That matches the APF controller's `DEPTH_NEAR_M` but differs from the active Sim09 training and native evaluation observation near range of 0.15 m. The earlier selected-scene TLD3 smoke rows above and the subsequently completed 26 legacy-comparison TLD3 trials therefore used the correct selected worlds but did not match the active TLD3 observation preprocessing. They must not be represented as active-configuration TLD3 validation results. The APF trials used its expected 0.50 m setting. A temporary copy of the selected comparison launch with only the source-location references adjusted and the observation near range set to 0.15 m is being used to repeat TLD3 checks; original launch/configuration sources and recordings are not modified by that temporary override.
+
+F04 full selected-scene follow-up: all 26 current user-selected validation cases completed one APF trial and one frozen TLD3 trial. Each trial log contained the selected certified scenario identity and a completed evaluation; each metrics file contained exactly one matching terminal row, and the number of timing rows matched its planner-cycle count. APF used its original 0.50 m observation near range; TLD3 was rerun with its active 0.15 m observation near range using `/tmp/qbot_f04/selected_current_comparison.launch.py`. A live ROS parameter read confirmed the TLD3 setting. The two controllers therefore did not use identical depth preprocessing, and these are single-trial outcomes, not a controlled performance estimate. Earlier TLD3 results from the legacy 0.50 m comparison launch are superseded for the active-configuration check.
+
+The selected protocol SHA-256 was `91d23a1ac9c5318206a9f43fcd84dccf11b12896478e97d0aa5d05a667eb8ec8`. The TLD3 checkpoint copy matched the original episode-1120 checkpoint SHA-256 `1b7f85c1c57c77ff89c39c44983e69d289d07ef60c60fec80b411738cc13c51b`; the original replay SHA-256 remained `c0440cf3b39e31363731aeb6eb0f6307cf8c240cff93ab5e1347cecdf0c9e90c`. No validation result was admitted to replay. Raw per-trial logs and metrics are under `/tmp/qbot_f04/selected*`; they are temporary and not a durable backup.
+
+| Index | Selected scenario | Obstacles | APF outcome (cycles) | TLD3 outcome (cycles) |
+| ---: | --- | ---: | --- | --- |
+| 1 | CAND_1ab018f2aa0dd2a9 | 1 | success (113) | success (73) |
+| 2 | CAND_509e3a57d99701f1 | 1 | collision (84) | success (70) |
+| 3 | CAND_cd4dfdbf62775bd6 | 1 | success (134) | success (73) |
+| 4 | CAND_b16d02d003b8b366 | 2 | collision (77) | collision (30) |
+| 5 | CAND_2aceb0be0ac1022d | 2 | success (78) | timeout (600) |
+| 6 | CAND_aa3bf4ddbba5cbb9 | 2 | timeout (600) | success (62) |
+| 7 | CAND_dc9d463d74d9e2e0 | 2 | collision (88) | collision (34) |
+| 8 | CAND_0796e61f62944805 | 2 | collision (65) | collision (445) |
+| 9 | CAND_68ed8390c652bfa9 | 3 | collision (62) | collision (87) |
+| 10 | CAND_a30de69f8020f119 | 3 | timeout (600) | success (113) |
+| 11 | CAND_ed507d543c665e59 | 3 | collision (194) | success (66) |
+| 12 | CAND_4d452a7af125ce8e | 3 | success (105) | collision (11) |
+| 13 | CAND_78259a3708bf8ebe | 3 | success (54) | success (59) |
+| 14 | CAND_778b541d9c49657b | 1 | collision (135) | success (74) |
+| 15 | CAND_0c2ceaeb9b73c77e | 1 | timeout (600) | success (48) |
+| 16 | CAND_ee56e06a4f4b5267 | 1 | timeout (600) | success (46) |
+| 17 | CAND_f68bd0b474bc258f | 1 | timeout (600) | success (70) |
+| 18 | CAND_4ab4096748ef8099 | 1 | timeout (600) | success (92) |
+| 19 | CAND_ea80035c9abc83a4 | 4 | success (99) | success (73) |
+| 20 | CAND_bab2082e30e95e2b | 4 | collision (381) | collision (78) |
+| 21 | CAND_99188acf4d83eb28 | 4 | success (85) | collision (69) |
+| 22 | CAND_0b94e727474930c2 | 4 | collision (188) | collision (37) |
+| 23 | CAND_c76b698917fb36af | 4 | timeout (600) | success (52) |
+| 24 | CAND_296fa6b6ce30db7a | 4 | collision (156) | success (82) |
+| 25 | CAND_14961380d92d4798 | 4 | collision (116) | success (77) |
+| 26 | CAND_45fa23a0c22cb522 | 4 | collision (84) | collision (19) |
+
+Totals: APF 7 success, 12 collision, 7 timeout; TLD3 16 success, 9 collision, 1 timeout. DWA has not been run on this selected pool. No claim is made that the difference in these one-trial outcomes is caused by the controller, given the differing depth preprocessing and simulator variation.
