@@ -248,8 +248,47 @@ def compute_apf_command(
     )
 
 
-class _ControllerSafety:
-    """Shared collision-stop and guarded-observation handling."""
+class _BaselineControllerSupport:
+    """Shared baseline setup, collision-stop, and observation guards."""
+
+    def _initialize_controller(self, planner_name: str) -> None:
+        self.declare_parameter("observation_topic", "/qbot2e/observation")
+        self.declare_parameter("command_topic", "/qbot2e/policy_cmd_vel")
+        self.declare_parameter("contact_topic", "/qbot2e/contacts")
+        self.declare_parameter("terminate_on_collision", True)
+        self.declare_parameter("log_every_n_commands", 10)
+
+        self._observation_topic = str(
+            self.get_parameter("observation_topic").value
+        )
+        self._command_topic = str(self.get_parameter("command_topic").value)
+        self._contact_topic = str(self.get_parameter("contact_topic").value)
+        self._terminate_on_collision = bool(
+            self.get_parameter("terminate_on_collision").value
+        )
+        self._log_every = max(
+            1, int(self.get_parameter("log_every_n_commands").value)
+        )
+        self._command_count = 0
+        self._collision_terminated = False
+        self._shutdown_timer = None
+        self._planner_timing = PlannerTimingPublisher(self, planner_name)
+
+        self._publisher = self.create_publisher(Twist, self._command_topic, 10)
+        self._subscription = self.create_subscription(
+            QbotObservation,
+            self._observation_topic,
+            self._on_observation_guarded,
+            qos_profile_sensor_data,
+        )
+        self._contact_subscription = None
+        if self._terminate_on_collision:
+            self._contact_subscription = self.create_subscription(
+                Contacts,
+                self._contact_topic,
+                self._on_contact,
+                qos_profile_sensor_data,
+            )
 
     def _publish_stop(self) -> None:
         self._publisher.publish(Twist())
@@ -299,48 +338,12 @@ class _ControllerSafety:
             self._publish_stop()
 
 
-class APFController(_ControllerSafety, Node):
+class APFController(_BaselineControllerSupport, Node):
     """Convert each QbotObservation directly into one APF Twist command."""
 
     def __init__(self) -> None:
         super().__init__("qbot_apf_controller")
-        self.declare_parameter("observation_topic", "/qbot2e/observation")
-        self.declare_parameter("command_topic", "/qbot2e/policy_cmd_vel")
-        self.declare_parameter("contact_topic", "/qbot2e/contacts")
-        self.declare_parameter("terminate_on_collision", True)
-        self.declare_parameter("log_every_n_commands", 10)
-
-        self._observation_topic = str(
-            self.get_parameter("observation_topic").value
-        )
-        self._command_topic = str(self.get_parameter("command_topic").value)
-        self._contact_topic = str(self.get_parameter("contact_topic").value)
-        self._terminate_on_collision = bool(
-            self.get_parameter("terminate_on_collision").value
-        )
-        self._log_every = max(
-            1, int(self.get_parameter("log_every_n_commands").value)
-        )
-        self._command_count = 0
-        self._collision_terminated = False
-        self._shutdown_timer = None
-        self._planner_timing = PlannerTimingPublisher(self, "apf")
-
-        self._publisher = self.create_publisher(Twist, self._command_topic, 10)
-        self._subscription = self.create_subscription(
-            QbotObservation,
-            self._observation_topic,
-            self._on_observation_guarded,
-            qos_profile_sensor_data,
-        )
-        self._contact_subscription = None
-        if self._terminate_on_collision:
-            self._contact_subscription = self.create_subscription(
-                Contacts,
-                self._contact_topic,
-                self._on_contact,
-                qos_profile_sensor_data,
-            )
+        self._initialize_controller("apf")
         self.get_logger().info(
             "[startup][apf-controller][ready] "
             f"observation={self._observation_topic}, command={self._command_topic}, "
@@ -873,47 +876,12 @@ def compute_dwa_command(
     )
 
 
-class DWAController(_ControllerSafety, Node):
+class DWAController(_BaselineControllerSupport, Node):
     """Evaluate one deterministic dynamic-window search per observation."""
 
     def __init__(self) -> None:
         super().__init__("qbot_dwa_controller")
-        self.declare_parameter("observation_topic", "/qbot2e/observation")
-        self.declare_parameter("command_topic", "/qbot2e/policy_cmd_vel")
-        self.declare_parameter("contact_topic", "/qbot2e/contacts")
-        self.declare_parameter("terminate_on_collision", True)
-        self.declare_parameter("log_every_n_commands", 10)
-
-        self._observation_topic = str(
-            self.get_parameter("observation_topic").value
-        )
-        self._command_topic = str(self.get_parameter("command_topic").value)
-        self._contact_topic = str(self.get_parameter("contact_topic").value)
-        self._terminate_on_collision = bool(
-            self.get_parameter("terminate_on_collision").value
-        )
-        self._log_every = max(
-            1, int(self.get_parameter("log_every_n_commands").value)
-        )
-        self._command_count = 0
-        self._collision_terminated = False
-        self._shutdown_timer = None
-        self._planner_timing = PlannerTimingPublisher(self, "dwa")
-        self._publisher = self.create_publisher(Twist, self._command_topic, 10)
-        self._subscription = self.create_subscription(
-            QbotObservation,
-            self._observation_topic,
-            self._on_observation_guarded,
-            qos_profile_sensor_data,
-        )
-        self._contact_subscription = None
-        if self._terminate_on_collision:
-            self._contact_subscription = self.create_subscription(
-                Contacts,
-                self._contact_topic,
-                self._on_contact,
-                qos_profile_sensor_data,
-            )
+        self._initialize_controller("dwa")
         self.get_logger().info(
             "[startup][dwa-controller][ready] "
             f"observation={self._observation_topic}, command={self._command_topic}, "

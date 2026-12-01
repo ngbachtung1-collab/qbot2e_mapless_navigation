@@ -69,7 +69,11 @@ class PlannerTimingSurfaceTests(unittest.TestCase):
         for controller, path in sources.items():
             text = path.read_text(encoding="utf-8")
             self.assertIn("from core.metrics import PlannerTimingPublisher", text)
-            self.assertIn(f'PlannerTimingPublisher(self, "{controller}")', text)
+            if controller in {"apf", "dwa"}:
+                self.assertIn("PlannerTimingPublisher(self, planner_name)", text)
+                self.assertIn(f'self._initialize_controller("{controller}")', text)
+            else:
+                self.assertIn(f'PlannerTimingPublisher(self, "{controller}")', text)
             self.assertIn(".measure(", text)
             self.assertIn(".publish_sample(", text)
 
