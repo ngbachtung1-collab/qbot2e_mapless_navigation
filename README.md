@@ -59,7 +59,9 @@ mkdir "$restore_dir/assets"
 tar --extract --file backups/refactor_baseline_20261130/reference_assets.tar \
   --directory "$restore_dir/assets" \
   --exclude='training_runs/sim09_laser_training_1gmu3w75/ros_logs/latest'
+tar --extract --file backups/refactor_baseline_20261130/selected_validation_handoff_20261201.tar \
+  --directory "$restore_dir/assets"
 printf 'Source: %s/source\nAssets: %s/assets\n' "$restore_dir" "$restore_dir"
 ```
 
-The source and assets are restored separately for inspection. Paths in the saved configuration and manifests may still point to the original workspace, so this is not a ready-to-run relocation. The temporary location is on the same machine; copy the archive and source history to another device for independent recovery.
+The second archive preserves the selected-validation handoff, which is outside the reference training run. The source and assets are restored separately for inspection. The selected-validation protocol contains absolute paths to its manifest, index, and handoff in the original workspace, so this is not a ready-to-run relocation. The temporary location is on the same machine; copy the archive and source history to another device for independent recovery.
