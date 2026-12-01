@@ -36,6 +36,23 @@ def source_row(step: int, phase: str) -> dict:
 
 
 class CollectionHandoffTest(unittest.TestCase):
+    def test_terminal_inspection_filters_episodes_and_fails_closed(self):
+        tool = Path(__file__).resolve().parents[2] / "tools" / "dataset_inspection.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = root / "terminal_handshakes.jsonl"
+            ledger.write_text(json.dumps({"episode_id": 7, "status": "CONFIRMED", "outcome": "GOAL"}) + "\n")
+            command = [sys.executable, str(tool), "terminal-handshake", str(root), "--episode-id"]
+            result = subprocess.run([*command, "7"], capture_output=True, text=True, check=True)
+            self.assertIn("Episode 7: GOAL / CONFIRMED", result.stdout)
+            result = subprocess.run([*command, "8"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("No terminal record for episode 8", result.stderr)
+            ledger.write_text("{broken\n")
+            result = subprocess.run([*command, "7"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("invalid JSON", result.stderr)
+
     def test_dataset_tool_commands_expose_required_arguments(self):
         tool = Path(__file__).resolve().parents[2] / "tools" / "dataset_inspection.py"
         for command, options in {

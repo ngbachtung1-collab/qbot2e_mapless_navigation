@@ -79,7 +79,6 @@ install(
     scripts/tld3_train_node.py
     scripts/tld3_train_node_sim09.py
     scripts/terminal_authority_node.py
-    scripts/inspect_terminal_handshake.py
     scripts/tld3_eval_node_sim09.py
     tools/tld3_plot_analysis_sim09.py
     tools/tld3_dashboard_sim09.py
@@ -126,6 +125,7 @@ install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENA
 install(PROGRAMS tools/teleop_validation.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_mapping_validate.py)
 
 install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME collection_handoff.py)
+install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME inspect_terminal_handshake.py)
 install(PROGRAMS core/metrics.py DESTINATION lib/${PROJECT_NAME} RENAME metric_aggregator.py)
 install(PROGRAMS scripts/run_sim09_training.py DESTINATION lib/${PROJECT_NAME} RENAME training_manager_preflight.py)
 install(PROGRAMS scripts/sim09_validation_protocol.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_validation_preflight.py)
