@@ -104,7 +104,6 @@ install(
     scripts/autonomous_collection.py
     scripts/expert_collection.py
     scripts/tld3_training_core.py
-    scripts/sim09_checkpoint_compatibility.py
     scripts/sim09_validation_protocol.py
   DESTINATION lib/${PROJECT_NAME}
 )
@@ -115,6 +114,7 @@ install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME si
 install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME scenario_handler_runtime.py)
 install(FILES core/gazebo_interface.py DESTINATION lib/${PROJECT_NAME} RENAME dynamic_obstacle_evidence.py)
 install(FILES core/reward.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_step_evaluator.py)
+install(FILES core/td3.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_checkpoint_compatibility.py)
 
 install(FILES scripts/autonomous_collection.py DESTINATION lib/${PROJECT_NAME} RENAME autonomous_collection_host.py)
 install(PROGRAMS scripts/autonomous_collection.py DESTINATION lib/${PROJECT_NAME} RENAME autonomous_exploration_controller.py)
@@ -137,8 +137,9 @@ install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} REN
 
 ament_python_install_package(core)
 ament_get_python_install_dir(QBOT_PYTHON_INSTALL_DIR)
-install(FILES scripts/tld3_training_core.py scripts/sim09_checkpoint_compatibility.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
+install(FILES scripts/tld3_training_core.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR})
 install(FILES core/reward.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR} RENAME sim09_step_evaluator.py)
+install(FILES core/td3.py DESTINATION ${QBOT_PYTHON_INSTALL_DIR} RENAME sim09_checkpoint_compatibility.py)
 
 ament_export_dependencies(rosidl_default_runtime)
 ament_package()

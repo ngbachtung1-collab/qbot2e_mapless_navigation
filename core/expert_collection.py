@@ -3033,7 +3033,7 @@ class Sim09ShadowActor:
         maximum_angular_speed_radps: float = 1.57,
     ) -> None:
         import torch
-        from sim09_checkpoint_compatibility import inspect_checkpoint
+        from core.td3 import inspect_checkpoint
         from core.networks import TLD3Actor
         self.report = inspect_checkpoint(
             checkpoint,

@@ -755,7 +755,7 @@ def prepare(args: argparse.Namespace) -> None:
 def validate_threshold_resume(source: Path, settings: dict, frozen: object,
                               acknowledge_unverified: bool = False) -> dict:
     """Check a continuation against the immutable mixed-pool run contract."""
-    from sim09_checkpoint_compatibility import inspect_checkpoint
+    from core.td3 import inspect_checkpoint
     from core.scenario_manager import ApprovedPoolSampler
 
     source = source.expanduser().resolve()

@@ -51,7 +51,7 @@ class CheckpointSafetySurfaceTests(unittest.TestCase):
 
     def test_checkpoint_compatibility_helper_is_installed_with_runtime(self):
         cmake = (ROOT / "CMakeLists.txt").read_text()
-        self.assertIn("scripts/sim09_checkpoint_compatibility.py", cmake)
+        self.assertIn("RENAME sim09_checkpoint_compatibility.py", cmake)
 
     def test_collection_dry_run_imported_finalizer_is_installed(self):
         cmake = (ROOT / "CMakeLists.txt").read_text()

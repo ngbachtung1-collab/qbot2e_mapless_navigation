@@ -7,7 +7,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sim09_checkpoint_compatibility import actor_angular_saturation_scale, inspect_checkpoint
+from core.td3 import actor_angular_saturation_scale, inspect_checkpoint
 
 
 def state(width: int) -> dict[str, torch.Tensor]:
