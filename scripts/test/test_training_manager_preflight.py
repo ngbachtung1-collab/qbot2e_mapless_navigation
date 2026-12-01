@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -15,6 +16,14 @@ from core.training import build_bundle, source_bindings
 
 
 class TrainingManagerPreflightTest(unittest.TestCase):
+    def test_pool_migration_refuses_existing_destination(self) -> None:
+        from tools import migrate_reviewed_pool_checkpoint as migration
+
+        with tempfile.TemporaryDirectory() as temporary:
+            with patch.object(migration, "DEST", Path(temporary)):
+                with self.assertRaises(FileExistsError):
+                    migration.main()
+
     def test_h9_is_authoritative_and_h6_is_not(self) -> None:
         bindings = source_bindings()
         self.assertEqual(bindings["production_runtime"]["history_length"], 9)
