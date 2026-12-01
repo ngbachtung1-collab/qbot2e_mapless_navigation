@@ -242,7 +242,7 @@ def derive(*, project_root: Path, inclusion: Path, output: Path) -> dict[str, An
     scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
     if scripts_dir.is_dir() and str(scripts_dir) not in sys.path:
         sys.path.insert(0, str(scripts_dir))
-    from sim09_step_evaluator import evaluate_sim09_step
+    from core.reward import evaluate_sim09_step
     from core.reward import RewardConfig
     root = project_root.resolve()
     source_cache: dict[Path, dict[str, dict[str, Any]]] = {}

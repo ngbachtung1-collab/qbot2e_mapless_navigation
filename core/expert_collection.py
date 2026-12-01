@@ -22,7 +22,7 @@ except ModuleNotFoundError:
     Node = object
     String = Any
 from core.reward import RewardConfig
-from sim09_step_evaluator import depth_collision_guard, evaluate_sim09_step
+from core.reward import depth_collision_guard, evaluate_sim09_step
 
 
 class EventValidationError(ValueError):

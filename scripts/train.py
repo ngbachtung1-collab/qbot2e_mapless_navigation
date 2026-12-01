@@ -52,7 +52,7 @@ from tld3_training_core import (
     Transition,
     contact_matches_collision_geometry,
 )
-from sim09_step_evaluator import evaluate_sim09_step
+from core.reward import evaluate_sim09_step
 from core.dataset import AppendOnlyLedger
 from core.scenario_manager import (
     ScenarioManifestBindingError,
