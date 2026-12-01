@@ -74,7 +74,6 @@ install(
     scripts/metric_aggregator.py
     scripts/metric_collector.py
     scripts/qbot_observation.py
-    scripts/autonomous_exploration_controller.py
     scripts/raw_depth_capture.py
     scripts/unified_traceability_links.py
     scripts/tld3_actor_node.py
@@ -114,7 +113,6 @@ install(
     scripts/unified_capture_finalize.py
     scripts/dynamic_obstacle_evidence.py
     scripts/sim09_checkpoint_compatibility.py
-    scripts/autonomous_collection_host.py
     scripts/sim09_step_evaluator.py
     scripts/sim09_handler_binding.py
     scripts/sim09_validation_protocol.py
@@ -124,6 +122,9 @@ install(
 
 install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME teleop_evidence.py)
 install(FILES scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_tick_contract.py)
+
+install(FILES scripts/autonomous_collection.py DESTINATION lib/${PROJECT_NAME} RENAME autonomous_collection_host.py)
+install(PROGRAMS scripts/autonomous_collection.py DESTINATION lib/${PROJECT_NAME} RENAME autonomous_exploration_controller.py)
 
 install(PROGRAMS scripts/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_collection_host.py)
 

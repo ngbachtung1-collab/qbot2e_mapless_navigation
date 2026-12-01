@@ -13,7 +13,7 @@ export ROS_LOG_DIR=/tmp/qbot_autonomous_ros_logs
 
 if [[ "${1:-}" == "status" ]]; then
   shift
-  exec python3 "$PROJECT_DIR/scripts/autonomous_collection_operator.py" --status "$@"
+  exec python3 "$PROJECT_DIR/scripts/autonomous_collection.py" --status "$@"
 fi
 
-exec python3 "$PROJECT_DIR/scripts/autonomous_collection_operator.py" "$@"
+exec python3 "$PROJECT_DIR/scripts/autonomous_collection.py" "$@"

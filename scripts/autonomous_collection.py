@@ -137,7 +137,7 @@ def operator_main() -> None:
         print("Launching GUI-visible autonomous episode", flush=True)
         print(f"  Scenario: {row.get('source_scenario_id')} / {row['scenario_instance_id']}", flush=True)
         command = [
-        sys.executable, str(ROOT / "scripts/autonomous_collection_host.py"),
+        sys.executable, str(ROOT / "scripts/autonomous_collection.py"), "--host",
         "--artifact-root", str(artifact_root),
         "--session-id", args.session_id,
         "--scenario-manifest", str(manifest),
@@ -466,4 +466,20 @@ def controller_main() -> None:
 
 
 if __name__ == "__main__":
-    operator_main()
+    command = Path(sys.argv[0]).name
+    if command == "autonomous_exploration_controller.py":
+        controller_main()
+    elif command == "autonomous_collection_host.py":
+        host_main()
+    elif sys.argv[1:2] == ["--host"]:
+        del sys.argv[1]
+        host_main()
+    elif sys.argv[1:2] == ["--controller"]:
+        del sys.argv[1]
+        controller_main()
+    else:
+        operator_main()
+elif __name__ == "autonomous_exploration_controller":
+    from autonomous_collection import AutonomousExplorationController, controller_main
+elif __name__ == "autonomous_collection_host":
+    from autonomous_collection import host_main

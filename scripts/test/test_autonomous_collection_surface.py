@@ -26,3 +26,16 @@ def test_autonomous_controller_uses_shared_sim09_policy():
     assert "HeldRandomExplorationPolicy" in controller
     assert "create_publisher(Twist, \"/cmd_vel\"" in controller
     assert "torch" not in controller
+
+
+def test_shared_autonomous_command_exposes_host_and_operator_modes():
+    import subprocess
+    import sys
+
+    command = ROOT / "scripts/autonomous_collection.py"
+    host = subprocess.run([sys.executable, str(command), "--host", "--help"],
+                          check=True, capture_output=True, text=True)
+    operator = subprocess.run([sys.executable, str(command), "--help"],
+                              check=True, capture_output=True, text=True)
+    assert "--max-episodes" in host.stdout and "--artifact-root" in host.stdout
+    assert "--status" in operator.stdout and "--scenario-manifest" in operator.stdout
