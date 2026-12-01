@@ -1,5 +1,12 @@
+#!/usr/bin/env python3
 """Episode lifecycle and terminal evidence primitives."""
 from __future__ import annotations
+
+if __name__ == "__main__" and __file__.endswith("/tld3_episode_manager.py"):
+    from core.episode_manager import main
+    main()
+    raise SystemExit
+
 from dataclasses import asdict, dataclass, replace
 from enum import Enum
 import hashlib
@@ -4432,3 +4439,7 @@ class CollectionSessionRuntime:
             # contract to clean up.
             if launched:
                 self._teardown(active)
+
+
+if __name__ == "tld3_episode_manager":
+    from core.episode_manager import TLD3EpisodeManager, clamp, yaw_from_quaternion, main

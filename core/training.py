@@ -198,7 +198,6 @@ BASELINE_FILES = (
     "core/networks.py",
     "scripts/tld3_training_core.py",
     "core/reward.py",
-    "scripts/tld3_episode_manager.py",
     "core/episode_manager.py",
     "core/observation.py",
     "scripts/deploy.py",
@@ -276,7 +275,7 @@ def source_bindings() -> dict[str, Any]:
             "authority": "SOURCE_VERIFIED",
         },
         "legacy_runtime": {
-            "entrypoint": "scripts/tld3_episode_manager.py:TLD3EpisodeManager",
+            "entrypoint": "core/episode_manager.py:TLD3EpisodeManager",
             "default_history_length": 6,
             "authority": "SOURCE_VERIFIED_NOT_PRODUCTION_AUTHORITY",
         },
@@ -332,7 +331,7 @@ def build_bundle(output: Path) -> dict[str, Path]:
     _atomic_json(output / "authorization_register.json", {"schema_version": "tm0-authorization-v1", "full_collection": "NOT_AUTHORIZED", "extended_training": "NOT_AUTHORIZED", "physical_robot": "OUT_OF_SCOPE"})
     capability_rows = [
         ("native_pytorch_h9", "AVAILABLE", "scripts/train.py"),
-        ("native_pytorch_h6_legacy", "AVAILABLE_NOT_AUTHORITY", "scripts/tld3_episode_manager.py"),
+        ("native_pytorch_h6_legacy", "AVAILABLE_NOT_AUTHORITY", "core/episode_manager.py"),
         ("torch_cpu", "AVAILABLE", torch.__version__),
         ("cuda", "AVAILABLE" if torch.cuda.is_available() else "UNAVAILABLE", "torch.cuda.is_available"),
         ("ros_python", "AVAILABLE", "rclpy import verified"),

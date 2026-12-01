@@ -19,6 +19,7 @@ class TrainingManagerPreflightTest(unittest.TestCase):
         bindings = source_bindings()
         self.assertEqual(bindings["production_runtime"]["history_length"], 9)
         self.assertIn("NOT_PRODUCTION", bindings["legacy_runtime"]["authority"])
+        self.assertEqual(bindings["legacy_runtime"]["entrypoint"], "core/episode_manager.py:TLD3EpisodeManager")
 
     def test_bundle_is_hash_bound_and_atomic_json_readable(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -29,6 +30,7 @@ class TrainingManagerPreflightTest(unittest.TestCase):
             self.assertTrue(lock["baseline_files"])
             self.assertIn("scripts/deploy.py", lock["baseline_files"])
             self.assertNotIn("scripts/tld3_actor_node.py", lock["baseline_files"])
+            self.assertIn("core/episode_manager.py", lock["baseline_files"])
 
     def test_launcher_preflight_mode_produces_bundle(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

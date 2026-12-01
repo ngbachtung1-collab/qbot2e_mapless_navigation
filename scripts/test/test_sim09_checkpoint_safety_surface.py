@@ -14,6 +14,7 @@ class CheckpointSafetySurfaceTests(unittest.TestCase):
     def test_installed_ros_names_delegate_to_canonical_modules(self):
         cases = (
             ("core/observation.py", "qbot_observation.py", "core.observation"),
+            ("core/episode_manager.py", "tld3_episode_manager.py", "core.episode_manager"),
             ("scripts/train.py", "tld3_train_node_sim09.py", "train"),
             ("scripts/deploy.py", "tld3_actor_node.py", "deploy"),
             ("scripts/evaluate.py", "tld3_eval_node_sim09.py", "evaluate"),

@@ -73,7 +73,6 @@ install(
     scripts/export_actor_onnx.py
     scripts/metric_collector.py
     scripts/raw_depth_capture.py
-    scripts/tld3_episode_manager.py
     scripts/tld3_train_node.py
     scripts/terminal_authority_node.py
     tools/tld3_plot_analysis_sim09.py
@@ -93,6 +92,7 @@ install(PROGRAMS scripts/evaluate.py DESTINATION lib/${PROJECT_NAME} RENAME tld3
 install(PROGRAMS scripts/deploy.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_actor_node.py)
 install(PROGRAMS scripts/train.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_train_node_sim09.py)
 install(PROGRAMS core/observation.py DESTINATION lib/${PROJECT_NAME} RENAME qbot_observation.py)
+install(PROGRAMS core/episode_manager.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_episode_manager.py)
 install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_expert_step_authority_node.py)
 install(PROGRAMS scripts/expert_transition_recorder.py DESTINATION lib/${PROJECT_NAME} RENAME expert_episode_lifecycle_node.py)
 

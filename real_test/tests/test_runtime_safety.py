@@ -76,7 +76,7 @@ class RuntimeSafetyTests(unittest.TestCase):
         self.assertIsNone(spawn(scenarios[1], jitter=0.01))
 
     def test_activation_refuses_post_reset_collision(self):
-        from tld3_episode_manager import TLD3EpisodeManager
+        from core.episode_manager import TLD3EpisodeManager
         manager = TLD3EpisodeManager.__new__(TLD3EpisodeManager)
         manager._current_scenario = ScenarioSpec('bad-reset', 'test', 'eval', 1.8, 0, ())
         manager._latest_observation = object()
