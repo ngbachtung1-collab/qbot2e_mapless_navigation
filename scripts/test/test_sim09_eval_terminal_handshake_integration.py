@@ -9,7 +9,7 @@ import pytest
 
 from core.episode_manager import TerminalAuthorityProtocol
 from core.episode_manager import TerminalTrainerClient
-from tld3_eval_node_sim09 import TLD3Simulation09EvaluationNode as Evaluator
+from evaluate import TLD3Simulation09EvaluationNode as Evaluator
 from core.reward import RewardConfig
 from core.dataset import AppendOnlyLedger
 from test_terminal_authority_protocol import arm

@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from core.episode_manager import EpisodeReadinessGate, OdomSample
 from core.episode_manager import TLD3EpisodeManager
-from tld3_eval_node_sim09 import TLD3Simulation09EvaluationNode
+from evaluate import TLD3Simulation09EvaluationNode
 
 
 def test_evaluator_observation_completes_reset_gate_before_episode_starts():

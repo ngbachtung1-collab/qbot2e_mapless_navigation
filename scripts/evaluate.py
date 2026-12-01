@@ -874,3 +874,7 @@ def main(args: Optional[list[str]] = None) -> None:
 
 if __name__ == "__main__":
     main()
+elif __name__ == "tld3_eval_node_sim09":
+    # Preserve the legacy installed module identity for callers that patch it.
+    import evaluate as _implementation
+    sys.modules[__name__] = _implementation
