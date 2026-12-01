@@ -450,3 +450,6 @@ def main(args: Optional[list[str]] = None) -> None:
 
 if __name__ == "__main__":
     main()
+elif __name__ == "tld3_actor_node":
+    # Preserve the former wrapper's installed class and entry-point imports.
+    from deploy import TLD3ActorNode, main

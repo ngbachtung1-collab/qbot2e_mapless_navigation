@@ -27,6 +27,8 @@ class TrainingManagerPreflightTest(unittest.TestCase):
             self.assertEqual(lock["test_status"], "PASS_SYNTHETIC")
             self.assertEqual(lock["fixture"]["critic_update"], 1)
             self.assertTrue(lock["baseline_files"])
+            self.assertIn("scripts/deploy.py", lock["baseline_files"])
+            self.assertNotIn("scripts/tld3_actor_node.py", lock["baseline_files"])
 
     def test_launcher_preflight_mode_produces_bundle(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
