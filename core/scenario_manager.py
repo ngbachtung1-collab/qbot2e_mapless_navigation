@@ -1855,3 +1855,14 @@ def sample_randomized_spawn(
             continue
         return spawn_x, spawn_y, clearance
     return None
+
+
+def nearest_dynamic_distance(
+    robot_x: float,
+    robot_y: float,
+    scenario: ScenarioSpec,
+    dynamic_xy: Optional[tuple[float, float]],
+) -> Optional[float]:
+    if scenario.dynamic is None or dynamic_xy is None:
+        return None
+    return math.hypot(robot_x - dynamic_xy[0], robot_y - dynamic_xy[1])

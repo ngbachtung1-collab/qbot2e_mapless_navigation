@@ -10,6 +10,16 @@ from tld3_training_core import contact_collision_reason, contact_matches_collisi
 BASE = "qbot2e::base_link::base_collision"
 
 
+def test_legacy_geometry_exports_use_canonical_owners():
+    import tld3_training_core as legacy
+    from core import gazebo_interface, scenario_manager
+
+    for name in ("circle_intersects_oriented_box", "contact_collision_reason",
+                 "contact_matches_collision_geometry"):
+        assert getattr(legacy, name) is getattr(gazebo_interface, name)
+    assert legacy.nearest_dynamic_distance is scenario_manager.nearest_dynamic_distance
+
+
 def test_contact_reason_accepts_either_pair_order_and_is_deterministic():
     pairs = [
         ("O01::geometry::component_2_collision", BASE),

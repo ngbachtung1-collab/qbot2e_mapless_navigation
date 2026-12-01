@@ -41,10 +41,8 @@ from core.gazebo_interface import resolve_pose_source_lineage
 from core.td3 import TD3Config, TLD3Agent
 from core.scenario_manager import load_validation_protocol, select_validation_case
 from core.reward import compute_reward, static_proximity_reward
-from tld3_training_core import (
-    ScenarioSpec,
-    Transition,
-)
+from core.scenario_manager import ScenarioSpec
+from core.replay_buffer import Transition
 
 
 EVAL_FIELDS = (

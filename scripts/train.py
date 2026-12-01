@@ -47,11 +47,9 @@ from core.metrics import CsvSink, safe_mean
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
 from core.reward import static_proximity_reward
-from tld3_training_core import (
-    ScenarioSpec,
-    Transition,
-    contact_matches_collision_geometry,
-)
+from core.scenario_manager import ScenarioSpec
+from core.replay_buffer import Transition
+from core.gazebo_interface import contact_matches_collision_geometry
 from core.reward import evaluate_sim09_step
 from core.dataset import AppendOnlyLedger
 from core.scenario_manager import (

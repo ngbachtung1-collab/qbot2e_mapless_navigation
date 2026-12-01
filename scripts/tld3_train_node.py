@@ -32,8 +32,8 @@ from core.episode_manager import TLD3EpisodeManager, clamp
 from core.replay_buffer import OnlineSequenceReplayBuffer
 from core.td3 import TD3Config, TLD3Agent, UpdateMetrics
 from core.reward import RewardConfig, compute_reward
-from core.replay_buffer import EpisodeRecord
-from tld3_training_core import ScenarioSpec, Transition
+from core.replay_buffer import EpisodeRecord, Transition
+from core.scenario_manager import ScenarioSpec
 
 
 class TLD3TrainingNode(TLD3EpisodeManager):

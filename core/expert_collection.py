@@ -1317,7 +1317,7 @@ if rclpy is not None:
     from core.observation import LaserBuffer
     from core.scenario_manager import load_s8_runtime_scenario
     from core.gazebo_interface import DynamicPoseBuffer, publish_dynamic_velocity, validate_dynamic_scene, validate_transition_evidence
-    from tld3_training_core import circle_intersects_oriented_box, contact_collision_reason
+    from core.gazebo_interface import circle_intersects_oriented_box, contact_collision_reason
     from core.dataset import RawDepthStore
     if os.path.isdir("/usr/lib/python3/dist-packages"):
         site.addsitedir("/usr/lib/python3/dist-packages")
