@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 import math
@@ -12,35 +11,9 @@ import random
 import numpy as np
 import yaml
 
-from core.replay_buffer import ACTION_DIM, OBSERVATION_DIM, Transition
+from core.replay_buffer import ACTION_DIM, OBSERVATION_DIM, Transition, EpisodeRecord, EpisodeReplayBuffer
 from core.scenario_manager import BoxFootprint, ObstaclePose, DynamicPath, ScenarioSpec
 from core.reward import (RewardConfig, RewardResult, static_proximity_reward, goal_component, collision_component, progress_component, compute_reward)
-
-
-
-
-
-
-
-
-
-
-
-
-@dataclass
-class EpisodeRecord:
-    episode_id: int
-    scenario: ScenarioSpec
-    transitions: list[Transition] = field(default_factory=list)
-    outcome: str = "running"
-
-    @property
-    def length(self) -> int:
-        return len(self.transitions)
-
-
-
-
 
 
 
@@ -607,175 +580,6 @@ def sample_randomized_spawn(
             continue
         return spawn_x, spawn_y, clearance
     return None
-
-
-class EpisodeReplayBuffer:
-    """Replay storage that never forms recurrent sequences across episodes."""
-
-    def __init__(self, capacity: int) -> None:
-        if capacity <= 0:
-            raise ValueError("capacity must be positive")
-        self.capacity = int(capacity)
-        self._episodes: list[EpisodeRecord] = []
-        self._transition_count = 0
-
-    @property
-    def transition_count(self) -> int:
-        return self._transition_count
-
-    @property
-    def episode_count(self) -> int:
-        return len(self._episodes)
-
-    def add_episode(self, episode: EpisodeRecord) -> None:
-        for transition in episode.transitions:
-            transition.validate()
-            if transition.episode_id != episode.episode_id:
-                raise ValueError("transition episode_id does not match episode")
-            if transition.scenario_id != episode.scenario.scenario_id:
-                raise ValueError("transition scenario_id does not match episode")
-
-        self._episodes.append(episode)
-        self._transition_count += len(episode.transitions)
-
-        while self._transition_count > self.capacity and self._episodes:
-            removed = self._episodes.pop(0)
-            self._transition_count -= len(removed.transitions)
-
-    def coverage(self) -> dict[str, dict[str, int]]:
-        report: dict[str, dict[str, int]] = {}
-        for episode in self._episodes:
-            category = episode.scenario.category
-            row = report.setdefault(
-                category,
-                {
-                    "episodes": 0,
-                    "transitions": 0,
-                    "success": 0,
-                    "collision": 0,
-                    "timeout": 0,
-                    "invalid": 0,
-                },
-            )
-            row["episodes"] += 1
-            row["transitions"] += len(episode.transitions)
-            if episode.outcome in row:
-                row[episode.outcome] += 1
-        return report
-
-    def _valid_windows(self, history_length: int) -> list[tuple[int, int]]:
-        if history_length <= 0:
-            raise ValueError("history_length must be positive")
-        windows: list[tuple[int, int]] = []
-        for episode_index, episode in enumerate(self._episodes):
-            # Window ends at transition i. Need H state observations before a_i.
-            for i in range(history_length - 1, len(episode.transitions)):
-                windows.append((episode_index, i))
-        return windows
-
-    def sample_contiguous(
-        self,
-        *,
-        batch_size: int,
-        history_length: int,
-        rng: Optional[random.Random] = None,
-    ) -> dict[str, np.ndarray]:
-        if batch_size <= 0:
-            raise ValueError("batch_size must be positive")
-        windows = self._valid_windows(history_length)
-        if len(windows) < batch_size:
-            raise ValueError(
-                f"need {batch_size} valid recurrent windows, have {len(windows)}"
-            )
-        rng = rng or random.Random()
-        chosen = rng.sample(windows, batch_size)
-
-        state_sequences: list[np.ndarray] = []
-        next_sequences: list[np.ndarray] = []
-        current_states: list[np.ndarray] = []
-        actions: list[np.ndarray] = []
-        rewards: list[float] = []
-        dones: list[float] = []
-        episode_ids: list[int] = []
-        scenario_ids: list[str] = []
-        categories: list[str] = []
-
-        for episode_index, end_index in chosen:
-            episode = self._episodes[episode_index]
-            start_index = end_index - history_length + 1
-            window = episode.transitions[start_index : end_index + 1]
-            state_sequence = np.stack([t.state for t in window], axis=0)
-            final_transition = window[-1]
-            next_sequence = np.concatenate(
-                [state_sequence[1:], final_transition.next_state[None, :]],
-                axis=0,
-            )
-
-            state_sequences.append(state_sequence)
-            next_sequences.append(next_sequence)
-            current_states.append(final_transition.state)
-            actions.append(final_transition.action)
-            rewards.append(float(final_transition.reward))
-            dones.append(float(final_transition.done))
-            episode_ids.append(final_transition.episode_id)
-            scenario_ids.append(final_transition.scenario_id)
-            categories.append(final_transition.scenario_category)
-
-        return {
-            "state_sequence": np.asarray(state_sequences, dtype=np.float32),
-            "next_state_sequence": np.asarray(next_sequences, dtype=np.float32),
-            "current_state": np.asarray(current_states, dtype=np.float32),
-            "action": np.asarray(actions, dtype=np.float32),
-            "reward": np.asarray(rewards, dtype=np.float32)[:, None],
-            "done": np.asarray(dones, dtype=np.float32)[:, None],
-            "episode_id": np.asarray(episode_ids, dtype=np.int64),
-            "scenario_id": np.asarray(scenario_ids, dtype=str),
-            "scenario_category": np.asarray(categories, dtype=str),
-        }
-
-    def save_npz(self, path: str | Path) -> Path:
-        output = Path(path).expanduser().resolve()
-        output.parent.mkdir(parents=True, exist_ok=True)
-
-        transitions = [
-            transition
-            for episode in self._episodes
-            for transition in episode.transitions
-        ]
-        if not transitions:
-            np.savez_compressed(
-                output,
-                state=np.empty((0, OBSERVATION_DIM), dtype=np.float32),
-                action=np.empty((0, ACTION_DIM), dtype=np.float32),
-                reward=np.empty((0,), dtype=np.float32),
-                next_state=np.empty((0, OBSERVATION_DIM), dtype=np.float32),
-                done=np.empty((0,), dtype=np.uint8),
-                episode_id=np.empty((0,), dtype=np.int64),
-                scenario_id=np.empty((0,), dtype=str),
-                scenario_category=np.empty((0,), dtype=str),
-                step_index=np.empty((0,), dtype=np.int64),
-                outcome=np.empty((0,), dtype=str),
-            )
-            return output
-
-        np.savez_compressed(
-            output,
-            state=np.stack([t.state for t in transitions]).astype(np.float32),
-            action=np.stack([t.action for t in transitions]).astype(np.float32),
-            reward=np.asarray([t.reward for t in transitions], dtype=np.float32),
-            next_state=np.stack([t.next_state for t in transitions]).astype(
-                np.float32
-            ),
-            done=np.asarray([t.done for t in transitions], dtype=np.uint8),
-            episode_id=np.asarray([t.episode_id for t in transitions], dtype=np.int64),
-            scenario_id=np.asarray([t.scenario_id for t in transitions], dtype=str),
-            scenario_category=np.asarray(
-                [t.scenario_category for t in transitions], dtype=str
-            ),
-            step_index=np.asarray([t.step_index for t in transitions], dtype=np.int64),
-            outcome=np.asarray([t.outcome for t in transitions], dtype=str),
-        )
-        return output
 
 
 def circle_intersects_oriented_box(

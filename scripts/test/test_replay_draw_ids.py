@@ -5,10 +5,33 @@ import sys
 import tempfile
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from core.replay_buffer import OnlineSequenceReplayBuffer
+from core.replay_buffer import EpisodeRecord, EpisodeReplayBuffer, OnlineSequenceReplayBuffer
+from core.scenario_manager import ScenarioSpec
 from tld3_training_core import Transition
 
 class ReplayDrawIdentityTests(unittest.TestCase):
+    def test_legacy_episode_replay_uses_owner_and_keeps_episodes_separate(self):
+        import random
+        import tld3_training_core as legacy
+
+        self.assertIs(legacy.EpisodeRecord, EpisodeRecord)
+        self.assertIs(legacy.EpisodeReplayBuffer, EpisodeReplayBuffer)
+        scenario = ScenarioSpec("scene", "open", "train", 1.8, 0, ())
+        replay = EpisodeReplayBuffer(10)
+        for episode_id in (1, 2):
+            episode = EpisodeRecord(episode_id=episode_id, scenario=scenario)
+            for step in range(2):
+                episode.transitions.append(Transition(np.full(22, episode_id, np.float32),
+                    np.zeros(2, np.float32), 0.0, np.full(22, episode_id, np.float32),
+                    False, "none", episode_id, "scene", "open", step))
+            replay.add_episode(episode)
+        batch = replay.sample_contiguous(batch_size=2, history_length=2, rng=random.Random(1))
+        for sequence, episode_id in zip(batch["state_sequence"], batch["episode_id"]):
+            self.assertTrue(np.all(sequence == episode_id))
+        with tempfile.TemporaryDirectory() as tmp:
+            with np.load(replay.save_npz(Path(tmp) / "replay.npz"), allow_pickle=False) as data:
+                self.assertEqual(data["episode_id"].tolist(), [1, 1, 2, 2])
+
     def test_sample_exposes_stable_final_transition_identity(self):
         replay = OnlineSequenceReplayBuffer(16, seed=1)
         for step in range(3):

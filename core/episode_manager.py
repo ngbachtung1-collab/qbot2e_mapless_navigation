@@ -1621,7 +1621,8 @@ from core.metrics import TrialEvent, encode_trial_event
 from core.scenario_manager import ApprovedPoolSampler, FixedScenarioSampler, load_s8_runtime_scenario, pool_environment_signature, ScenarioManager, ScenarioContractError, load_binding
 from core.autonomous_collection import HeldRandomExplorationPolicy
 from core.reward import RewardConfig, compute_reward
-from tld3_training_core import EpisodeRecord, EpisodeReplayBuffer, DynamicPath, ObstaclePose, ScenarioSampler, ScenarioSpec, Transition, circle_intersects_oriented_box, contact_collision_reason, contact_matches_collision_geometry, nearest_dynamic_distance, sample_randomized_spawn
+from core.replay_buffer import EpisodeRecord, EpisodeReplayBuffer
+from tld3_training_core import DynamicPath, ObstaclePose, ScenarioSampler, ScenarioSpec, Transition, circle_intersects_oriented_box, contact_collision_reason, contact_matches_collision_geometry, nearest_dynamic_distance, sample_randomized_spawn
 ReadinessObservationSample = ObservationSample
 ReadinessOdomSample = OdomSample
 
