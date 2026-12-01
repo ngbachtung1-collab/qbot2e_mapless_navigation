@@ -9,6 +9,11 @@ terminates the process silently.
 
 from __future__ import annotations
 
+if __name__ == "__main__" and __file__.endswith("/qbot_observation.py"):
+    from core.observation import main
+    main()
+    raise SystemExit
+
 import math
 import json
 from pathlib import Path

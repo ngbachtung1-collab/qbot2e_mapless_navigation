@@ -9,6 +9,11 @@ graphical analysis.
 
 from __future__ import annotations
 
+if __name__ == "__main__" and __file__.endswith("/tld3_train_node_sim09.py"):
+    from train import main
+    main()
+    raise SystemExit
+
 from collections import deque
 from dataclasses import asdict
 import hashlib

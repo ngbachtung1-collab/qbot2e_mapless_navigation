@@ -3,6 +3,11 @@
 
 from __future__ import annotations
 
+if __name__ == "__main__" and __file__.endswith("/tld3_actor_node.py"):
+    from deploy import main
+    main()
+    raise SystemExit
+
 import math
 import sys
 import time

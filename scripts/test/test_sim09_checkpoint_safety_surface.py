@@ -1,4 +1,9 @@
 import unittest
+import runpy
+import sys
+import tempfile
+from types import ModuleType
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -6,6 +11,27 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CheckpointSafetySurfaceTests(unittest.TestCase):
+    def test_installed_ros_names_delegate_to_canonical_modules(self):
+        cases = (
+            ("core/observation.py", "qbot_observation.py", "core.observation"),
+            ("scripts/train.py", "tld3_train_node_sim09.py", "train"),
+            ("scripts/deploy.py", "tld3_actor_node.py", "deploy"),
+            ("scripts/evaluate.py", "tld3_eval_node_sim09.py", "evaluate"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            for source, installed_name, module_name in cases:
+                with self.subTest(installed_name=installed_name):
+                    called = []
+                    module = ModuleType(module_name)
+                    module.main = lambda: called.append(True)
+                    installed_path = Path(directory) / installed_name
+                    installed_path.write_bytes((ROOT / source).read_bytes())
+                    with patch.dict(sys.modules, {module_name: module}):
+                        with self.assertRaises(SystemExit) as result:
+                            runpy.run_path(str(installed_path), run_name="__main__")
+                    self.assertIsNone(result.exception.code)
+                    self.assertEqual(called, [True])
+
     def test_checkpoint_serialization_is_atomic_and_tensor_only_load_is_used(self):
         source = (ROOT / "core" / "td3.py").read_text()
         self.assertIn("os.replace(temporary, output)", source)
