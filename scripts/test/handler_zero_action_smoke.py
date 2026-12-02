@@ -16,7 +16,7 @@ from geometry_msgs.msg import Twist
 from std_msgs.msg import String
 
 from core.episode_manager import EpisodeState, ObservationEvidence
-from handler_readiness_smoke import HandlerReadinessSmoke, _stamp_ns
+from core.episode_manager import HandlerReadinessSmoke, _stamp_ns
 from core.expert_collection import ObservedCommandTracker
 from core.expert_collection import EventValidationError
 

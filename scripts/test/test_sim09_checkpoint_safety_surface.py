@@ -108,6 +108,19 @@ class CheckpointSafetySurfaceTests(unittest.TestCase):
         self.assertIsNone(result.exception.code)
         self.assertEqual(calls, [True])
 
+    def test_readiness_entry_delegates_to_owner(self):
+        calls = []
+        module = ModuleType("core.episode_manager")
+        module.handler_readiness_main = lambda: calls.append(True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "handler_readiness_smoke.py"
+            path.write_bytes((ROOT / "core/episode_manager.py").read_bytes())
+            with patch.dict(sys.modules, {"core.episode_manager": module}):
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(path), run_name="__main__")
+        self.assertIsNone(result.exception.code)
+        self.assertEqual(calls, [True])
+
     def test_checkpoint_serialization_is_atomic_and_tensor_only_load_is_used(self):
         source = (ROOT / "core" / "td3.py").read_text()
         self.assertIn("os.replace(temporary, output)", source)

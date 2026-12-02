@@ -1,7 +1,18 @@
 from pathlib import Path
+import ast
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def readiness_source():
+    source = (ROOT / "core/episode_manager.py").read_text()
+    tree = ast.parse(source)
+    names = {"HandlerReadinessSmoke", "_stamp_ns", "_yaw", "handler_readiness_main"}
+    parts = [ast.get_source_segment(source, node) for node in tree.body
+             if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and node.name in names]
+    assert len(parts) == len(names)
+    return "\n".join(parts)
 
 
 def test_smoke_launch_is_inert_and_has_no_collection_or_control_nodes():
@@ -15,7 +26,7 @@ def test_smoke_launch_is_inert_and_has_no_collection_or_control_nodes():
 
 
 def test_probe_never_publishes_cmd_vel():
-    text = (ROOT / "scripts/handler_readiness_smoke.py").read_text()
+    text = readiness_source()
     assert '"/cmd_vel"' not in text
     assert "PASS_NO_MOTION_EPISODE_LIFECYCLE" in text
     assert "EpisodeState.WAIT_FRESH_OBSERVATION" in text
@@ -29,7 +40,7 @@ def test_probe_never_publishes_cmd_vel():
 def test_opt_in_command_passive_expert_session_path_exists():
     source = (ROOT / "launch/lab_qbot2e_expert_session.launch.py").read_text()
     readiness = (ROOT / "launch/lab_qbot2e_handler_readiness_smoke.launch.py").read_text()
-    probe = (ROOT / "scripts/handler_readiness_smoke.py").read_text()
+    probe = readiness_source()
     assert 'DeclareLaunchArgument("expert_session_enabled", default_value="false"' in source
     assert '"collection_session_mode": "true"' in source
     assert '"record_enabled": LaunchConfiguration("expert_session_enabled")' in source
