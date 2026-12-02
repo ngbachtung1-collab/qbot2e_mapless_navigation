@@ -13,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CheckpointSafetySurfaceTests(unittest.TestCase):
+    def test_validation_preflight_entry_delegates_to_owner(self):
+        calls = []
+        module = ModuleType("core.scenario_manager")
+        module.validation_preflight_main = lambda: calls.append(True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "sim09_validation_preflight.py"
+            path.write_bytes((ROOT / "core/scenario_manager.py").read_bytes())
+            with patch.dict(sys.modules, {"core.scenario_manager": module}):
+                with self.assertRaises(SystemExit) as result:
+                    runpy.run_path(str(path), run_name="__main__")
+        self.assertIsNone(result.exception.code)
+        self.assertEqual(calls, [True])
+
     def test_metrics_collector_ros_entry_delegates_to_owner(self):
         calls = []
         module = ModuleType("core.metrics")

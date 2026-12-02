@@ -21,7 +21,7 @@ PROTOCOL = ROOT / "params/qbot2e_sim09_validation_protocol.json"
 def test_preflight_command_rejects_missing_checkpoint():
     protocol = load_validation_protocol(PROTOCOL)
     scenario = protocol["panels"]["quick"]["scenario_instance_ids"][0]
-    command = [sys.executable, str(ROOT / "scripts/sim09_validation_protocol.py"),
+    command = [sys.executable, "-m", "core.scenario_manager",
                "--protocol", str(PROTOCOL), "--panel", "quick",
                "--scenario-instance-id", scenario, "--checkpoint", "/nonexistent/qbot-checkpoint.pt"]
     result = subprocess.run(command, capture_output=True, text=True)

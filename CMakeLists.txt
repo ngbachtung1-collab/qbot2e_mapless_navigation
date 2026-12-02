@@ -107,7 +107,6 @@ install(
     scripts/train.py
     scripts/autonomous_collection.py
     scripts/expert_collection.py
-    scripts/sim09_validation_protocol.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -115,6 +114,7 @@ install(FILES core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME t
 install(FILES core/expert_collection.py DESTINATION lib/${PROJECT_NAME} RENAME expert_tick_contract.py)
 install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_handler_binding.py)
 install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME scenario_handler_runtime.py)
+install(FILES core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_validation_protocol.py)
 install(FILES core/gazebo_interface.py DESTINATION lib/${PROJECT_NAME} RENAME dynamic_obstacle_evidence.py)
 install(FILES core/reward.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_step_evaluator.py)
 install(FILES core/replay_buffer.py DESTINATION lib/${PROJECT_NAME} RENAME tld3_training_core.py)
@@ -133,7 +133,7 @@ install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} REN
 install(PROGRAMS core/metrics.py DESTINATION lib/${PROJECT_NAME} RENAME metric_aggregator.py)
 install(PROGRAMS core/metrics.py DESTINATION lib/${PROJECT_NAME} RENAME metric_collector.py)
 install(PROGRAMS scripts/run_sim09_training.py DESTINATION lib/${PROJECT_NAME} RENAME training_manager_preflight.py)
-install(PROGRAMS scripts/sim09_validation_protocol.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_validation_preflight.py)
+install(PROGRAMS core/scenario_manager.py DESTINATION lib/${PROJECT_NAME} RENAME sim09_validation_preflight.py)
 install(PROGRAMS tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_traceability_links.py)
 install(FILES tools/dataset_inspection.py DESTINATION lib/${PROJECT_NAME} RENAME unified_capture_finalize.py)
 
