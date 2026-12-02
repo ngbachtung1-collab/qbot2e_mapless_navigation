@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +17,38 @@ from core.scenario_manager import (
 
 ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = ROOT / "params/qbot2e_sim09_validation_protocol.json"
+
+
+def test_selected_validation_imports_current_owners_from_outside_project(tmp_path):
+    workflow = ROOT / "dataset/scenario_design/apf_selected_validation_20261116"
+    code = """
+import builtins, runpy, sys
+from pathlib import Path
+original = builtins.__import__
+removed = {'sim09_validation_protocol', 'sim09_handler_binding', 'scenario_handler_runtime',
+           'tld3_eval_node_sim09', 'apf_controller'}
+def guarded(name, *args, **kwargs):
+    if name in removed:
+        raise ModuleNotFoundError('removed source wrapper: ' + name)
+    return original(name, *args, **kwargs)
+builtins.__import__ = guarded
+workflow = Path(sys.argv[1])
+sys.path.insert(0, str(workflow))
+runpy.run_path(str(workflow / 'train_pool_eval_contract.py'), run_name='selected_contract_check')
+runpy.run_path(str(workflow / 'comparison_eval_node.py'), run_name='selected_evaluator_check')
+runpy.run_path(str(workflow / 'comparison.launch.py'), run_name='selected_launch_check')
+sys.argv = [str(workflow / 'prepare_trial.py'), '--help']
+try:
+    runpy.run_path(str(workflow / 'prepare_trial.py'), run_name='selected_prepare_check')
+except SystemExit as error:
+    assert error.code == 0
+else:
+    raise AssertionError('prepare_trial --help did not exit')
+"""
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join((str(ROOT), str(ROOT / "scripts"), env.get("PYTHONPATH", "")))
+    subprocess.run([sys.executable, "-c", code, str(workflow)], cwd=tmp_path,
+                   env=env, capture_output=True, text=True, check=True)
 
 
 def test_preflight_command_rejects_missing_checkpoint():

@@ -12,7 +12,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(HERE))
 from train_pool_eval_contract import load_validation_protocol, select_validation_case
-from sim09_handler_binding import load_binding
+from core.scenario_manager import load_binding
 
 p = argparse.ArgumentParser()
 p.add_argument('index', type=int)

@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
-from sim09_validation_protocol import ValidationCase
+from core.scenario_manager import ValidationCase
 
 
 def load_validation_protocol(path):

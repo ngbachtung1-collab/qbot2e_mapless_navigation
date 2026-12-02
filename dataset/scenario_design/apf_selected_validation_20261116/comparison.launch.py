@@ -31,10 +31,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "dataset/scenario_design/experimental_extra_hard_20261028"))
 
-from sim09_handler_binding import load_binding
+from core.scenario_manager import PRIMARY_FAMILIES, load_binding
 from train_pool_eval_contract import load_validation_protocol, select_validation_case
-import scenario_handler_runtime
-scenario_handler_runtime.PRIMARY_FAMILIES.add("EXPERIMENTAL_OBSTACLE_AVOIDANCE")
+PRIMARY_FAMILIES.add("EXPERIMENTAL_OBSTACLE_AVOIDANCE")
 
 
 def _preflight(context):

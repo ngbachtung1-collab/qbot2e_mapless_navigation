@@ -24,11 +24,11 @@ import rclpy
 from geometry_msgs.msg import Twist
 from qbot2e_sim.msg import QbotObservation
 
-import scenario_handler_runtime
-scenario_handler_runtime.PRIMARY_FAMILIES.add("EXPERIMENTAL_OBSTACLE_AVOIDANCE")
+from core.scenario_manager import PRIMARY_FAMILIES
+PRIMARY_FAMILIES.add("EXPERIMENTAL_OBSTACLE_AVOIDANCE")
 import train_pool_eval_contract as contract
-import tld3_eval_node_sim09 as evaluator
-from apf_controller import compute_apf_command
+import evaluate as evaluator
+from core.controllers import compute_apf_command
 
 evaluator.load_validation_protocol = contract.load_validation_protocol
 evaluator.select_validation_case = contract.select_validation_case
